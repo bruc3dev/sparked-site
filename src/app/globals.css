@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+ * Brand colors come from config/site.ts. The layout sets --brand-* variables
+ * on <html>, and these lines turn them into Tailwind colors like bg-navy,
+ * text-orange, and bg-sky/30. The defaults below are only a fallback.
+ */
+:root {
+  --brand-navy: #14213d;
+  --brand-orange: #f28c28;
+  --brand-cream: #fbf7f0;
+  --brand-sky: #9ccfea;
+  --brand-leaf: #8cc084;
+}
+
+@theme inline {
+  --color-navy: var(--brand-navy);
+  --color-orange: var(--brand-orange);
+  --color-cream: var(--brand-cream);
+  --color-sky: var(--brand-sky);
+  --color-leaf: var(--brand-leaf);
+  /* A darker orange that is readable as small text on light backgrounds. */
+  --color-orange-ink: color-mix(in srgb, var(--brand-orange) 62%, black);
+
+  --font-heading:
+    var(--font-fredoka), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-sans:
+    var(--font-nunito), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--brand-cream);
+    color: var(--brand-navy);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--brand-cream);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Chinese reads better with a little more space between lines. */
+  :lang(zh-Hans) body,
+  body:lang(zh-Hans) {
+    line-height: 1.8;
+  }
+  :lang(zh-Hans) h1,
+  :lang(zh-Hans) h2,
+  :lang(zh-Hans) h3 {
+    font-weight: 700;
+    line-height: 1.3;
+    /* Break Chinese headings at punctuation when possible, not in the middle of a word. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* Clear focus ring for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--brand-navy);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .surface-dark :focus-visible {
+    outline-color: var(--brand-orange);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand-orange) 35%, white);
+    color: var(--brand-navy);
+  }
+
+  /* Leave room for the sticky header when jumping to a section. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Styles for the text inside a weekly recap (written in Markdown). */
+.recap-body > * + * {
+  margin-top: 1em;
+}
+.recap-body h2,
+.recap-body h3 {
+  margin-top: 1.5em;
+  font-size: 1.25rem;
+}
+.recap-body ul,
+.recap-body ol {
+  padding-left: 1.4em;
+}
+.recap-body ul {
+  list-style: disc;
+}
+.recap-body ol {
+  list-style: decimal;
+}
+.recap-body li + li {
+  margin-top: 0.35em;
+}
+.recap-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--brand-orange);
+  text-decoration-thickness: 2px;
+}
+.recap-body strong {
+  font-weight: 700;
+}
+.recap-body img {
+  border-radius: 1rem;
+}

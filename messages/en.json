@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "homeTitle": "Free science classes for kids in Edison, NJ",
+    "aboutTitle": "About us",
+    "aboutDescription": "Meet the high school students behind {name} and learn why we teach free science classes for kids.",
+    "classesTitle": "Classes",
+    "classesDescription": "Schedule, location, and course outline for our free Sunday science class for kids ages {min} to {max}.",
+    "recapsTitle": "Weekly recaps",
+    "recapsDescription": "Short recaps of each Sunday class: what kids learned, built, and tested.",
+    "getInvolvedTitle": "Get involved",
+    "getInvolvedDescription": "Sign up your child, invite us to teach at your school, or join as a teen teaching assistant.",
+    "contactTitle": "Contact us",
+    "contactDescription": "Send {name} a message. This form is for parents and adults only.",
+    "ogAlt": "{name}: free science classes for kids"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "classes": "Classes",
+    "recaps": "Recaps",
+    "getInvolved": "Get involved",
+    "contact": "Contact",
+    "mainLabel": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "skipToContent": "Skip to main content",
+    "switchLanguage": "中文",
+    "switchLanguageLabel": "切换到中文 (Switch to Chinese)",
+    "homeLink": "{name} home"
+  },
+  "units": {
+    "physics": "Physics",
+    "chemistry": "Chemistry",
+    "biology": "Biology",
+    "general": "Science"
+  },
+  "home": {
+    "eyebrow": "Free science classes for ages {min} to {max}",
+    "intro": "Every Sunday, we teach a free science class for kids at {school} in Edison, NJ. Kids explore biology, chemistry, and physics through short lessons, online simulations, demonstrations, and team build challenges.",
+    "ctaPrimary": "See this week's class",
+    "ctaSecondary": "How to join",
+    "factsLabel": "Quick facts",
+    "agesTitle": "Ages {min} to {max}",
+    "agesText": "For curious kids. No science background needed.",
+    "timeTitle": "{schedule}",
+    "timeText": "At {location}, as part of the {school} Sunday program.",
+    "freeTitle": "Always free",
+    "freeText": "There is no cost to join. We bring all the materials.",
+    "impactTitle": "Our impact so far",
+    "sampleNumbers": "Sample numbers",
+    "sampleNumbersNote": "These are sample numbers for now.",
+    "latestTitle": "Latest class recap",
+    "allRecaps": "See all recaps",
+    "noRecaps": "Our first recap is coming soon.",
+    "teaserEyebrow": "Coming soon",
+    "teaserTitle": "A science game for the whole class",
+    "teaserText": "We are building a free game website where a whole class can review science together with live quiz games. It is our next project, and we will share more when it is ready.",
+    "teaserBadge": "In the works",
+    "inviteTitle": "Want us to teach at your school or group?",
+    "inviteText": "We can bring a class to your school, library, or community center.",
+    "inviteButton": "Invite us to teach"
+  },
+  "about": {
+    "title": "About us",
+    "intro": "We are a student-run nonprofit that teaches free science classes to kids ages {min} to {max}.",
+    "missionTitle": "Our mission",
+    "mission": "We help kids discover that science is fun. We do this through free weekly classes taught by high school students who love science.",
+    "storyTitle": "Our story",
+    "story": [
+      "{name} started with two friends at {foundersSchool} in {hometown}. Bruce He and Pranav Kumar liked science most when they could build something and see an idea work in real life.",
+      "They wanted younger kids to have that feeling early, before anyone decides that science is not for them. So they started teaching a free Sunday science class at {school}.",
+      "Each week, they plan a short lesson, choose an online simulation or a demonstration, and design a team challenge that puts the idea to work. After class, they post a short recap so families can keep talking about it at home."
+    ],
+    "foundersTitle": "Meet the founders",
+    "photoOf": "Photo of {person}",
+    "whyTitle": "Why student teachers",
+    "whyIntro": "All of our teachers are high school students. Here is why we think that works well.",
+    "why": [
+      {
+        "title": "Kids relate to us",
+        "text": "We sat in their seats not long ago. Kids often ask us questions they might not ask an adult."
+      },
+      {
+        "title": "We remember what was confusing",
+        "text": "We learned these topics recently, so we know which parts are tricky and how to explain them simply."
+      },
+      {
+        "title": "Kids see what is possible",
+        "text": "When kids see teenagers who love science, it is easier to picture themselves loving it too."
+      },
+      {
+        "title": "Teaching helps us learn",
+        "text": "Explaining an idea to someone else is one of the best ways to understand it. Every class makes us better students."
+      }
+    ]
+  },
+  "classes": {
+    "title": "Classes",
+    "intro": "Everything families need to know about this year's course.",
+    "detailsTitle": "Class details",
+    "whenLabel": "When",
+    "whereLabel": "Where",
+    "whoLabel": "Who",
+    "costLabel": "Cost",
+    "bringLabel": "What to bring",
+    "whoValue": "Kids ages {min} to {max}",
+    "costValue": "Free",
+    "bringValue": "Nothing. We bring all the materials.",
+    "mapLink": "Open in Google Maps",
+    "whoTitle": "Who can join",
+    "whoText": "Kids ages {min} to {max} in the {school} Sunday program can join. No science background is needed. We welcome every curious kid, whether they already love science or are trying it for the first time.",
+    "signupLink": "How to sign up",
+    "formatTitle": "How each class works",
+    "format": [
+      {
+        "title": "Short lesson",
+        "text": "We introduce one big idea with pictures and everyday examples."
+      },
+      {
+        "title": "Simulation or demonstration",
+        "text": "Kids explore the idea in an interactive online simulation, or watch it happen in a live demonstration."
+      },
+      {
+        "title": "Team build challenge",
+        "text": "Teams use simple materials like cardboard, tape, and craft sticks to build something that puts the idea to work."
+      },
+      {
+        "title": "Test and talk",
+        "text": "We test every build, compare results, and talk about why the best designs worked."
+      }
+    ],
+    "chemistryNote": "In our chemistry unit, kids explore atoms, molecules, and reactions through online simulations.",
+    "outlineTitle": "Course outline",
+    "outlineIntro": "This year has three units. Topics may shift a little as the year goes on.",
+    "challengeLabel": "Team challenge",
+    "topicCount": "{count} topics",
+    "ctaTitle": "Ready to join?",
+    "ctaText": "Here is how to sign up your child for our Sunday class.",
+    "ctaButton": "How to sign up"
+  },
+  "recaps": {
+    "title": "Weekly recaps",
+    "intro": "After each class, we post a short recap of what we learned and built. Parents can use it to talk with kids about their Sunday class.",
+    "readRecap": "Read the recap",
+    "allRecaps": "All recaps",
+    "askAtHome": "Ask at home",
+    "photosTitle": "Photos from class",
+    "notTranslated": "This recap is only available in Chinese for now.",
+    "newer": "Newer recap",
+    "older": "Older recap",
+    "empty": "No recaps yet. Check back after our next class."
+  },
+  "getInvolved": {
+    "title": "Get involved",
+    "intro": "There are a few ways to be part of {name}. Pick the one that fits you.",
+    "jumpLabel": "Jump to a section",
+    "parentsTab": "Parents",
+    "schoolsTab": "Schools and groups",
+    "volunteersTab": "Teen volunteers",
+    "donateTab": "Donate",
+    "parentsEyebrow": "For parents",
+    "parentsTitle": "Sign up your child",
+    "parentsText": "Our class is part of the Sunday program at {school}. Here is how to join.",
+    "parentsSteps": [
+      "Check that your child is between {min} and {max} years old.",
+      "When you register for Sunday classes at {school}, sign up for our science class.",
+      "Come to class on {schedule}, at {location}."
+    ],
+    "parentsNote": "Not sure if there is space, or have a question first? Send us a message.",
+    "parentsButton": "Ask a question",
+    "schoolsEyebrow": "For schools and community groups",
+    "schoolsTitle": "Invite us to teach",
+    "schoolsText": "We would love to bring our classes to more kids. If you run a school, library, community center, or after-school program, we can plan a single visit or a short series of classes together.",
+    "schoolsListTitle": "What we bring",
+    "schoolsList": [
+      "Ready-to-teach lessons for ages {min} to {max}",
+      "Online simulations and live demonstrations",
+      "Team build challenges with simple, low-cost materials",
+      "Friendly high school teachers who love science"
+    ],
+    "schoolsButton": "Contact us about a visit",
+    "volunteersEyebrow": "For teen volunteers",
+    "volunteersTitle": "Join as a teaching assistant",
+    "volunteersText": "Are you a high school student who likes science and working with kids? Teaching assistants help run activities, guide teams during build challenges, and answer questions. You will also get better at explaining ideas, which helps in your own classes.",
+    "volunteersListTitle": "What you will do",
+    "volunteersList": [
+      "Help out during class on Sunday afternoons",
+      "Help plan activities and build challenges",
+      "Learn how to teach from experienced student teachers"
+    ],
+    "volunteersHowTo": "To apply, email us at {email}. Tell us your name, grade, school, and why you want to help.",
+    "volunteersButton": "Email us to apply",
+    "volunteersEmailSubject": "Teaching assistant application",
+    "donateEyebrow": "Donate",
+    "donateTitle": "Donations are coming later",
+    "donateText": "We are not accepting donations yet. When we are ready, donations will pay for class materials like cardboard, tape, toy cars, and craft sticks. For now, the best way to help is to tell a family or a school about us.",
+    "donateBadge": "Not open yet"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Have a question about classes, or want us to teach at your school? Send us a message and we will reply by email.",
+    "adultsOnlyTitle": "For parents and adults only",
+    "adultsOnlyText": "Please do not let children fill out this form. Kids, ask a parent to contact us for you.",
+    "privacyText": "We only use what you send to reply to you. We never share it.",
+    "formTitle": "Send a message",
+    "nameLabel": "Your name",
+    "emailLabel": "Your email",
+    "roleLabel": "I am a",
+    "roleParent": "Parent or guardian",
+    "roleSchool": "Teacher, school, or community group",
+    "roleOther": "Other adult",
+    "messageLabel": "Message",
+    "requiredNote": "All fields are required.",
+    "send": "Send message",
+    "sending": "Sending...",
+    "success": "Thank you. Your message was sent, and we will reply by email soon.",
+    "error": "Sorry, your message did not send. Please try again, or email us at {email}.",
+    "notConnected": "Our contact form is not connected yet. Please email us at {email}.",
+    "emailSubject": "New message from the {name} website",
+    "otherWaysTitle": "Other ways to reach us",
+    "emailCardLabel": "Email",
+    "instagramCardLabel": "Instagram",
+    "locationCardLabel": "Where we teach"
+  },
+  "footer": {
+    "nonprofit": "A student-run nonprofit in {hometown}.",
+    "pagesTitle": "Pages",
+    "contactTitle": "Contact",
+    "privacy": "We do not collect information from children. We share class photos only with parent permission, and we never post kids' full names."
+  },
+  "langPicker": {
+    "title": "Choose your language",
+    "english": "English",
+    "chinese": "中文"
+  }
+}

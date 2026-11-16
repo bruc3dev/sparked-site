@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "homeTitle": "新泽西州爱迪生市儿童免费科学课",
+    "aboutTitle": "关于我们",
+    "aboutDescription": "认识{name}背后的高中生，了解我们为什么为孩子们免费教科学。",
+    "classesTitle": "课程",
+    "classesDescription": "我们为{min}至{max}岁孩子开设的免费周日科学课：上课时间、地点和课程大纲。",
+    "recapsTitle": "每周课程回顾",
+    "recapsDescription": "每节周日科学课的简短回顾：孩子们学了什么、做了什么、测试了什么。",
+    "getInvolvedTitle": "参与我们",
+    "getInvolvedDescription": "为孩子报名、邀请我们去您的学校上课，或者作为青少年助教加入我们。",
+    "contactTitle": "联系我们",
+    "contactDescription": "给{name}留言。此表单仅供家长和成人使用。",
+    "ogAlt": "{name}：儿童免费科学课"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "classes": "课程",
+    "recaps": "课程回顾",
+    "getInvolved": "参与我们",
+    "contact": "联系我们",
+    "mainLabel": "主导航",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "menu": "菜单",
+    "skipToContent": "跳到主要内容",
+    "switchLanguage": "English",
+    "switchLanguageLabel": "Switch to English (切换到英文)",
+    "homeLink": "{name}首页"
+  },
+  "units": {
+    "physics": "物理",
+    "chemistry": "化学",
+    "biology": "生物",
+    "general": "科学"
+  },
+  "home": {
+    "eyebrow": "{min}至{max}岁儿童免费科学课",
+    "intro": "每个星期日，我们在新泽西州爱迪生市的{school}为孩子们免费上一节科学课。孩子们通过简短讲解、在线模拟、课堂演示和团队搭建挑战，学习生物、化学和物理。",
+    "ctaPrimary": "查看本周课程",
+    "ctaSecondary": "如何报名",
+    "factsLabel": "课程概况",
+    "agesTitle": "{min}至{max}岁",
+    "agesText": "欢迎所有好奇的孩子，不需要任何科学基础。",
+    "timeTitle": "{schedule}",
+    "timeText": "在{location}上课，是{school}周日课程的一部分。",
+    "freeTitle": "完全免费",
+    "freeText": "参加不收任何费用，所有材料都由我们准备。",
+    "impactTitle": "到目前为止的成果",
+    "sampleNumbers": "示例数字",
+    "sampleNumbersNote": "这些是暂用的示例数字。",
+    "latestTitle": "最新课程回顾",
+    "allRecaps": "查看所有回顾",
+    "noRecaps": "第一篇课程回顾即将发布。",
+    "teaserEyebrow": "即将推出",
+    "teaserTitle": "全班一起玩的科学游戏",
+    "teaserText": "我们正在开发一个免费的游戏网站，让全班同学通过实时问答游戏一起复习科学知识。这是我们的下一个项目，准备好以后会再和大家分享。",
+    "teaserBadge": "开发中",
+    "inviteTitle": "希望我们去您的学校或团体上课吗？",
+    "inviteText": "我们可以把科学课带到您的学校、图书馆或社区中心。",
+    "inviteButton": "邀请我们上课"
+  },
+  "about": {
+    "title": "关于我们",
+    "intro": "我们是一个由学生运营的非营利组织，为{min}至{max}岁的孩子免费教授科学课。",
+    "missionTitle": "我们的使命",
+    "mission": "我们帮助孩子发现科学的乐趣。我们的做法是：由热爱科学的高中生，每周免费为孩子们上课。",
+    "storyTitle": "我们的故事",
+    "story": [
+      "{name}的创办人是{hometown} {foundersSchool}的两位好朋友：Bruce He 和 Pranav Kumar。他们最喜欢的科学时刻，是亲手做出一个东西，亲眼看到一个想法真的行得通。",
+      "他们希望更小的孩子也能早点有这种感受，而不是过早觉得自己不适合学科学。于是，他们开始在{school}开设免费的周日科学课。",
+      "每个星期，他们会准备一段简短的讲解，挑选一个在线模拟或课堂演示，再设计一个团队挑战，让孩子把学到的知识用起来。课后，他们会发布一篇简短的回顾，方便家长和孩子在家里继续聊一聊。"
+    ],
+    "foundersTitle": "认识创办人",
+    "photoOf": "{person}的照片",
+    "whyTitle": "为什么由学生来教",
+    "whyIntro": "我们所有的老师都是高中生。我们认为这样做有几个好处。",
+    "why": [
+      {
+        "title": "孩子更容易亲近我们",
+        "text": "不久前我们也和他们一样坐在教室里。孩子们常常会问我们一些不好意思问大人的问题。"
+      },
+      {
+        "title": "我们记得哪里难懂",
+        "text": "这些知识我们刚学过不久，所以知道哪些地方容易卡住，也知道怎样讲得简单易懂。"
+      },
+      {
+        "title": "孩子看到了榜样",
+        "text": "当孩子看到热爱科学的大哥哥大姐姐，就更容易想象自己也会喜欢科学。"
+      },
+      {
+        "title": "教别人也让我们进步",
+        "text": "把一个知识讲给别人听，是真正理解它的最好方法之一。每一节课都让我们成为更好的学生。"
+      }
+    ]
+  },
+  "classes": {
+    "title": "课程",
+    "intro": "家长需要了解的今年课程信息，都在这里。",
+    "detailsTitle": "上课信息",
+    "whenLabel": "时间",
+    "whereLabel": "地点",
+    "whoLabel": "对象",
+    "costLabel": "费用",
+    "bringLabel": "需要带什么",
+    "whoValue": "{min}至{max}岁的孩子",
+    "costValue": "免费",
+    "bringValue": "什么都不用带，所有材料由我们准备。",
+    "mapLink": "在 Google 地图中打开",
+    "whoTitle": "谁可以参加",
+    "whoText": "{school}周日课程中{min}至{max}岁的孩子都可以参加，不需要任何科学基础。无论孩子已经喜欢科学，还是第一次接触，我们都欢迎。",
+    "signupLink": "如何报名",
+    "formatTitle": "每节课怎么上",
+    "format": [
+      {
+        "title": "简短讲解",
+        "text": "我们用图片和生活中的例子，介绍一个核心概念。"
+      },
+      {
+        "title": "模拟或演示",
+        "text": "孩子们在互动的在线模拟中探索这个概念，或者观看现场演示。"
+      },
+      {
+        "title": "团队搭建挑战",
+        "text": "各小组用纸板、胶带、冰棒棍等简单材料动手搭建，把学到的知识用起来。"
+      },
+      {
+        "title": "测试和讨论",
+        "text": "我们测试每个小组的作品，比较结果，并一起讨论最好的设计为什么能成功。"
+      }
+    ],
+    "chemistryNote": "在化学单元，孩子们通过在线模拟来认识原子、分子和化学反应。",
+    "outlineTitle": "课程大纲",
+    "outlineIntro": "今年的课程分为三个单元。具体内容在学年中可能会稍作调整。",
+    "challengeLabel": "团队挑战",
+    "topicCount": "{count}个主题",
+    "ctaTitle": "准备好加入了吗？",
+    "ctaText": "看看如何为孩子报名我们的周日科学课。",
+    "ctaButton": "如何报名"
+  },
+  "recaps": {
+    "title": "每周课程回顾",
+    "intro": "每次上课后，我们都会发布一篇简短的回顾，介绍当天学了什么、做了什么。家长可以借此和孩子聊聊这节课。",
+    "readRecap": "阅读回顾",
+    "allRecaps": "所有回顾",
+    "askAtHome": "在家聊一聊",
+    "photosTitle": "课堂照片",
+    "notTranslated": "这篇回顾暂时只有英文版。",
+    "newer": "较新的回顾",
+    "older": "较早的回顾",
+    "empty": "还没有课程回顾，下次课后再来看看吧。"
+  },
+  "getInvolved": {
+    "title": "参与我们",
+    "intro": "参与{name}有几种方式，选一个适合您的吧。",
+    "jumpLabel": "跳到相关部分",
+    "parentsTab": "家长",
+    "schoolsTab": "学校和团体",
+    "volunteersTab": "青少年志愿者",
+    "donateTab": "捐款",
+    "parentsEyebrow": "家长",
+    "parentsTitle": "为孩子报名",
+    "parentsText": "我们的课是{school}周日课程的一部分。报名方法如下：",
+    "parentsSteps": [
+      "确认孩子的年龄在{min}至{max}岁之间。",
+      "在{school}报名周日课程时，选择我们的科学课。",
+      "按时来上课：{schedule}，地点在{location}。"
+    ],
+    "parentsNote": "不确定是否还有名额，或者想先问问题？欢迎给我们留言。",
+    "parentsButton": "给我们留言",
+    "schoolsEyebrow": "学校和社区团体",
+    "schoolsTitle": "邀请我们去上课",
+    "schoolsText": "我们希望让更多孩子上到科学课。如果您负责学校、图书馆、社区中心或课后项目，我们可以一起安排一次课，或者一个短期的系列课程。",
+    "schoolsListTitle": "我们会带来",
+    "schoolsList": [
+      "适合{min}至{max}岁孩子、已经准备好的课程",
+      "在线模拟和现场演示",
+      "使用简单、低成本材料的团队搭建挑战",
+      "热爱科学、亲切友善的高中生老师"
+    ],
+    "schoolsButton": "联系我们安排上课",
+    "volunteersEyebrow": "青少年志愿者",
+    "volunteersTitle": "成为助教",
+    "volunteersText": "你是喜欢科学、也喜欢和小朋友相处的高中生吗？助教会帮忙组织活动，在搭建挑战中指导各小组，并回答孩子们的问题。你也会越来越擅长讲解知识，这对你自己的学习也很有帮助。",
+    "volunteersListTitle": "你会做什么",
+    "volunteersList": [
+      "周日下午在课堂上帮忙",
+      "参与设计活动和搭建挑战",
+      "向有经验的学生老师学习如何上课"
+    ],
+    "volunteersHowTo": "申请方法：发邮件到 {email}，写上你的姓名、年级、学校，以及你想参加的原因。",
+    "volunteersButton": "发邮件申请",
+    "volunteersEmailSubject": "助教申请",
+    "donateEyebrow": "捐款",
+    "donateTitle": "捐款功能稍后开放",
+    "donateText": "我们暂时还不接受捐款。将来开放后，捐款会用来购买纸板、胶带、玩具车、冰棒棍等上课材料。现在，帮助我们最好的方式，是把我们介绍给其他家庭或学校。",
+    "donateBadge": "暂未开放"
+  },
+  "contact": {
+    "title": "联系我们",
+    "intro": "对课程有疑问，或者想邀请我们去您的学校上课？请给我们留言，我们会通过电子邮件回复您。",
+    "adultsOnlyTitle": "仅限家长和成人使用",
+    "adultsOnlyText": "请不要让孩子填写此表。小朋友有问题的话，可以请家长帮忙联系我们。",
+    "privacyText": "您提交的信息只用于回复您，我们绝不会分享给他人。",
+    "formTitle": "给我们留言",
+    "nameLabel": "您的姓名",
+    "emailLabel": "您的电子邮箱",
+    "roleLabel": "您的身份",
+    "roleParent": "家长或监护人",
+    "roleSchool": "老师、学校或社区团体",
+    "roleOther": "其他成人",
+    "messageLabel": "留言内容",
+    "requiredNote": "所有项目均为必填。",
+    "send": "发送留言",
+    "sending": "正在发送...",
+    "success": "谢谢您。留言已发送，我们会尽快通过电子邮件回复您。",
+    "error": "抱歉，留言没有发送成功。请再试一次，或直接发邮件到 {email}。",
+    "notConnected": "留言表单暂未开通，请直接发邮件到 {email}。",
+    "emailSubject": "来自{name}网站的新留言",
+    "otherWaysTitle": "其他联系方式",
+    "emailCardLabel": "电子邮件",
+    "instagramCardLabel": "Instagram",
+    "locationCardLabel": "上课地点"
+  },
+  "footer": {
+    "nonprofit": "{hometown}一个由学生运营的非营利组织。",
+    "pagesTitle": "页面",
+    "contactTitle": "联系方式",
+    "privacy": "我们不收集儿童的任何信息。课堂照片只在家长同意后才会发布，而且我们从不公开孩子的全名。"
+  },
+  "langPicker": {
+    "title": "选择语言",
+    "english": "English",
+    "chinese": "中文"
+  }
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Nunito Sans, PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">
+  <defs>
+    <marker id="head-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B4500F"/></marker>
+    <marker id="head-navy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#14213D"/></marker>
+    <marker id="head-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2F6B2A"/></marker>
+  </defs>
+  <rect width="800" height="600" fill="#FBF7F0"/>
+
+  <!-- ramp -->
+  <path d="M100 480 L700 480 L100 180 Z" fill="#F28C28" fill-opacity="0.25" stroke="#14213D" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M40 480 H760" stroke="#14213D" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- toy car, tilted to sit on the ramp -->
+  <g transform="translate(380 320) rotate(26.57)">
+    <path d="M-40 -54 L-26 -76 H22 L38 -54" fill="#fff" stroke="#14213D" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="-60" y="-56" width="120" height="36" rx="12" fill="#F28C28" stroke="#14213D" stroke-width="5"/>
+    <circle cx="-35" cy="-12" r="12" fill="#14213D"/>
+    <circle cx="35" cy="-12" r="12" fill="#14213D"/>
+    <circle cx="-35" cy="-12" r="4" fill="#FBF7F0"/>
+    <circle cx="35" cy="-12" r="4" fill="#FBF7F0"/>
+  </g>
+
+  <!-- forces -->
+  <path d="M396.5 287 L396.5 425" stroke="#B4500F" stroke-width="8" stroke-linecap="round" marker-end="url(#head-orange)"/>
+  <path d="M396.5 287 L452 176" stroke="#14213D" stroke-width="8" stroke-linecap="round" marker-end="url(#head-navy)"/>
+  <path d="M333.5 274 L262 238" stroke="#2F6B2A" stroke-width="8" stroke-linecap="round" marker-end="url(#head-green)"/>
+  <circle cx="396.5" cy="287" r="9" fill="#fff" stroke="#14213D" stroke-width="4"/>
+
+  <!-- labels -->
+  <text x="420" y="410" font-size="28" fill="#B4500F">Gravity</text>
+  <text x="420" y="444" font-size="26" fill="#B4500F">重力</text>
+  <text x="470" y="150" font-size="28" fill="#14213D">Normal force</text>
+  <text x="470" y="184" font-size="26" fill="#14213D">支持力</text>
+  <text x="120" y="130" font-size="28" fill="#2F6B2A">Friction</text>
+  <text x="120" y="164" font-size="26" fill="#2F6B2A">摩擦力</text>
+  <path d="M190 176 Q215 205 240 225" stroke="#2F6B2A" stroke-width="3" fill="none" stroke-dasharray="4 7" stroke-linecap="round"/>
+</svg>
