@@ -84,8 +84,7 @@ export const site: SiteConfig = {
   },
 
   // The Chinese school where we teach.
-  // PLACEHOLDER: replace both with the real school name.
-  partnerSchool: { en: "[Chinese School Name]", zh: "[中文学校名称]" },
+  partnerSchool: { en: "HuaXia Chinese School", zh: "华夏中文学校" },
 
   foundersSchool: {
     en: "John P. Stevens High School",
