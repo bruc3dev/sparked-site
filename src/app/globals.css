@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
 /*
- * Brand colors come from config/site.ts. The layout sets --brand-* variables
- * on <html>, and these lines turn them into Tailwind colors like bg-navy,
- * text-orange, and bg-sky/30. The defaults below are only a fallback.
+ * COLORS
+ *
+ * The color codes (hex values) live in config/site.ts. The layout sets them
+ * as --brand-* variables on <html>. The values right below are only a
+ * fallback, so change colors in config/site.ts, not here.
+ *
+ * The THEME TOKENS block decides where each brand color is used: the page
+ * background, cards, bands, and the dot texture. Tweak the look here.
+ * "color-mix(in srgb, X 30%, white)" means "30% of X, the rest white".
+ * After a change, check that text is still easy to read (see the README).
  */
 :root {
   --brand-navy: #14213d;
   --brand-orange: #f28c28;
   --brand-cream: #fbf7f0;
+  --brand-sand: #eee3ce;
   --brand-sky: #9ccfea;
   --brand-leaf: #8cc084;
+
+  /* THEME TOKENS */
+  /* Page background, and the faint dot grid on top of it. */
+  --page-bg: var(--brand-sand);
+  --page-dots: color-mix(in srgb, var(--brand-navy) 11%, transparent);
+  --dot-spacing: 22px;
+
+  /* White cards: border color and the soft offset shadow under them. */
+  --card-border: color-mix(in srgb, var(--brand-navy) 18%, white);
+  --card-shadow: color-mix(in srgb, var(--brand-navy) 16%, transparent);
+
+  /* Full-width color bands. Sky: page titles. Navy: one featured section per page. */
+  --band-sky: color-mix(in srgb, var(--brand-sky) 42%, white);
+  --band-sky-dots: color-mix(in srgb, var(--brand-navy) 9%, transparent);
+  --band-leaf: color-mix(in srgb, var(--brand-leaf) 35%, white);
+  --band-navy: var(--brand-navy);
+  --band-navy-dots: color-mix(in srgb, var(--brand-cream) 9%, transparent);
+
+  /* Light tints for boxes and tags. They are solid, so they look the same on any background. */
+  --tint-sky: color-mix(in srgb, var(--brand-sky) 30%, white);
+  --tint-leaf: color-mix(in srgb, var(--brand-leaf) 28%, white);
+  --tint-orange: color-mix(in srgb, var(--brand-orange) 22%, white);
+
+  /* A darker orange that is readable as small text on every light background above. */
+  --orange-ink: color-mix(in srgb, var(--brand-orange) 55%, black);
 }
 
 @theme inline {
   --color-navy: var(--brand-navy);
   --color-orange: var(--brand-orange);
   --color-cream: var(--brand-cream);
+  --color-sand: var(--brand-sand);
   --color-sky: var(--brand-sky);
   --color-leaf: var(--brand-leaf);
-  /* A darker orange that is readable as small text on light backgrounds. */
-  --color-orange-ink: color-mix(in srgb, var(--brand-orange) 62%, black);
+  --color-orange-ink: var(--orange-ink);
+  --color-line: var(--card-border);
+  --color-band-sky: var(--band-sky);
+  --color-band-leaf: var(--band-leaf);
+  --color-band-navy: var(--band-navy);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-leaf: var(--tint-leaf);
+  --color-tint-orange: var(--tint-orange);
+
+  --shadow-card: 0 5px 0 0 var(--card-shadow);
+  --shadow-card-hover: 0 8px 0 0 var(--card-shadow);
 
   --font-heading:
     var(--font-fredoka), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
@@ -32,14 +75,16 @@
 
 @layer base {
   html {
-    background-color: var(--brand-cream);
+    background-color: var(--page-bg);
     color: var(--brand-navy);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--brand-cream);
+    background-color: var(--page-bg);
+    background-image: radial-gradient(var(--page-dots) 1.25px, transparent 1.75px);
+    background-size: var(--dot-spacing) var(--dot-spacing);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -100,6 +145,12 @@
       scroll-behavior: smooth;
     }
   }
+}
+
+/* Faint dot grid for color bands. Set --dots to pick the dot color. */
+@utility dots {
+  background-image: radial-gradient(var(--dots, var(--page-dots)) 1.25px, transparent 1.75px);
+  background-size: var(--dot-spacing) var(--dot-spacing);
 }
 
 /* Styles for the text inside a weekly recap (written in Markdown). */

@@ -12,6 +12,7 @@ import {
 } from "@/components/Doodles";
 import { RecapCard } from "@/components/RecapCard";
 import {
+  Band,
   ButtonLink,
   Card,
   Container,
@@ -56,9 +57,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <Container className="grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:py-20">
+      {/* Hero, on a light blue band */}
+      <Band tone="sky" className="border-b-2 border-line">
+        <Container className="grid items-center gap-10 pb-20 pt-10 sm:pb-24 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:pb-28 lg:pt-20">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-4 py-1.5 text-sm font-bold text-navy">
               <Spark className="h-4 w-4" />
@@ -87,16 +88,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
           </div>
           <div className="relative">
-            <div className="rounded-[2.5rem] border-2 border-navy bg-sky/35 p-4 sm:p-8">
+            <div className="rounded-[2.5rem] border-2 border-navy bg-cream p-4 shadow-[0_6px_0_0_var(--brand-navy)] sm:p-8">
               <HeroArt className="h-auto w-full" />
             </div>
             <SquiggleArrow className="absolute -bottom-8 -left-6 hidden h-14 w-28 -rotate-12 lg:block" />
           </div>
         </Container>
-      </section>
+      </Band>
 
-      {/* Quick facts */}
-      <section aria-labelledby="facts-title">
+      {/* Quick facts. The cards overlap the bottom of the hero band. */}
+      <section aria-labelledby="facts-title" className="relative -mt-12 sm:-mt-14">
         <Container>
           <h2 id="facts-title" className="sr-only">
             {h.factsLabel}
@@ -117,11 +118,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </Container>
       </section>
 
-      {/* Impact strip */}
-      <section aria-labelledby="impact-title" className="mt-16 sm:mt-20">
-        <Container>
-          <div className="surface-dark relative overflow-hidden rounded-[2rem] bg-navy px-6 py-10 text-cream sm:px-10">
-            <Spark className="absolute right-6 top-6 h-8 w-8" color="sky" />
+      {/* Impact numbers, on the navy band */}
+      <Band tone="navy" labelledBy="impact-title" className="mt-16 sm:mt-20">
+        <Container className="py-12 sm:py-16">
+          <div>
             <div className="flex flex-wrap items-center gap-3">
               <h2 id="impact-title" className="text-2xl text-cream sm:text-3xl">
                 {h.impactTitle}
@@ -151,7 +151,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             )}
           </div>
         </Container>
-      </section>
+      </Band>
 
       {/* Latest recap and game teaser */}
       <section className="mt-16 sm:mt-20">
@@ -173,7 +173,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
 
           <aside aria-labelledby="teaser-title" className="lg:pt-[3.75rem]">
-            <div className="relative h-full rounded-3xl border-2 border-dashed border-navy/40 bg-white/60 p-6 sm:p-8">
+            <div className="relative h-full rounded-3xl border-2 border-dashed border-navy/40 bg-cream/80 p-6 sm:p-8">
               <div className="flex items-center justify-between gap-3">
                 <Eyebrow>{h.teaserEyebrow}</Eyebrow>
                 <span className="rounded-full bg-sky/45 px-3 py-1 text-sm font-bold">
@@ -191,9 +191,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Invite us */}
-      <section className="mt-16 sm:mt-20">
+      <section className="mt-16 pb-14 sm:mt-20 sm:pb-16">
         <Container>
-          <div className="relative overflow-hidden rounded-[2rem] border-2 border-navy bg-orange/20 px-6 py-10 sm:px-10 md:flex md:items-center md:justify-between md:gap-8">
+          <div className="relative overflow-hidden rounded-[2rem] border-2 border-navy bg-tint-orange px-6 py-10 shadow-card sm:px-10 md:flex md:items-center md:justify-between md:gap-8">
             <div className="max-w-xl">
               <h2 className="text-2xl sm:text-3xl">{h.inviteTitle}</h2>
               <p className="mt-3 text-navy/85">{h.inviteText}</p>

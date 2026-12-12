@@ -71,6 +71,7 @@ regularly is in these folders:
 | Course outline, schedule, location, ages | `data/course.ts` |
 | Founder bios and photos | `data/team.ts` and `public/team/` |
 | Org name, tagline, logo, colors, email, Instagram, contact form | `config/site.ts` |
+| Where each color is used (bands, card shadow, dot texture) | the THEME TOKENS block at the top of `src/app/globals.css` |
 | Every other word on the site (buttons, headings, page text) | `messages/en.json` and `messages/zh.json` |
 | Notes on the Chinese translation | `messages/TRANSLATION_NOTES.md` |
 
@@ -236,12 +237,14 @@ Everything is in **`config/site.ts`**, and it takes about a minute.
 - **Tagline:** change `tagline.en` and `tagline.zh`.
 - **Logo:** put your logo file in `public/` (for example `public/logo.svg` or `public/logo.png`, square works best) and set `logo: { src: "/logo.svg" }`. The name still appears next to the logo as text.
 - **Browser tab icon:** replace `src/app/icon.svg` with your own square SVG (keep the same file name).
-- **Colors:** change the hex codes in `colors`.
+- **Colors:** change the hex codes in `colors`. `sand` is the page background behind the white cards, and `cream` is the header and the light text on navy.
+- **Where each color is used:** the **THEME TOKENS** block at the top of `src/app/globals.css` controls the light blue bands (page titles), the navy bands (one featured section per page), the card border and shadow, and the faint dot texture. Each line has a comment. For example, change `--page-dots` from `11%` to `15%` for stronger dots, or to `0%` to turn them off.
 
-> **Keep it readable.** Body text uses navy on the cream background, and
-> buttons use navy text on orange. If you change colors, check each pair at the
+> **Keep it readable.** Body text uses navy on sand, white, and light blue.
+> Text on the navy bands is cream. Buttons use navy text on orange. If you
+> change colors, check each pair at the
 > [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/).
-> Text needs a ratio of at least 4.5 to 1. The current colors pass easily.
+> Text needs a ratio of at least 4.5 to 1. The current colors all pass.
 
 The share image (what shows up when someone posts a link in iMessage or
 Slack) is created automatically from the name, tagline, and colors when the site builds.

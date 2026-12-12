@@ -23,7 +23,7 @@ export function RecapCard({
 
   return (
     <article
-      className="group relative flex h-full flex-col rounded-3xl border border-navy/10 bg-white p-6 shadow-[0_2px_0_0_rgb(20_33_61/0.06)] transition-shadow focus-within:shadow-[0_0_0_3px_var(--brand-navy)] hover:shadow-[0_6px_0_0_rgb(20_33_61/0.12)] sm:p-8"
+      className="group relative flex h-full flex-col rounded-3xl border-2 border-line bg-white p-6 text-navy shadow-card transition-shadow focus-within:shadow-[0_0_0_3px_var(--brand-orange)] hover:shadow-card-hover sm:p-8"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
         <UnitTag unit={recap.unit} label={messages.units[recap.unit]} />

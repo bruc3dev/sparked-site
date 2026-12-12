@@ -9,6 +9,7 @@ export function brandStyle(): CSSProperties {
     "--brand-navy": site.colors.navy,
     "--brand-orange": site.colors.orange,
     "--brand-cream": site.colors.cream,
+    "--brand-sand": site.colors.sand,
     "--brand-sky": site.colors.sky,
     "--brand-leaf": site.colors.leaf,
   } as CSSProperties;

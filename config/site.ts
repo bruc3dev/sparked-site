@@ -24,6 +24,7 @@ type SiteConfig = {
     navy: string;
     orange: string;
     cream: string;
+    sand: string;
     sky: string;
     leaf: string;
   };
@@ -65,10 +66,13 @@ export const site: SiteConfig = {
 
   // Brand colors. Navy is used for text, so keep it dark.
   // Orange buttons use navy text, so keep orange fairly light.
+  // To change where each color is used (bands, card shadows, the dot
+  // texture), see the THEME TOKENS block at the top of src/app/globals.css.
   colors: {
-    navy: "#14213D", // text and dark sections
+    navy: "#14213D", // text, dark bands, and the footer
     orange: "#F28C28", // buttons and highlights
-    cream: "#FBF7F0", // page background
+    cream: "#FBF7F0", // header, light text on navy, share image background
+    sand: "#EEE3CE", // page background behind the white cards
     sky: "#9CCFEA", // supporting color for doodles and tags
     leaf: "#8CC084", // supporting color for doodles and tags
   },

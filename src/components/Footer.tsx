@@ -21,8 +21,10 @@ export function Footer({ locale }: { locale: Locale }) {
     { href: href(locale, "contact"), label: nav.contact },
   ];
 
+  // The footer grows to fill any space left on short pages, so it always
+  // sits right after the content with no empty gap above it.
   return (
-    <footer className="surface-dark relative mt-20 overflow-hidden bg-navy text-cream">
+    <footer className="surface-dark relative flex-1 overflow-hidden bg-navy text-cream">
       <Atom className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 opacity-20 [&_*]:stroke-cream" />
       <Container className="relative py-12 sm:py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">

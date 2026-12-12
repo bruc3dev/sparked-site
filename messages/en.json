@@ -149,7 +149,9 @@
     "notTranslated": "This recap is only available in Chinese for now.",
     "newer": "Newer recap",
     "older": "Older recap",
-    "empty": "No recaps yet. Check back after our next class."
+    "empty": "No recaps yet. Check back after our next class.",
+    "latestTitle": "Latest recap",
+    "earlierTitle": "Earlier recaps"
   },
   "getInvolved": {
     "title": "Get involved",

@@ -46,7 +46,7 @@ export default async function LocaleLayout({
     <html lang={htmlLang[locale]} className={fontVariables} style={brandStyle()}>
       <body className="flex min-h-dvh flex-col">
         <Header locale={locale} />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        <main id="main" tabIndex={-1} className="focus:outline-none">
           {children}
         </main>
         <Footer locale={locale} />

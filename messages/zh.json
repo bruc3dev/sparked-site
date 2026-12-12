@@ -149,7 +149,9 @@
     "notTranslated": "这篇回顾暂时只有英文版。",
     "newer": "较新的回顾",
     "older": "较早的回顾",
-    "empty": "还没有课程回顾，下次课后再来看看吧。"
+    "empty": "还没有课程回顾，下次课后再来看看吧。",
+    "latestTitle": "最新回顾",
+    "earlierTitle": "往期回顾"
   },
   "getInvolved": {
     "title": "参与我们",

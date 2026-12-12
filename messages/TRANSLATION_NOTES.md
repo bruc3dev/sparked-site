@@ -32,6 +32,16 @@ Rules followed everywhere:
 | `getInvolved.volunteers*` | you | 你 | Uses 你 (casual) because it speaks to teenagers. Text for parents uses 您 (polite). |
 | `contact.adultsOnlyText` | Kids, ask a parent to contact us | 小朋友有问题的话，可以请家长帮忙联系我们。 | Make sure it reads kindly, not like a warning. |
 
+## New lines (December 2026)
+
+Every Chinese line added in the December 2026 update is listed here, so a
+Chinese-speaking parent can check them all in one place.
+
+| Where | English | Chinese | Note |
+| --- | --- | --- | --- |
+| `recaps.latestTitle` | Latest recap | 最新回顾 | |
+| `recaps.earlierTitle` | Earlier recaps | 往期回顾 | 往期 is common for "past issues". 以前的回顾 is plainer if you prefer. |
+
 ## Name idea
 
 If you want a Chinese name for the organization someday, 星火 ("spark")
