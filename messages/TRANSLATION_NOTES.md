@@ -21,7 +21,7 @@ Rules followed everywhere:
 | `data/team.ts` school | Junior | 11年级 | I used the US grade number. Families from China may think of it as 高二. |
 | everywhere | build challenge | 搭建挑战 | Could also be 动手挑战 ("hands-on challenge"). |
 | everywhere | recap | 课程回顾 | Could also be 课后小结 ("after-class summary"). |
-| everywhere | student-run nonprofit | 由学生运营的非营利组织 | Accurate, but a bit formal. 学生创办的公益组织 is warmer if you prefer. |
+| `about.intro`, `footer.program` | student-led program | 学生主导的项目 | Used until SparkED is a registered nonprofit. After that, it changes back to 非营利组织 (nonprofit). The footer line reads 新泽西州爱迪生市的一个学生主导的项目。 |
 | `about.why` | Kids see what is possible | 孩子看到了榜样 | Uses 大哥哥大姐姐 ("big brothers and sisters") for teen teachers. Natural for parents, but it is a little informal. |
 | `data/course.ts` | craft sticks | 冰棒棍 | Also called 雪糕棍. |
 | `data/course.ts` | foil boat | 锡纸船 | Most families say 锡纸 for kitchen foil, even though it is really 铝箔 (aluminum foil). |

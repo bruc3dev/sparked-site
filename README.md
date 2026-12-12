@@ -1,7 +1,13 @@
 # SparkED website
 
-The website for SparkED, a student-run nonprofit that teaches free weekly
+The website for SparkED, a student-led program that teaches free weekly
 science classes for kids ages 8 to 14 in Edison, NJ.
+
+> **Not a registered nonprofit yet.** Until SparkED is officially registered,
+> the site calls it a "student-led program" (学生主导的项目). After you register,
+> switch it back to "nonprofit" (非营利组织) in two lines of each translation
+> file, `messages/en.json` and `messages/zh.json`: `about.intro` and
+> `footer.program`. Then update the first line of this README too.
 
 The site works in English and Simplified Chinese. It is a fully static site,
 so there is no database, no logins, and no server to pay for. You edit plain
@@ -11,7 +17,7 @@ text files, and Vercel rebuilds the site for free every time you push a change.
 
 ## Before you launch: checklist
 
-- [ ] `config/site.ts`: real email, Instagram handle, Chinese school name, and (later) logo
+- [ ] `config/site.ts`: real email, Instagram handle, and (later) logo
 - [ ] `config/site.ts`: set up the contact form (see [Contact form](#7-set-up-the-contact-form))
 - [ ] `data/impact.ts`: real numbers, then set `placeholder: false`
 - [ ] `data/team.ts` and the "Our story" text in `messages/*.json`: rewrite the starter bios and story in your own words

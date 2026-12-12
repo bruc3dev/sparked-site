@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "About us",
-    "intro": "We are a student-run nonprofit that teaches free science classes to kids ages {min} to {max}.",
+    "intro": "We are a student-led program that teaches free science classes to kids ages {min} to {max}.",
     "missionTitle": "Our mission",
     "mission": "We help kids discover that science is fun. We do this through free weekly classes taught by high school students who love science.",
     "storyTitle": "Our story",
@@ -224,7 +224,7 @@
     "locationCardLabel": "Where we teach"
   },
   "footer": {
-    "nonprofit": "A student-run nonprofit in {hometown}.",
+    "program": "A student-led program in {hometown}.",
     "pagesTitle": "Pages",
     "contactTitle": "Contact",
     "privacy": "We do not collect information from children. We share class photos only with parent permission, and we never post kids' full names."

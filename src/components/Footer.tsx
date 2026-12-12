@@ -32,7 +32,7 @@ export function Footer({ locale }: { locale: Locale }) {
               {name}
             </p>
             <p className="mt-3 max-w-sm text-cream/90">{pick(site.tagline, locale)}</p>
-            <p className="mt-2 max-w-sm text-cream/90">{t(m.nonprofit)}</p>
+            <p className="mt-2 max-w-sm text-cream/90">{t(m.program)}</p>
           </div>
 
           <nav aria-labelledby="footer-pages">

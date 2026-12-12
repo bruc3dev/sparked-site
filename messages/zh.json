@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "关于我们",
-    "intro": "我们是一个由学生运营的非营利组织，为{min}至{max}岁的孩子免费教授科学课。",
+    "intro": "我们是一个学生主导的项目，为{min}至{max}岁的孩子免费教授科学课。",
     "missionTitle": "我们的使命",
     "mission": "我们帮助孩子发现科学的乐趣。我们的做法是：由热爱科学的高中生，每周免费为孩子们上课。",
     "storyTitle": "我们的故事",
@@ -224,7 +224,7 @@
     "locationCardLabel": "上课地点"
   },
   "footer": {
-    "nonprofit": "{hometown}一个由学生运营的非营利组织。",
+    "program": "{hometown}的一个学生主导的项目。",
     "pagesTitle": "页面",
     "contactTitle": "联系方式",
     "privacy": "我们不收集儿童的任何信息。课堂照片只在家长同意后才会发布，而且我们从不公开孩子的全名。"
