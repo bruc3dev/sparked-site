@@ -166,6 +166,22 @@ export function GameController({ className }: DoodleProps) {
   );
 }
 
+export function MapPin({ className }: DoodleProps) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" fill="none">
+      <ellipse cx="30" cy="55" rx="15" ry="4.5" fill={SKY} {...line} strokeWidth={2.5} />
+      <path
+        d="M30 55 C21 44 12 35 12 24 A18 18 0 0 1 48 24 C48 35 39 44 30 55 Z"
+        fill={ORANGE}
+        {...line}
+        strokeWidth={3}
+      />
+      <circle cx="30" cy="24" r="7" fill={CREAM} {...line} strokeWidth={3} />
+      <path d={sparkPath(54, 10, 7)} fill={LEAF} {...line} strokeWidth={1.5} />
+    </svg>
+  );
+}
+
 /** Big illustration for the home page: the Park the Car challenge, plus an atom and a paper plane. */
 export function HeroArt({ className }: DoodleProps) {
   return (

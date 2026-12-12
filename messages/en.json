@@ -8,9 +8,11 @@
     "recapsTitle": "Weekly recaps",
     "recapsDescription": "Short recaps of each Sunday class: what kids learned, built, and tested.",
     "getInvolvedTitle": "Get involved",
-    "getInvolvedDescription": "Sign up your child, invite us to teach at your school, or join as a teen teaching assistant.",
+    "getInvolvedDescription": "Sign up your child, invite us to teach at your school, join as a teen teaching assistant, or apply to start a chapter.",
     "contactTitle": "Contact us",
     "contactDescription": "Send {name} a message. This form is for parents and adults only.",
+    "chaptersTitle": "Start a chapter",
+    "chaptersDescription": "High school students can apply to start a {name} chapter and teach free science classes for kids ages {min} to {max} in their own community.",
     "ogAlt": "{name}: free science classes for kids"
   },
   "nav": {
@@ -19,6 +21,7 @@
     "classes": "Classes",
     "recaps": "Recaps",
     "getInvolved": "Get involved",
+    "chapters": "Start a chapter",
     "contact": "Contact",
     "mainLabel": "Main",
     "openMenu": "Open menu",
@@ -59,7 +62,10 @@
     "teaserBadge": "In the works",
     "inviteTitle": "Want us to teach at your school or group?",
     "inviteText": "We can bring a class to your school, library, or community center.",
-    "inviteButton": "Invite us to teach"
+    "inviteButton": "Invite us to teach",
+    "chapterTitle": "Start {name} in your community",
+    "chapterText": "We are just starting to offer chapters. High school students can apply to teach free science classes for kids where they live, using our lesson plans.",
+    "chapterButton": "Learn about chapters"
   },
   "about": {
     "title": "About us",
@@ -160,6 +166,7 @@
     "parentsTab": "Parents",
     "schoolsTab": "Schools and groups",
     "volunteersTab": "Teen volunteers",
+    "chapterTab": "Start a chapter",
     "donateTab": "Donate",
     "parentsEyebrow": "For parents",
     "parentsTitle": "Sign up your child",
@@ -194,10 +201,84 @@
     "volunteersHowTo": "To apply, email us at {email}. Tell us your name, grade, school, and why you want to help.",
     "volunteersButton": "Email us to apply",
     "volunteersEmailSubject": "Teaching assistant application",
+    "chapterEyebrow": "For high school students in other places",
+    "chapterTitle": "Start a chapter in your community",
+    "chapterText": "We are just starting to offer chapters. If you are a high school student and want to teach free science classes for kids where you live, you can apply to start a {name} chapter. We share our lesson plans and help you get started.",
+    "chapterListTitle": "What you need",
+    "chapterList": [
+      "A team of high school students, ideally 2 or more",
+      "A place to teach, like a library or community center",
+      "An adult at that place who agrees to supervise"
+    ],
+    "chapterButton": "Learn about chapters",
     "donateEyebrow": "Donate",
     "donateTitle": "Donations are coming later",
     "donateText": "We are not accepting donations yet. When we are ready, donations will pay for class materials like cardboard, tape, toy cars, and craft sticks. For now, the best way to help is to tell a family or a school about us.",
     "donateBadge": "Not open yet"
+  },
+  "chapters": {
+    "title": "Start a {name} chapter",
+    "intro": "We are just starting to offer chapters. If you are a high school student, you can apply to bring free {name} science classes to kids in your own community.",
+    "whatTitle": "What a chapter is",
+    "whatText": "A {name} chapter is a group of high school students who teach free, hands-on science classes for kids ages {min} to {max} in their own community. Chapters use {name}'s lesson plans, so you do not have to plan a whole course on your own.",
+    "whatNew": "We are just starting to offer chapters, so you would be one of the first.",
+    "whoTitle": "Who can start one",
+    "whoIntro": "You can apply if all of these are true:",
+    "whoList": [
+      "You are a high school student. A team of 2 or more is best.",
+      "You have a place to teach, like a Chinese school, library, community center, or after-school program.",
+      "An adult at that place agrees to supervise your classes."
+    ],
+    "provideTitle": "What {name} provides",
+    "provideIntro": "You do not have to start from nothing. Every chapter gets:",
+    "provideList": [
+      "Our lesson plans and slides",
+      "Activity guides for each class",
+      "A materials list",
+      "Translation notes for teaching in English and Chinese",
+      "An intro call with us to help you get started",
+      "Permission to use the {name} name and logo for your chapter"
+    ],
+    "askTitle": "What we ask of chapters",
+    "askList": [
+      "Teach for at least one semester.",
+      "Follow our photo and privacy rules: no full names or identifiable photos of kids without parent permission.",
+      "Send us a short recap after each class."
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      "Apply using our short online form.",
+      "Have an intro call with us.",
+      "Get our materials and plan your first class.",
+      "Teach your first class."
+    ],
+    "faqTitle": "Questions",
+    "faq": [
+      {
+        "question": "Does it cost anything?",
+        "answer": "No. It is free to apply, and we share our lesson plans and guides for free."
+      },
+      {
+        "question": "Do I need teaching experience?",
+        "answer": "No. We help you prepare before your first class."
+      },
+      {
+        "question": "Can middle school students apply?",
+        "answer": "Middle school students cannot lead a chapter. They can help as assistants, with a high school student leading the chapter."
+      },
+      {
+        "question": "How long does it take to hear back?",
+        "answer": "[FILL IN: how soon you reply to applications, for example \"We reply to every application within two weeks.\"]"
+      }
+    ],
+    "applyTitle": "Ready to apply?",
+    "applyText": "Fill out our application form, and we will reply by email.",
+    "applyUnder18": "If you are under 18, tell a parent or guardian before you apply.",
+    "applyButton": "Apply to start a chapter",
+    "applyNewTab": "(opens in a new tab)",
+    "applyNotOpen": "Not open yet",
+    "applyNotReady": "Our application form is not open yet. To ask about starting a chapter, email us at {email}.",
+    "applyQuestions": "Have a question first? Email us at {email}."
   },
   "contact": {
     "title": "Contact us",

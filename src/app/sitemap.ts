@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 /** Lists every page in both languages so search engines can find them. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "about", "classes", "recaps", "get-involved", "contact"];
+  const pages = ["", "about", "classes", "recaps", "get-involved", "chapters", "contact"];
   const recapPages = (await getAllRecapSlugs()).map((slug) => `recaps/${slug}`);
 
   return [...pages, ...recapPages].flatMap((path) => {

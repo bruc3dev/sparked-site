@@ -19,6 +19,8 @@ text files, and Vercel rebuilds the site for free every time you push a change.
 
 - [ ] `config/site.ts`: real email, Instagram handle, and (later) logo
 - [ ] `config/site.ts`: set up the contact form (see [Contact form](#7-set-up-the-contact-form))
+- [ ] `config/site.ts`: make the chapter application form and paste its link (see [The chapter application form](#the-chapter-application-form))
+- [ ] `messages/en.json` and `messages/zh.json`: write how soon you reply to chapter applications, in place of `[FILL IN ...]` and `[待填写 ...]`
 - [ ] `data/impact.ts`: real numbers, then set `placeholder: false`
 - [ ] `data/team.ts` and the "Our story" text in `messages/*.json`: rewrite the starter bios and story in your own words
 - [ ] Get Involved page: check that the sign-up steps for parents match how the Chinese school really works
@@ -71,6 +73,8 @@ regularly is in these folders:
 | Course outline, schedule, location, ages | `data/course.ts` |
 | Founder bios and photos | `data/team.ts` and `public/team/` |
 | Org name, tagline, logo, colors, email, Instagram, contact form | `config/site.ts` |
+| Chapter application link | `config/site.ts` (`chapterApplicationUrl`) |
+| Questions for the chapter application form | `CHAPTER_FORM_QUESTIONS.md` |
 | Where each color is used (bands, card shadow, dot texture) | the THEME TOKENS block at the top of `src/app/globals.css` |
 | Every other word on the site (buttons, headings, page text) | `messages/en.json` and `messages/zh.json` |
 | Notes on the Chinese translation | `messages/TRANSLATION_NOTES.md` |
@@ -288,6 +292,31 @@ plenty for a small group. A hidden "honeypot" field blocks most spam bots.
 
 The form says clearly that it is for parents and adults only. Teen volunteers
 are asked to email you instead.
+
+### The chapter application form
+
+High school students in other places can apply to start a SparkED chapter on
+the **Start a chapter** page (`/en/chapters/` and `/zh/chapters/`). The page
+links to it from the Get involved page, the footer, and the bottom of the
+home page. It is not in the top menu.
+
+The application itself is a Google Form that you make. We do not collect it
+on our own site.
+
+1. Make the form with the questions in `CHAPTER_FORM_QUESTIONS.md`.
+2. Paste its link into `config/site.ts`:
+
+   ```ts
+   chapterApplicationUrl: "https://forms.gle/abc123",
+   ```
+
+3. In `messages/en.json` and `messages/zh.json`, find the question "How long
+   does it take to hear back?" and write the real answer in place of
+   `[FILL IN ...]` and `[待填写 ...]`.
+
+Until you paste the link, the **Apply to start a chapter** button shows
+"Not open yet" and asks students to email you. `npm run check` reminds you
+about both steps.
 
 ---
 

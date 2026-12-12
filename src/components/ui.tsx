@@ -259,4 +259,27 @@ export function SectionTitle({
   );
 }
 
+/** A list with a green check mark before each item. */
+export function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <CheckIcon />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={cx("mt-1 h-5 w-5 shrink-0", className)} aria-hidden="true" fill="none">
+      <circle cx="12" cy="12" r="10" fill="var(--brand-leaf)" stroke="var(--brand-navy)" strokeWidth="2" />
+      <path d="M7.5 12.5l3 3 6-6.5" stroke="var(--brand-navy)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export { cx };

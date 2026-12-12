@@ -6,6 +6,7 @@ import {
   GameController,
   Heart,
   HeroArt,
+  MapPin,
   Rocket,
   Spark,
   SquiggleArrow,
@@ -208,6 +209,29 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </Container>
       </section>
+
+      {/* Start a chapter: a small callout band right above the footer */}
+      <Band tone="leaf" labelledBy="chapter-callout-title" className="border-t-2 border-line">
+        <Container className="py-10 sm:py-12 md:flex md:items-center md:justify-between md:gap-8">
+          <div className="flex items-start gap-4">
+            <MapPin className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
+            <div className="max-w-xl">
+              <h2 id="chapter-callout-title" className="text-2xl">
+                {t(h.chapterTitle)}
+              </h2>
+              <p className="mt-2 text-navy/85">{h.chapterText}</p>
+            </div>
+          </div>
+          <ButtonLink
+            href={href(locale, "chapters")}
+            variant="secondary"
+            className="mt-6 w-full shrink-0 md:mt-0 md:w-auto"
+          >
+            {h.chapterButton}
+            <span aria-hidden="true">→</span>
+          </ButtonLink>
+        </Container>
+      </Band>
     </>
   );
 }

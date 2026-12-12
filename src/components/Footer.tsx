@@ -18,6 +18,7 @@ export function Footer({ locale }: { locale: Locale }) {
     { href: href(locale, "classes"), label: nav.classes },
     { href: href(locale, "recaps"), label: nav.recaps },
     { href: href(locale, "get-involved"), label: nav.getInvolved },
+    { href: href(locale, "chapters"), label: nav.chapters },
     { href: href(locale, "contact"), label: nav.contact },
   ];
 

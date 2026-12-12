@@ -8,9 +8,11 @@
     "recapsTitle": "每周课程回顾",
     "recapsDescription": "每节周日科学课的简短回顾：孩子们学了什么、做了什么、测试了什么。",
     "getInvolvedTitle": "参与我们",
-    "getInvolvedDescription": "为孩子报名、邀请我们去您的学校上课，或者作为青少年助教加入我们。",
+    "getInvolvedDescription": "为孩子报名、邀请我们去您的学校上课、作为青少年助教加入我们，或者申请创办分部。",
     "contactTitle": "联系我们",
     "contactDescription": "给{name}留言。此表单仅供家长和成人使用。",
+    "chaptersTitle": "创办分部",
+    "chaptersDescription": "高中生可以申请创办{name}分部，在自己的社区为{min}至{max}岁的孩子免费上科学课。",
     "ogAlt": "{name}：儿童免费科学课"
   },
   "nav": {
@@ -19,6 +21,7 @@
     "classes": "课程",
     "recaps": "课程回顾",
     "getInvolved": "参与我们",
+    "chapters": "创办分部",
     "contact": "联系我们",
     "mainLabel": "主导航",
     "openMenu": "打开菜单",
@@ -59,7 +62,10 @@
     "teaserBadge": "开发中",
     "inviteTitle": "希望我们去您的学校或团体上课吗？",
     "inviteText": "我们可以把科学课带到您的学校、图书馆或社区中心。",
-    "inviteButton": "邀请我们上课"
+    "inviteButton": "邀请我们上课",
+    "chapterTitle": "在你的社区创办{name}分部",
+    "chapterText": "我们刚开始开放分部申请。高中生可以申请使用我们的教案，在自己住的地方为孩子们免费上科学课。",
+    "chapterButton": "了解分部"
   },
   "about": {
     "title": "关于我们",
@@ -160,6 +166,7 @@
     "parentsTab": "家长",
     "schoolsTab": "学校和团体",
     "volunteersTab": "青少年志愿者",
+    "chapterTab": "创办分部",
     "donateTab": "捐款",
     "parentsEyebrow": "家长",
     "parentsTitle": "为孩子报名",
@@ -194,10 +201,84 @@
     "volunteersHowTo": "申请方法：发邮件到 {email}，写上你的姓名、年级、学校，以及你想参加的原因。",
     "volunteersButton": "发邮件申请",
     "volunteersEmailSubject": "助教申请",
+    "chapterEyebrow": "其他地方的高中生",
+    "chapterTitle": "在你的社区创办分部",
+    "chapterText": "我们刚开始开放分部申请。如果你是高中生，想在自己住的地方为孩子们免费上科学课，可以申请创办{name}分部。我们会分享我们的教案，并帮助你们开始。",
+    "chapterListTitle": "你需要",
+    "chapterList": [
+      "一个高中生团队，最好有2人或以上",
+      "一个上课的地方，例如图书馆或社区中心",
+      "那个地方有一位成人同意负责监督"
+    ],
+    "chapterButton": "了解分部",
     "donateEyebrow": "捐款",
     "donateTitle": "捐款功能稍后开放",
     "donateText": "我们暂时还不接受捐款。将来开放后，捐款会用来购买纸板、胶带、玩具车、冰棒棍等上课材料。现在，帮助我们最好的方式，是把我们介绍给其他家庭或学校。",
     "donateBadge": "暂未开放"
+  },
+  "chapters": {
+    "title": "创办{name}分部",
+    "intro": "我们刚开始开放分部申请。如果你是高中生，可以申请把{name}的免费科学课带给你所在社区的孩子。",
+    "whatTitle": "什么是分部",
+    "whatText": "{name}分部是一群高中生，在自己的社区为{min}至{max}岁的孩子免费上动手的科学课。分部使用{name}的教案，所以你们不需要自己设计整套课程。",
+    "whatNew": "我们刚开始开放分部申请，所以你们会是最早的分部之一。",
+    "whoTitle": "谁可以申请",
+    "whoIntro": "以下条件都符合，就可以申请：",
+    "whoList": [
+      "你是高中生。最好是2人或以上的团队。",
+      "你们有上课的地方，例如中文学校、图书馆、社区中心或课后项目。",
+      "那个地方有一位成人同意负责监督你们的课。"
+    ],
+    "provideTitle": "{name}提供什么",
+    "provideIntro": "你们不需要从零开始。每个分部都会得到：",
+    "provideList": [
+      "我们的教案和课件",
+      "每节课的活动指南",
+      "一份材料清单",
+      "中英文翻译说明，方便用两种语言上课",
+      "和我们进行一次介绍通话，帮助你们开始",
+      "允许你们的分部使用{name}的名字和标志"
+    ],
+    "askTitle": "我们对分部的要求",
+    "askList": [
+      "至少教一个学期。",
+      "遵守我们的照片和隐私规定：没有家长同意，不能发布孩子的全名或能认出孩子的照片。",
+      "每次上完课后，给我们发一篇简短的课程回顾。"
+    ],
+    "stepsTitle": "申请流程",
+    "steps": [
+      "填写我们简短的网上申请表。",
+      "和我们进行一次介绍通话。",
+      "拿到我们的教学材料，准备你们的第一节课。",
+      "上你们的第一节课。"
+    ],
+    "faqTitle": "常见问题",
+    "faq": [
+      {
+        "question": "需要付费吗？",
+        "answer": "不需要。申请是免费的，我们的教案和指南也免费分享。"
+      },
+      {
+        "question": "需要有教学经验吗？",
+        "answer": "不需要。在你们上第一节课之前，我们会帮你们做好准备。"
+      },
+      {
+        "question": "初中生可以申请吗？",
+        "answer": "初中生不能负责带领分部，但可以在高中生的带领下担任助教。"
+      },
+      {
+        "question": "申请后多久会收到回复？",
+        "answer": "[待填写：多久回复申请，例如“每一份申请，我们都会在两周内回复。”]"
+      }
+    ],
+    "applyTitle": "准备好申请了吗？",
+    "applyText": "填写我们的申请表，我们会通过电子邮件回复你。",
+    "applyUnder18": "如果你未满18岁，申请前请先告诉家长或监护人。",
+    "applyButton": "申请创办分部",
+    "applyNewTab": "（在新标签页中打开）",
+    "applyNotOpen": "暂未开放",
+    "applyNotReady": "我们的申请表还没有开放。想了解如何创办分部，请发邮件到 {email}。",
+    "applyQuestions": "想先问问题？请发邮件到 {email}。"
   },
   "contact": {
     "title": "联系我们",

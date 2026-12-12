@@ -33,6 +33,7 @@ type SiteConfig = {
     instagram: string;
     formspreeId: string;
   };
+  chapterApplicationUrl: string;
   partnerSchool: Bilingual;
   foundersSchool: Bilingual;
   hometown: Bilingual;
@@ -86,6 +87,14 @@ export const site: SiteConfig = {
     // Leave it empty until you set it up. The form will ask people to email you instead.
     formspreeId: "",
   },
+
+  // Link to the Google Form where students apply to start a chapter.
+  // Paste the full link, for example "https://forms.gle/abc123".
+  // While this is empty, the Apply button on the chapters page is turned off
+  // and asks people to email you instead.
+  // See CHAPTER_FORM_QUESTIONS.md for the questions to put in the form.
+  // PLACEHOLDER: paste your Google Form link here.
+  chapterApplicationUrl: "",
 
   // The Chinese school where we teach.
   partnerSchool: { en: "HuaXia Chinese School", zh: "华夏中文学校" },

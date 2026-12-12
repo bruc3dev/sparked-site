@@ -41,6 +41,66 @@ Chinese-speaking parent can check them all in one place.
 | --- | --- | --- | --- |
 | `recaps.latestTitle` | Latest recap | 最新回顾 | |
 | `recaps.earlierTitle` | Earlier recaps | 往期回顾 | 往期 is common for "past issues". 以前的回顾 is plainer if you prefer. |
+| `meta.getInvolvedDescription` | Sign up your child, invite us to teach at your school, join as a teen teaching assistant, or apply to start a chapter. | 为孩子报名、邀请我们去您的学校上课、作为青少年助教加入我们，或者申请创办分部。 | |
+| `meta.chaptersTitle` | Start a chapter | 创办分部 | |
+| `meta.chaptersDescription` | High school students can apply to start a {name} chapter and teach free science classes for kids ages {min} to {max} in their own community. | 高中生可以申请创办{name}分部，在自己的社区为{min}至{max}岁的孩子免费上科学课。 | |
+| `nav.chapters` | Start a chapter | 创办分部 | Your wording. 分部 is used for "chapter" everywhere. |
+| `home.chapterTitle` | Start {name} in your community | 在你的社区创办{name}分部 | |
+| `home.chapterText` | We are just starting to offer chapters. High school students can apply to teach free science classes for kids where they live, using our lesson plans. | 我们刚开始开放分部申请。高中生可以申请使用我们的教案，在自己住的地方为孩子们免费上科学课。 | |
+| `home.chapterButton` | Learn about chapters | 了解分部 | |
+| `getInvolved.chapterTab` | Start a chapter | 创办分部 | |
+| `getInvolved.chapterEyebrow` | For high school students in other places | 其他地方的高中生 | Means "high school students in other places". |
+| `getInvolved.chapterTitle` | Start a chapter in your community | 在你的社区创办分部 | |
+| `getInvolved.chapterText` | We are just starting to offer chapters. If you are a high school student and want to teach free science classes for kids where you live, you can apply to start a {name} chapter. We share our lesson plans and help you get started. | 我们刚开始开放分部申请。如果你是高中生，想在自己住的地方为孩子们免费上科学课，可以申请创办{name}分部。我们会分享我们的教案，并帮助你们开始。 | Uses 你 (casual), because it speaks to teenagers, like the volunteer section. |
+| `getInvolved.chapterListTitle` | What you need | 你需要 | |
+| `getInvolved.chapterList[0]` | A team of high school students, ideally 2 or more | 一个高中生团队，最好有2人或以上 | |
+| `getInvolved.chapterList[1]` | A place to teach, like a library or community center | 一个上课的地方，例如图书馆或社区中心 | |
+| `getInvolved.chapterList[2]` | An adult at that place who agrees to supervise | 那个地方有一位成人同意负责监督 | |
+| `getInvolved.chapterButton` | Learn about chapters | 了解分部 | |
+| `chapters.title` | Start a {name} chapter | 创办{name}分部 | |
+| `chapters.intro` | We are just starting to offer chapters. If you are a high school student, you can apply to bring free {name} science classes to kids in your own community. | 我们刚开始开放分部申请。如果你是高中生，可以申请把{name}的免费科学课带给你所在社区的孩子。 | The whole chapters page uses 你 / 你们 (casual), because it speaks to high school students. |
+| `chapters.whatTitle` | What a chapter is | 什么是分部 | |
+| `chapters.whatText` | A {name} chapter is a group of high school students who teach free, hands-on science classes for kids ages {min} to {max} in their own community. Chapters use {name}'s lesson plans, so you do not have to plan a whole course on your own. | {name}分部是一群高中生，在自己的社区为{min}至{max}岁的孩子免费上动手的科学课。分部使用{name}的教案，所以你们不需要自己设计整套课程。 | 动手的科学课 is a literal "hands-on science classes". 动手实践 sounds more formal. |
+| `chapters.whatNew` | We are just starting to offer chapters, so you would be one of the first. | 我们刚开始开放分部申请，所以你们会是最早的分部之一。 | |
+| `chapters.whoTitle` | Who can start one | 谁可以申请 | |
+| `chapters.whoIntro` | You can apply if all of these are true: | 以下条件都符合，就可以申请： | |
+| `chapters.whoList[0]` | You are a high school student. A team of 2 or more is best. | 你是高中生。最好是2人或以上的团队。 | |
+| `chapters.whoList[1]` | You have a place to teach, like a Chinese school, library, community center, or after-school program. | 你们有上课的地方，例如中文学校、图书馆、社区中心或课后项目。 | |
+| `chapters.whoList[2]` | An adult at that place agrees to supervise your classes. | 那个地方有一位成人同意负责监督你们的课。 | |
+| `chapters.provideTitle` | What {name} provides | {name}提供什么 | |
+| `chapters.provideIntro` | You do not have to start from nothing. Every chapter gets: | 你们不需要从零开始。每个分部都会得到： | |
+| `chapters.provideList[0]` | Our lesson plans and slides | 我们的教案和课件 | 课件 is the usual word for teaching slides. |
+| `chapters.provideList[1]` | Activity guides for each class | 每节课的活动指南 | |
+| `chapters.provideList[2]` | A materials list | 一份材料清单 | |
+| `chapters.provideList[3]` | Translation notes for teaching in English and Chinese | 中英文翻译说明，方便用两种语言上课 | Means "translation notes, so you can teach in two languages". |
+| `chapters.provideList[4]` | An intro call with us to help you get started | 和我们进行一次介绍通话，帮助你们开始 | 通话 covers both a phone call and a video call. |
+| `chapters.provideList[5]` | Permission to use the {name} name and logo for your chapter | 允许你们的分部使用{name}的名字和标志 | |
+| `chapters.askTitle` | What we ask of chapters | 我们对分部的要求 | |
+| `chapters.askList[0]` | Teach for at least one semester. | 至少教一个学期。 | |
+| `chapters.askList[1]` | Follow our photo and privacy rules: no full names or identifiable photos of kids without parent permission. | 遵守我们的照片和隐私规定：没有家长同意，不能发布孩子的全名或能认出孩子的照片。 | 能认出孩子的照片 means "photos where a child can be recognized". |
+| `chapters.askList[2]` | Send us a short recap after each class. | 每次上完课后，给我们发一篇简短的课程回顾。 | |
+| `chapters.stepsTitle` | How it works | 申请流程 | |
+| `chapters.steps[0]` | Apply using our short online form. | 填写我们简短的网上申请表。 | |
+| `chapters.steps[1]` | Have an intro call with us. | 和我们进行一次介绍通话。 | |
+| `chapters.steps[2]` | Get our materials and plan your first class. | 拿到我们的教学材料，准备你们的第一节课。 | |
+| `chapters.steps[3]` | Teach your first class. | 上你们的第一节课。 | |
+| `chapters.faqTitle` | Questions | 常见问题 | |
+| `chapters.faq[0].question` | Does it cost anything? | 需要付费吗？ | |
+| `chapters.faq[0].answer` | No. It is free to apply, and we share our lesson plans and guides for free. | 不需要。申请是免费的，我们的教案和指南也免费分享。 | |
+| `chapters.faq[1].question` | Do I need teaching experience? | 需要有教学经验吗？ | |
+| `chapters.faq[1].answer` | No. We help you prepare before your first class. | 不需要。在你们上第一节课之前，我们会帮你们做好准备。 | |
+| `chapters.faq[2].question` | Can middle school students apply? | 初中生可以申请吗？ | 初中 in China is grades 7 to 9. US middle school is usually grades 6 to 8. Close enough for this question. |
+| `chapters.faq[2].answer` | Middle school students cannot lead a chapter. They can help as assistants, with a high school student leading the chapter. | 初中生不能负责带领分部，但可以在高中生的带领下担任助教。 | |
+| `chapters.faq[3].question` | How long does it take to hear back? | 申请后多久会收到回复？ | |
+| `chapters.faq[3].answer` | [FILL IN: how soon you reply to applications, for example "We reply to every application within two weeks."] | [待填写：多久回复申请，例如“每一份申请，我们都会在两周内回复。”] | Placeholder. Write the real answer in both files, in place of the brackets. |
+| `chapters.applyTitle` | Ready to apply? | 准备好申请了吗？ | |
+| `chapters.applyText` | Fill out our application form, and we will reply by email. | 填写我们的申请表，我们会通过电子邮件回复你。 | |
+| `chapters.applyUnder18` | If you are under 18, tell a parent or guardian before you apply. | 如果你未满18岁，申请前请先告诉家长或监护人。 | |
+| `chapters.applyButton` | Apply to start a chapter | 申请创办分部 | |
+| `chapters.applyNewTab` | (opens in a new tab) | （在新标签页中打开） | Read aloud by screen readers only. It is not shown on the page. |
+| `chapters.applyNotOpen` | Not open yet | 暂未开放 | |
+| `chapters.applyNotReady` | Our application form is not open yet. To ask about starting a chapter, email us at {email}. | 我们的申请表还没有开放。想了解如何创办分部，请发邮件到 {email}。 | |
+| `chapters.applyQuestions` | Have a question first? Email us at {email}. | 想先问问题？请发邮件到 {email}。 | |
 
 ## Name idea
 

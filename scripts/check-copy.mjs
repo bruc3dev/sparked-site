@@ -69,10 +69,23 @@ const reminders = [
   [config.includes('"your.handle"'), "config/site.ts: Instagram handle is still the placeholder"],
   [config.includes("[Chinese School Name]"), "config/site.ts: the Chinese school name is still a placeholder"],
   [/formspreeId:\s*""/.test(config), "config/site.ts: formspreeId is empty, so the contact form is turned off"],
+  [/chapterApplicationUrl:\s*""/.test(config), "config/site.ts: chapterApplicationUrl is empty, so the chapter Apply button is turned off"],
   [config.includes("logo: { src: null }"), "config/site.ts: no logo file yet (the placeholder logo is shown)"],
   [config.includes("sparked-site.vercel.app"), "config/site.ts: url is still the default. Update it after you connect your domain."],
   [/placeholder:\s*true/.test(impact), "data/impact.ts: impact numbers are still marked as sample numbers"],
 ];
+
+// Text you still need to write is marked [FILL IN ...] in English and [待填写 ...] in Chinese.
+for (const file of folders.flatMap(listFiles)) {
+  if (file.endsWith("TRANSLATION_NOTES.md")) continue;
+  const lines = fs.readFileSync(path.join(root, file), "utf8").split("\n");
+  lines.forEach((line, i) => {
+    if (/\[FILL IN|\[待填写/.test(line)) {
+      reminders.push([true, `${file}:${i + 1}: has text marked [FILL IN] or [待填写] that you still need to write`]);
+    }
+  });
+}
+
 const open = reminders.filter(([isOpen]) => isOpen);
 if (open.length) {
   console.log("\nReminders (these do not block anything):");
