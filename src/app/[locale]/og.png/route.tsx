@@ -8,7 +8,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@config/site";
 import { theme } from "@config/theme";
 import { course } from "@data/course";
-import { splitAccents, withoutAccents } from "@/lib/accent";
+import { splitAccents, splitClauses, withoutAccents } from "@/lib/accent";
 import { getMessages, isLocale, locales, pick, type Locale } from "@/lib/i18n";
 import { makeT } from "@/lib/site";
 
@@ -39,22 +39,18 @@ async function loadFont(family: string, weight: number, text: string, italic = f
 /**
  * Splits the headline into lines, and each line into pieces that are either
  * plain or accented. English wraps between words. Chinese starts a new line
- * after each comma so the line breaks look natural.
+ * after each comma.
  */
 function headlineLines(tagline: string, isChinese: boolean) {
-  const pieces = splitAccents(tagline).flatMap(({ text, accent }) =>
-    text
-      .split(isChinese ? /(?<=，)/ : /\s+/)
-      .filter(Boolean)
-      .map((piece) => ({ piece, accent })),
-  );
-  if (!isChinese) return [pieces];
-  const lines: (typeof pieces)[] = [[]];
-  for (const item of pieces) {
-    lines[lines.length - 1].push(item);
-    if (item.piece.endsWith("，")) lines.push([]);
-  }
-  return lines.filter((line) => line.length > 0);
+  if (isChinese) return splitClauses(tagline);
+  return [
+    splitAccents(tagline).flatMap(({ text, accent }) =>
+      text
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((word) => ({ text: word, accent })),
+    ),
+  ];
 }
 
 export async function GET(
@@ -139,7 +135,7 @@ export async function GET(
         >
           {headlineLines(tagline, isChinese).map((line, i) => (
             <div key={i} style={{ display: "flex", flexWrap: "wrap" }}>
-              {line.map(({ piece, accent }, j) => (
+              {line.map(({ text, accent }, j) => (
                 <div
                   key={j}
                   style={{
@@ -149,7 +145,7 @@ export async function GET(
                     fontStyle: accent && !isChinese ? "italic" : "normal",
                   }}
                 >
-                  {piece}
+                  {text}
                 </div>
               ))}
             </div>

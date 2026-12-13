@@ -44,7 +44,10 @@ export function href(locale: Locale, path = ""): string {
   return clean ? `/${locale}/${clean}/` : `/${locale}/`;
 }
 
-export const instagramUrl = `https://www.instagram.com/${site.contact.instagram}/`;
+/** Link to our Instagram page, or null while there is no handle in config/site.ts. */
+export const instagramUrl = site.contact.instagram.trim()
+  ? `https://www.instagram.com/${site.contact.instagram.trim()}/`
+  : null;
 
 export function formspreeConfigured(): boolean {
   return site.contact.formspreeId.trim().length > 0;

@@ -17,7 +17,7 @@ text files, and Vercel rebuilds the site for free every time you push a change.
 
 ## Before you launch: checklist
 
-- [ ] `config/site.ts`: real email, Instagram handle, and (later) logo
+- [ ] `config/site.ts`: Instagram handle (hidden on the site until you add one) and (later) logo
 - [ ] `config/site.ts`: set up the contact form (see [Contact form](#7-set-up-the-contact-form))
 - [ ] `config/site.ts`: make the chapter application form and paste its link (see [The chapter application form](#the-chapter-application-form))
 - [ ] `messages/en.json` and `messages/zh.json`: write how soon you reply to chapter applications, in place of `[FILL IN ...]` and `[待填写 ...]`

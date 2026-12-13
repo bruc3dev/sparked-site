@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment, type ComponentProps, type ReactNode } from "react";
-import { splitAccents } from "@/lib/accent";
+import { splitClauses } from "@/lib/accent";
 
 export function cx(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
@@ -16,16 +16,27 @@ export function Container({ children, className }: { children: ReactNode; classN
 
 /**
  * Shows a headline, with the words between *asterisks* in the accent color.
- * Chinese has no spaces, so <wbr> marks the edges of the accent words as good
- * places to start a new line.
+ * Chinese has no spaces, so each part between commas is kept together when it
+ * fits, and <wbr> marks the edges of the accent words as the next best places
+ * to start a new line.
  */
 export function Accent({ children }: { children: string }) {
-  return splitAccents(children).map((part, i) => (
-    <Fragment key={i}>
-      {i > 0 && <wbr />}
-      {part.accent ? <em className="accent">{part.text}</em> : part.text}
-    </Fragment>
-  ));
+  const clauses = splitClauses(children);
+  return clauses.map((clause, i) => {
+    const parts = clause.map((part, j) => (
+      <Fragment key={j}>
+        {j > 0 && <wbr />}
+        {part.accent ? <em className="accent">{part.text}</em> : part.text}
+      </Fragment>
+    ));
+    return clauses.length > 1 ? (
+      <span key={i} className="inline-block">
+        {parts}
+      </span>
+    ) : (
+      <Fragment key={i}>{parts}</Fragment>
+    );
+  });
 }
 
 /** Small letterspaced capitals above a headline. */

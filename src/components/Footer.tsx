@@ -73,16 +73,18 @@ export function Footer({ locale }: { locale: Locale }) {
                   {site.contact.email}
                 </a>
               </p>
-              <p>
-                <a
-                  href={instagramUrl}
-                  className={linkClass}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Instagram: @{site.contact.instagram}
-                </a>
-              </p>
+              {instagramUrl && (
+                <p>
+                  <a
+                    href={instagramUrl}
+                    className={linkClass}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Instagram: @{site.contact.instagram}
+                  </a>
+                </p>
+              )}
             </Column>
           </div>
         </div>

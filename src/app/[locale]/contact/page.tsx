@@ -87,19 +87,21 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 </a>
               </dd>
             </div>
-            <div className="border-t border-rule py-5">
-              <dt className="text-navy/75">{m.instagramCardLabel}</dt>
-              <dd className="mt-1 text-lg">
-                <a
-                  href={instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={textLinkClass}
-                >
-                  @{site.contact.instagram}
-                </a>
-              </dd>
-            </div>
+            {instagramUrl && (
+              <div className="border-t border-rule py-5">
+                <dt className="text-navy/75">{m.instagramCardLabel}</dt>
+                <dd className="mt-1 text-lg">
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={textLinkClass}
+                  >
+                    @{site.contact.instagram}
+                  </a>
+                </dd>
+              </div>
+            )}
             <div className="border-t border-rule py-5">
               <dt className="text-navy/75">{m.locationCardLabel}</dt>
               <dd className="mt-1">

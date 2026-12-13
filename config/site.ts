@@ -60,10 +60,11 @@ export const site: SiteConfig = {
   logo: { src: null },
 
   contact: {
-    // PLACEHOLDER: your organization email.
-    email: "hello@example.org",
-    // PLACEHOLDER: your Instagram handle, without the @.
-    instagram: "your.handle",
+    // The email shown on the site.
+    email: "bruc33848@gmail.com",
+    // Your Instagram handle, without the @, for example "sparked.nj".
+    // While this is empty, Instagram is not shown anywhere on the site.
+    instagram: "",
     // The form ID from formspree.io (the part after /f/ in your form link).
     // Leave it empty until you set it up. The form will ask people to email you instead.
     formspreeId: "",

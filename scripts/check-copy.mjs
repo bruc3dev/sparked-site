@@ -68,7 +68,7 @@ const photos = fs.readFileSync(path.join(root, "data/photos.ts"), "utf8");
 const team = fs.readFileSync(path.join(root, "data/team.ts"), "utf8");
 const reminders = [
   [config.includes("hello@example.org"), "config/site.ts: email is still the placeholder hello@example.org"],
-  [config.includes('"your.handle"'), "config/site.ts: Instagram handle is still the placeholder"],
+  [/instagram:\s*""/.test(config), "config/site.ts: no Instagram handle yet, so Instagram is not shown on the site"],
   [config.includes("[Chinese School Name]"), "config/site.ts: the Chinese school name is still a placeholder"],
   [/formspreeId:\s*""/.test(config), "config/site.ts: formspreeId is empty, so the contact form is turned off"],
   [/chapterApplicationUrl:\s*""/.test(config), "config/site.ts: chapterApplicationUrl is empty, so the chapter Apply button is turned off"],
