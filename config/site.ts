@@ -51,8 +51,8 @@ export const site: SiteConfig = {
   },
 
   // Your live web address, with no slash at the end.
-  // PLACEHOLDER: change this after you connect your own domain.
-  url: "https://sparked-site.vercel.app",
+  // Change this after you connect your own domain.
+  url: "https://sparked-site1.vercel.app",
 
   // Logo: put your logo file in the /public folder, then write its path here,
   // for example "/logo.svg" or "/logo.png". A square image works best.
