@@ -1,9 +1,9 @@
 /**
  * SITE SETTINGS
  *
- * This is the one place to change the organization name, logo, colors,
- * and contact info. Every page reads from this file, so one edit here
- * updates the whole site.
+ * This is the one place to change the organization name, logo, and contact
+ * info. Every page reads from this file, so one edit here updates the whole
+ * site. Colors are next door, in config/theme.ts.
  *
  * Text that appears in both languages is written like this:
  *   { en: "English text", zh: "中文" }
@@ -20,14 +20,6 @@ type SiteConfig = {
   description: Bilingual;
   url: string;
   logo: { src: string | null };
-  colors: {
-    navy: string;
-    orange: string;
-    cream: string;
-    sand: string;
-    sky: string;
-    leaf: string;
-  };
   contact: {
     email: string;
     instagram: string;
@@ -44,10 +36,12 @@ export const site: SiteConfig = {
   // name in both places.
   name: { en: "SparkED", zh: "SparkED" },
 
-  // Short line shown on the home page and in link previews.
+  // The big headline on the home page, also used in the footer and in link
+  // previews. Words between *asterisks* are shown in the accent color, and in
+  // italics in English.
   tagline: {
-    en: "Science, taught by students who love it.",
-    zh: "热爱科学的学生，带孩子发现科学的乐趣。",
+    en: "Science, taught by students who *love it.*",
+    zh: "热爱科学的学生，带孩子*发现科学的乐趣。*",
   },
 
   // One or two sentences that Google shows under your site name.
@@ -62,21 +56,8 @@ export const site: SiteConfig = {
 
   // Logo: put your logo file in the /public folder, then write its path here,
   // for example "/logo.svg" or "/logo.png". A square image works best.
-  // Leave it as null to show the placeholder logo.
+  // Leave it as null to show only the name, set in the headline font.
   logo: { src: null },
-
-  // Brand colors. Navy is used for text, so keep it dark.
-  // Orange buttons use navy text, so keep orange fairly light.
-  // To change where each color is used (bands, card shadows, the dot
-  // texture), see the THEME TOKENS block at the top of src/app/globals.css.
-  colors: {
-    navy: "#14213D", // text, dark bands, and the footer
-    orange: "#F28C28", // buttons and highlights
-    cream: "#FBF7F0", // header, light text on navy, share image background
-    sand: "#EEE3CE", // page background behind the white cards
-    sky: "#9CCFEA", // supporting color for doodles and tags
-    leaf: "#8CC084", // supporting color for doodles and tags
-  },
 
   contact: {
     // PLACEHOLDER: your organization email.

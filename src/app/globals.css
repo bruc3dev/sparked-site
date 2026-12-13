@@ -1,138 +1,72 @@
 @import "tailwindcss";
 
 /*
- * COLORS
- *
- * The color codes (hex values) live in config/site.ts. The layout sets them
- * as --brand-* variables on <html>. The values right below are only a
- * fallback, so change colors in config/site.ts, not here.
- *
- * The THEME TOKENS block decides where each brand color is used: the page
- * background, cards, bands, and the dot texture. Tweak the look here.
- * "color-mix(in srgb, X 30%, white)" means "30% of X, the rest white".
- * After a change, check that text is still easy to read (see the README).
+ * COLORS come from config/theme.ts. The layout sets them as --theme-* variables
+ * on <html>, and the lines below turn them into classes like bg-navy,
+ * text-accent, and border-rule. Do not write color codes in this file.
  */
-:root {
-  --brand-navy: #14213d;
-  --brand-orange: #f28c28;
-  --brand-cream: #fbf7f0;
-  --brand-sand: #eee3ce;
-  --brand-sky: #9ccfea;
-  --brand-leaf: #8cc084;
-
-  /* THEME TOKENS */
-  /* Page background, and the faint dot grid on top of it. */
-  --page-bg: var(--brand-sand);
-  --page-dots: color-mix(in srgb, var(--brand-navy) 11%, transparent);
-  --dot-spacing: 22px;
-
-  /* White cards: border color and the soft offset shadow under them. */
-  --card-border: color-mix(in srgb, var(--brand-navy) 18%, white);
-  --card-shadow: color-mix(in srgb, var(--brand-navy) 16%, transparent);
-
-  /* Full-width color bands. Sky: page titles. Navy: one featured section per page. */
-  --band-sky: color-mix(in srgb, var(--brand-sky) 42%, white);
-  --band-sky-dots: color-mix(in srgb, var(--brand-navy) 9%, transparent);
-  --band-leaf: color-mix(in srgb, var(--brand-leaf) 35%, white);
-  --band-navy: var(--brand-navy);
-  --band-navy-dots: color-mix(in srgb, var(--brand-cream) 9%, transparent);
-
-  /* Light tints for boxes and tags. They are solid, so they look the same on any background. */
-  --tint-sky: color-mix(in srgb, var(--brand-sky) 30%, white);
-  --tint-leaf: color-mix(in srgb, var(--brand-leaf) 28%, white);
-  --tint-orange: color-mix(in srgb, var(--brand-orange) 22%, white);
-
-  /* A darker orange that is readable as small text on every light background above. */
-  --orange-ink: color-mix(in srgb, var(--brand-orange) 55%, black);
-}
-
 @theme inline {
-  --color-navy: var(--brand-navy);
-  --color-orange: var(--brand-orange);
-  --color-cream: var(--brand-cream);
-  --color-sand: var(--brand-sand);
-  --color-sky: var(--brand-sky);
-  --color-leaf: var(--brand-leaf);
-  --color-orange-ink: var(--orange-ink);
-  --color-line: var(--card-border);
-  --color-band-sky: var(--band-sky);
-  --color-band-leaf: var(--band-leaf);
-  --color-band-navy: var(--band-navy);
-  --color-tint-sky: var(--tint-sky);
-  --color-tint-leaf: var(--tint-leaf);
-  --color-tint-orange: var(--tint-orange);
+  --color-paper: var(--theme-paper);
+  --color-shade: var(--theme-shade);
+  --color-navy: var(--theme-navy);
+  --color-accent: var(--theme-accent);
+  --color-accent-on-navy: var(--theme-accent-on-navy);
+  --color-rule: var(--theme-rule);
 
-  --shadow-card: 0 5px 0 0 var(--card-shadow);
-  --shadow-card-hover: 0 8px 0 0 var(--card-shadow);
+  /* Large paragraphs keep the line spacing set on the page below. */
+  --text-lg--line-height: initial;
 
-  --font-heading:
-    var(--font-fredoka), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
-  --font-sans:
-    var(--font-nunito), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
 }
 
 @layer base {
+  /* English headlines use Cormorant Garamond. Chinese headlines use Noto Serif SC. */
+  :root,
+  :lang(en) {
+    --serif:
+      var(--font-cormorant), var(--font-noto-serif-sc), "Songti SC", "SimSun", Georgia, serif;
+  }
+  :lang(zh-Hans) {
+    --serif: var(--font-noto-serif-sc), "Songti SC", "SimSun", Georgia, serif;
+  }
+
   html {
-    background-color: var(--page-bg);
-    color: var(--brand-navy);
+    --sans:
+      var(--font-source-sans), var(--font-noto-sans-sc), "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", system-ui, sans-serif;
+    background-color: var(--theme-paper);
+    color: var(--theme-navy);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--page-bg);
-    background-image: radial-gradient(var(--page-dots) 1.25px, transparent 1.75px);
-    background-size: var(--dot-spacing) var(--dot-spacing);
-    font-family: var(--font-sans);
+    font-family: var(--sans);
     font-size: 1.0625rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    line-height: 1.15;
-    text-wrap: balance;
+  body:lang(zh-Hans) {
+    line-height: 1.85;
   }
 
   p {
     text-wrap: pretty;
   }
 
-  /* Chinese reads better with a little more space between lines. */
-  :lang(zh-Hans) body,
-  body:lang(zh-Hans) {
-    line-height: 1.8;
-  }
-  :lang(zh-Hans) h1,
-  :lang(zh-Hans) h2,
-  :lang(zh-Hans) h3 {
-    font-weight: 700;
-    line-height: 1.3;
-    /* Break Chinese headings at punctuation when possible, not in the middle of a word. */
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-
   /* Clear focus ring for keyboard users. */
   :focus-visible {
-    outline: 3px solid var(--brand-navy);
-    outline-offset: 3px;
-    border-radius: 6px;
+    outline: 2px solid var(--theme-navy);
+    outline-offset: 4px;
   }
-  .surface-dark :focus-visible {
-    outline-color: var(--brand-orange);
+  .on-navy :focus-visible {
+    outline-color: var(--theme-paper);
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--brand-orange) 35%, white);
-    color: var(--brand-navy);
+    background: var(--theme-navy);
+    color: var(--theme-paper);
   }
 
   /* Leave room for the sticky header when jumping to a section. */
@@ -147,20 +81,129 @@
   }
 }
 
-/* Faint dot grid for color bands. Set --dots to pick the dot color. */
-@utility dots {
-  background-image: radial-gradient(var(--dots, var(--page-dots)) 1.25px, transparent 1.75px);
-  background-size: var(--dot-spacing) var(--dot-spacing);
+/*
+ * TYPE STYLES
+ * Four headline sizes, plus small capitals, numerals, and captions. Chinese
+ * characters fill more space than Latin letters, so each style has its own
+ * smaller Chinese size.
+ */
+@layer components {
+  .type-display,
+  .type-title,
+  .type-heading,
+  .type-subheading {
+    font-family: var(--serif);
+    font-variant-numeric: lining-nums;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .type-display {
+    font-size: clamp(2.9rem, 1.75rem + 4.9vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.022em;
+  }
+  .type-title {
+    font-size: clamp(2.2rem, 1.75rem + 1.9vw, 3.35rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .type-heading {
+    font-size: clamp(1.65rem, 1.5rem + 0.6vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.008em;
+  }
+  .type-subheading {
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .type-display:lang(zh-Hans),
+  .type-title:lang(zh-Hans),
+  .type-heading:lang(zh-Hans),
+  .type-subheading:lang(zh-Hans) {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    /* Break lines at punctuation when possible, not in the middle of a word. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .type-display:lang(zh-Hans) {
+    font-size: clamp(1.8rem, 1.05rem + 3.1vw, 3.4rem);
+    line-height: 1.35;
+  }
+  .type-title:lang(zh-Hans) {
+    font-size: clamp(1.6rem, 1.3rem + 1.25vw, 2.4rem);
+    line-height: 1.4;
+  }
+  .type-heading:lang(zh-Hans) {
+    font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem);
+    line-height: 1.5;
+  }
+  .type-subheading:lang(zh-Hans) {
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+
+  /* Key words in a headline. Chinese has no italics, so it only changes color. */
+  .accent {
+    color: var(--theme-accent);
+    font-style: italic;
+  }
+  .accent:lang(zh-Hans) {
+    font-style: normal;
+  }
+  .on-navy .accent {
+    color: var(--theme-accent-on-navy);
+  }
+
+  /* Small letterspaced capitals for section labels and the navigation. */
+  .type-label {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .type-label:lang(zh-Hans) {
+    letter-spacing: 0.1em;
+    text-transform: none;
+  }
+
+  /* Small italic numbers, like the 01 in the navigation. Always in Cormorant. */
+  .type-numeral {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0;
+    color: var(--theme-accent);
+  }
+
+  /* Handwritten style for photo captions. Chinese captions use the serif. */
+  .type-caption {
+    font-family: var(--font-caveat), cursive;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  .type-caption:lang(zh-Hans) {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+  }
 }
 
 /* Styles for the text inside a weekly recap (written in Markdown). */
 .recap-body > * + * {
-  margin-top: 1em;
+  margin-top: 1.1em;
 }
 .recap-body h2,
 .recap-body h3 {
-  margin-top: 1.5em;
-  font-size: 1.25rem;
+  margin-top: 1.6em;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 .recap-body ul,
 .recap-body ol {
@@ -177,13 +220,9 @@
 }
 .recap-body a {
   text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--brand-orange);
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--theme-accent);
+  text-underline-offset: 4px;
 }
 .recap-body strong {
-  font-weight: 700;
-}
-.recap-body img {
-  border-radius: 1rem;
+  font-weight: 600;
 }

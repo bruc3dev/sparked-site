@@ -1,9 +1,22 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { site } from "@config/site";
+import { course } from "@data/course";
 import { getMessages, pick, type Locale } from "@/lib/i18n";
 import { href, instagramUrl, makeT } from "@/lib/site";
-import { Atom, Spark } from "./Doodles";
-import { Container } from "./ui";
+import { Accent, Container } from "./ui";
+
+const linkClass =
+  "inline-block py-1.5 underline-offset-[6px] hover:text-accent-on-navy hover:underline";
+
+function Column({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h2 className="type-label text-accent-on-navy">{title}</h2>
+      <div className="mt-4">{children}</div>
+    </div>
+  );
+}
 
 export function Footer({ locale }: { locale: Locale }) {
   const messages = getMessages(locale);
@@ -13,7 +26,6 @@ export function Footer({ locale }: { locale: Locale }) {
   const name = pick(site.name, locale);
 
   const links = [
-    { href: href(locale), label: nav.home },
     { href: href(locale, "about"), label: nav.about },
     { href: href(locale, "classes"), label: nav.classes },
     { href: href(locale, "recaps"), label: nav.recaps },
@@ -25,67 +37,61 @@ export function Footer({ locale }: { locale: Locale }) {
   // The footer grows to fill any space left on short pages, so it always
   // sits right after the content with no empty gap above it.
   return (
-    <footer className="surface-dark relative flex-1 overflow-hidden bg-navy text-cream">
-      <Atom className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 opacity-20 [&_*]:stroke-cream" />
-      <Container className="relative py-12 sm:py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <p className="flex items-center gap-2 font-heading text-2xl font-semibold">
-              <Spark className="h-6 w-6" />
-              {name}
+    <footer className="on-navy flex-1 bg-navy text-paper">
+      <Container className="pb-10 pt-16 sm:pt-20">
+        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="type-title max-w-md">
+              <Accent>{pick(site.tagline, locale)}</Accent>
             </p>
-            <p className="mt-3 max-w-sm text-cream/90">{pick(site.tagline, locale)}</p>
-            <p className="mt-2 max-w-sm text-cream/90">{t(m.program)}</p>
+            <p className="mt-5 text-paper/85">{t(m.program)}</p>
           </div>
-
-          <nav aria-labelledby="footer-pages">
-            <h2 id="footer-pages" className="font-heading text-lg text-orange">
-              {m.pagesTitle}
-            </h2>
-            <ul className="mt-3 space-y-1">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-block py-1 underline-offset-4 hover:underline"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <h2 className="font-heading text-lg text-orange">{m.contactTitle}</h2>
-            <ul className="mt-3 space-y-1">
-              <li>
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-7">
+            <nav aria-label={m.pagesTitle}>
+              <Column title={m.pagesTitle}>
+                <ul>
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Column>
+            </nav>
+            <Column title={messages.contact.locationCardLabel}>
+              <p className="py-1.5">{pick(course.location.name, locale)}</p>
+              <p className="py-1.5 text-paper/85">{pick(course.schedule, locale)}</p>
+            </Column>
+            <Column title={m.contactTitle}>
+              <p>
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="inline-block break-all py-1 underline-offset-4 hover:underline"
+                  className={`${linkClass} [overflow-wrap:anywhere]`}
                 >
                   {site.contact.email}
                 </a>
-              </li>
-              <li>
+              </p>
+              <p>
                 <a
                   href={instagramUrl}
-                  className="inline-block py-1 underline-offset-4 hover:underline"
+                  className={linkClass}
                   rel="noopener noreferrer"
                   target="_blank"
                 >
                   Instagram: @{site.contact.instagram}
                 </a>
-              </li>
-            </ul>
+              </p>
+            </Column>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-cream/20 pt-6 text-sm text-cream/85">
-          <p className="max-w-3xl">{m.privacy}</p>
-          <p className="mt-3">
+        <div className="mt-14 grid gap-x-12 gap-y-4 border-t border-paper/25 pt-6 text-sm text-paper/85 lg:grid-cols-12">
+          <p className="lg:col-span-5">
             © {new Date().getFullYear()} {name}
           </p>
+          <p className="lg:col-span-7">{m.privacy}</p>
         </div>
       </Container>
     </footer>

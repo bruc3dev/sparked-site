@@ -1,7 +1,7 @@
 /**
  * IMPACT NUMBERS
  *
- * These show up in the navy strip on the home page.
+ * These show up in a navy band on the home page, once they are real.
  * Update the numbers whenever you like (once a month is plenty).
  */
 
@@ -15,8 +15,9 @@ type Stat = {
 };
 
 export const impact: { placeholder: boolean; stats: Stat[] } = {
-  // While this is true, the site shows a small "Sample numbers" tag so nobody
-  // mistakes these for real results. Set it to false once the numbers are real.
+  // The numbers below are samples. While this is true, the whole band is hidden,
+  // so nobody mistakes them for real results. Put in your real numbers, then set
+  // this to false and the band appears. Three or four numbers fit best.
   placeholder: true,
 
   stats: [

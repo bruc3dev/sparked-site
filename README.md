@@ -21,7 +21,8 @@ text files, and Vercel rebuilds the site for free every time you push a change.
 - [ ] `config/site.ts`: set up the contact form (see [Contact form](#7-set-up-the-contact-form))
 - [ ] `config/site.ts`: make the chapter application form and paste its link (see [The chapter application form](#the-chapter-application-form))
 - [ ] `messages/en.json` and `messages/zh.json`: write how soon you reply to chapter applications, in place of `[FILL IN ...]` and `[待填写 ...]`
-- [ ] `data/impact.ts`: real numbers, then set `placeholder: false`
+- [ ] `data/impact.ts`: real numbers, then set `placeholder: false` (the number band on the home page stays hidden until you do)
+- [ ] `data/photos.ts` and `data/team.ts`: add the home page photo and the founder photos (see [Photos](#photos))
 - [ ] `data/team.ts` and the "Our story" text in `messages/*.json`: rewrite the starter bios and story in your own words
 - [ ] Get Involved page: check that the sign-up steps for parents match how the Chinese school really works
 - [ ] `data/course.ts`: check the address and room details for Edison High School
@@ -70,12 +71,14 @@ regularly is in these folders:
 | Weekly recaps | `content/recaps/` (one Markdown file per week, per language) |
 | Recap photos | `public/recaps/<recap name>/` |
 | Impact numbers on the home page | `data/impact.ts` |
+| Big photo on the home page, and its caption | `data/photos.ts` and `public/photos/` |
 | Course outline, schedule, location, ages | `data/course.ts` |
 | Founder bios and photos | `data/team.ts` and `public/team/` |
-| Org name, tagline, logo, colors, email, Instagram, contact form | `config/site.ts` |
+| Org name, tagline, logo, email, Instagram, contact form | `config/site.ts` |
+| Every color on the site | `config/theme.ts` |
 | Chapter application link | `config/site.ts` (`chapterApplicationUrl`) |
 | Questions for the chapter application form | `CHAPTER_FORM_QUESTIONS.md` |
-| Where each color is used (bands, card shadow, dot texture) | the THEME TOKENS block at the top of `src/app/globals.css` |
+| Headline sizes and other text styles | the TYPE STYLES block in `src/app/globals.css` |
 | Every other word on the site (buttons, headings, page text) | `messages/en.json` and `messages/zh.json` |
 | Notes on the Chinese translation | `messages/TRANSLATION_NOTES.md` |
 
@@ -200,16 +203,32 @@ git push
 ```
 
 Vercel rebuilds the site in about a minute. The new recap shows up first on
-the Recaps page and on the home page, and the "See this week's class" button
-now points to it.
+the Recaps page and on the home page.
 
 ---
 
 ## 4. Update other content
 
-**Impact numbers.** Open `data/impact.ts` and change the `value` numbers.
-When they are real, change `placeholder: true` to `placeholder: false`. That
-removes the "Sample numbers" tag on the home page.
+**Impact numbers.** The navy band with big numbers is hidden for now, because
+the numbers in `data/impact.ts` are only samples. Change them to your real
+numbers and labels (three or four fit best), then change `placeholder: true` to
+`placeholder: false`. The band then appears on the home page.
+
+<a id="photos"></a>
+**Photos.** Until you add a photo, the site shows a plain frame that says
+"Photo coming soon". `npm run check` reminds you which ones are missing.
+
+- **Home page photo:** put a tall photo (4 wide by 5 high, about 1400 pixels
+  wide) in `public/photos/`. Then open `data/photos.ts`, set `src` to its path
+  (for example `"/photos/class.jpg"`), and write `alt`, a short description of
+  the photo, in both languages. You can change the handwritten caption there too.
+- **Founder photos:** put a tall photo in `public/team/` (for example
+  `public/team/bruce.jpg`) and set `photo: "/team/bruce.jpg"` in `data/team.ts`.
+
+If a path is misspelled, the build stops and tells you which one.
+
+> Only use a photo of students if every parent gave permission, and never write
+> a child's full name in the caption, the description, or the file name.
 
 **Course outline.** Open `data/course.ts`. Each unit has a list of `lessons`.
 Every piece of text has an English and a Chinese version side by side:
@@ -218,15 +237,18 @@ Every piece of text has an English and a Chinese version side by side:
 title: { en: "Forces and bridges", zh: "力和桥梁" },
 ```
 
-**Founder bios and photos.** Open `data/team.ts`. For a photo, put a square
-image in `public/team/` (for example `public/team/bruce.jpg`) and set
-`photo: "/team/bruce.jpg"`. Leave it as `null` to show initials instead.
+**Founder bios.** Open `data/team.ts` and rewrite the text in your own words.
 
 **Page text.** Every other word on the site is in `messages/en.json` and
 `messages/zh.json`. Both files have the same structure, so find the same line
 in each file and change both. Words in curly braces like `{name}`, `{school}`,
 `{min}`, or `{email}` are filled in automatically from the config, so keep
 them as they are.
+
+**Headlines.** Words between *asterisks* in a headline are shown in the orange
+accent color, and in italics in English, like `"Our *story*"`. Mark one or two
+key words, not the whole line. This works in page titles, section titles, and
+the tagline in `config/site.ts`.
 
 If you add a new line to `en.json` and forget it in `zh.json`, the build will
 show a TypeScript error pointing to `zh.json`. Add the missing line to fix it.
@@ -235,20 +257,17 @@ show a TypeScript error pointing to `zh.json`. Add the missing line to fix it.
 
 ## 5. Change the name, logo, or colors
 
-Everything is in **`config/site.ts`**, and it takes about a minute.
-
-- **Name:** change `name.en` and `name.zh`. Use the same name twice if you do not have a Chinese name.
-- **Tagline:** change `tagline.en` and `tagline.zh`.
-- **Logo:** put your logo file in `public/` (for example `public/logo.svg` or `public/logo.png`, square works best) and set `logo: { src: "/logo.svg" }`. The name still appears next to the logo as text.
+- **Name:** in `config/site.ts`, change `name.en` and `name.zh`. Use the same name twice if you do not have a Chinese name.
+- **Tagline:** in `config/site.ts`, change `tagline.en` and `tagline.zh`. This is the big headline on the home page. Put `*asterisks*` around the key words.
+- **Logo:** until you have a logo, the site shows the name in the headline font. To add one, put the file in `public/` (for example `public/logo.svg` or `public/logo.png`, square works best) and set `logo: { src: "/logo.svg" }` in `config/site.ts`. It appears next to the name.
 - **Browser tab icon:** replace `src/app/icon.svg` with your own square SVG (keep the same file name).
-- **Colors:** change the hex codes in `colors`. `sand` is the page background behind the white cards, and `cream` is the header and the light text on navy.
-- **Where each color is used:** the **THEME TOKENS** block at the top of `src/app/globals.css` controls the light blue bands (page titles), the navy bands (one featured section per page), the card border and shadow, and the faint dot texture. Each line has a comment. For example, change `--page-dots` from `11%` to `15%` for stronger dots, or to `0%` to turn them off.
+- **Colors:** every color is in `config/theme.ts`, with a note about where it is used. Change a code there and the whole site updates, including the share image. The browser tab icon has its own colors in `src/app/icon.svg`.
 
-> **Keep it readable.** Body text uses navy on sand, white, and light blue.
-> Text on the navy bands is cream. Buttons use navy text on orange. If you
-> change colors, check each pair at the
+> **Keep it readable.** Body text is navy on off-white, and text in the navy
+> areas is off-white. The orange accent is for a few key words and small
+> numbers. If you change colors, check each pair at the
 > [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/).
-> Text needs a ratio of at least 4.5 to 1. The current colors all pass.
+> Text needs a ratio of at least 4.5 to 1.
 
 The share image (what shows up when someone posts a link in iMessage or
 Slack) is created automatically from the name, tagline, and colors when the site builds.
@@ -416,12 +435,11 @@ error on your project's **Deployments** page.
 ## How it is built (for the curious)
 
 - [Next.js 16](https://nextjs.org) (App Router) with TypeScript, exported as a fully static site (`output: "export"`)
-- [Tailwind CSS 4](https://tailwindcss.com), with brand colors fed in from `config/site.ts`
-- Fredoka (headings) and Nunito Sans (body) through `next/font`, served from our own site. Chinese text uses the phone's built-in Chinese font.
+- [Tailwind CSS 4](https://tailwindcss.com), with colors fed in from `config/theme.ts`
+- Fonts through `next/font`, served from our own site: Cormorant Garamond (headlines), Source Sans 3 (body), and Caveat (photo captions) in English, Noto Serif SC and Noto Sans SC in Chinese. Phones only download the pieces of the Chinese fonts that a page needs.
 - Two languages through a `[locale]` route (`/en`, `/zh`) and two translation files
 - Recaps are Markdown files read with `gray-matter` and `remark`, with front matter checked by `zod`
 - Share images made at build time with `next/og`, plus `sitemap.xml`, `robots.txt`, and language tags for search engines
-- Science doodles are hand-drawn SVG in `src/components/Doodles.tsx`
 
 Code map:
 
@@ -429,7 +447,7 @@ Code map:
 src/app/[locale]/          one folder per page (about, classes, recaps, ...)
 src/app/(root)/            the bare address, which picks a language
 src/app/global-not-found.tsx   the 404 page
-src/components/            header, footer, cards, contact form, doodles
+src/components/            header, footer, page sections, photo frames, contact form
 src/lib/                   recap loader, language helpers, page metadata
 scripts/check-copy.mjs     the writing-rules checker
 ```

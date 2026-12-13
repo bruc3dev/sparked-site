@@ -3,8 +3,9 @@
  *
  * Shown on the About page.
  *
- * Photos: put a square photo in /public/team/ and write its path, for
- * example "/team/bruce.jpg". Leave photo as null to show initials instead.
+ * Photos: put a tall photo (4 wide by 5 high, about 900 pixels wide) in
+ * /public/team/ and write its path, for example "/team/bruce.jpg". While photo
+ * is null, the page shows a plain frame that says "Photo coming soon".
  *
  * The bios below are starter drafts. Rewrite them in your own words.
  */

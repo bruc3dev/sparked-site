@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import { site } from "@config/site";
-import { MapPin, Spark } from "@/components/Doodles";
 import {
-  Band,
   ButtonAnchor,
-  Card,
-  CheckIcon,
-  CheckList,
-  Container,
-  PageBody,
+  ClosingCall,
   PageHeader,
-  SectionTitle,
+  RuledList,
+  Section,
+  Steps,
+  cx,
+  textLinkClass,
 } from "@/components/ui";
 import { getMessages, isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -44,10 +42,7 @@ function WithEmailLink({ text }: { text: string }) {
   return (
     <>
       {before}
-      <a
-        href={`mailto:${email}`}
-        className="font-semibold underline [overflow-wrap:anywhere] decoration-orange decoration-2 underline-offset-4 hover:decoration-navy"
-      >
+      <a href={`mailto:${email}`} className={cx(textLinkClass, "[overflow-wrap:anywhere]")}>
         {email}
       </a>
       {rest.join(email)}
@@ -64,158 +59,84 @@ export default async function ChaptersPage({ params }: PageProps<"/[locale]/chap
 
   return (
     <>
-      <PageHeader
-        title={t(m.title)}
-        intro={t(m.intro)}
-        art={<MapPin className="h-32 w-32 -rotate-6" />}
-      >
-        <ButtonAnchor href="#apply">
+      <PageHeader label={m.label} title={t(m.title)} intro={t(m.intro)}>
+        <ButtonAnchor href="#apply" arrow="↓" className="mt-10">
           {m.applyButton}
-          <span aria-hidden="true">↓</span>
         </ButtonAnchor>
       </PageHeader>
 
-      <PageBody>
-        {/* a. What a chapter is, and b. who can start one */}
-        <Container className="grid gap-6 lg:grid-cols-2">
-          <section aria-labelledby="what-title">
-            <Card className="h-full">
-              <h2 id="what-title" className="text-3xl">
-                {m.whatTitle}
-              </h2>
-              <p className="mt-4 text-lg text-navy/85">{t(m.whatText)}</p>
-              <p className="mt-5 flex gap-3 rounded-2xl border-2 border-dashed border-navy/30 bg-cream px-4 py-3 font-semibold">
-                <Spark className="mt-1 h-4 w-4 shrink-0" />
-                {m.whatNew}
-              </p>
-            </Card>
-          </section>
+      <Section titleId="what-title" title={m.whatTitle}>
+        <div className="max-w-2xl space-y-4 text-lg">
+          <p>{t(m.whatText)}</p>
+          <p className="font-semibold">{m.whatNew}</p>
+        </div>
+      </Section>
 
-          <section aria-labelledby="who-title">
-            <Card tint="sky" className="h-full">
-              <h2 id="who-title" className="text-3xl">
-                {m.whoTitle}
-              </h2>
-              <p className="mt-4 text-lg text-navy/85">{m.whoIntro}</p>
-              <div className="mt-4">
-                <CheckList items={m.whoList} />
-              </div>
-            </Card>
-          </section>
-        </Container>
+      <Section titleId="who-title" title={m.whoTitle}>
+        <p className="text-lg">{m.whoIntro}</p>
+        <RuledList items={m.whoList} className="mt-5" />
+      </Section>
 
-        {/* c. What SparkED provides, on the navy band */}
-        <Band tone="navy" labelledBy="provide-title">
-          <Container className="py-12 sm:py-16">
-            <SectionTitle id="provide-title">{t(m.provideTitle)}</SectionTitle>
-            <p className="mt-3 max-w-2xl text-lg text-cream/90">{m.provideIntro}</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {m.provideList.map((item) => (
-                <li key={item} className="flex gap-3 rounded-2xl bg-white p-5 text-navy">
-                  <CheckIcon />
-                  <span className="font-semibold">{t(item)}</span>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Band>
+      <Section titleId="provide-title" title={t(m.provideTitle)}>
+        <p className="text-lg">{m.provideIntro}</p>
+        <RuledList items={m.provideList.map((item) => t(item))} className="mt-5" />
+      </Section>
 
-        <Container className="space-y-16 sm:space-y-20">
-          {/* d. What we ask of chapters */}
-          <section aria-labelledby="ask-title">
-            <Card tint="leaf">
-              <h2 id="ask-title" className="text-3xl">
-                {m.askTitle}
-              </h2>
-              <div className="mt-5 max-w-3xl text-lg">
-                <CheckList items={m.askList} />
-              </div>
-            </Card>
-          </section>
+      <Section titleId="ask-title" title={m.askTitle}>
+        <RuledList items={m.askList} />
+      </Section>
 
-          {/* e. How it works */}
-          <section aria-labelledby="steps-title">
-            <SectionTitle id="steps-title">{m.stepsTitle}</SectionTitle>
-            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {m.steps.map((step, i) => (
-                <li
-                  key={step}
-                  className="rounded-2xl border-2 border-line bg-white p-5 shadow-card"
-                >
-                  <span
-                    className="grid h-9 w-9 place-items-center rounded-full border-2 border-navy bg-orange font-heading font-semibold"
-                    aria-hidden="true"
-                  >
-                    {i + 1}
-                  </span>
-                  <p className="mt-3">{step}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
+      <Section titleId="steps-title" title={m.stepsTitle} stacked>
+        <Steps items={m.steps.map((step) => ({ text: step }))} />
+      </Section>
 
-          {/* f. Questions */}
-          <section aria-labelledby="faq-title">
-            <SectionTitle id="faq-title">{m.faqTitle}</SectionTitle>
-            <dl className="mt-8 grid gap-4 md:grid-cols-2">
-              {m.faq.map((item) => (
-                <Card key={item.question} className="sm:p-6">
-                  <dt className="font-heading text-xl font-semibold">{item.question}</dt>
-                  <dd className="mt-2 text-navy/85">{item.answer}</dd>
-                </Card>
-              ))}
-            </dl>
-          </section>
+      <Section titleId="faq-title" title={m.faqTitle}>
+        <dl className="border-b border-rule">
+          {m.faq.map((item) => (
+            <div key={item.question} className="border-t border-rule py-6">
+              <dt className="type-subheading">{item.question}</dt>
+              <dd className="mt-2 max-w-2xl text-navy/80">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
-          {/* g. Apply */}
-          <section
-            id="apply"
-            aria-labelledby="apply-title"
-            className="relative rounded-[2rem] border-2 border-navy bg-tint-orange px-6 py-10 text-center shadow-card sm:px-10"
-          >
-            <Spark className="absolute -top-4 right-8 h-8 w-8" />
-            <h2 id="apply-title" className="text-2xl sm:text-3xl">
-              {m.applyTitle}
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-navy/85">{m.applyText}</p>
-            <p className="mx-auto mt-2 max-w-xl font-semibold">{m.applyUnder18}</p>
+      <ClosingCall id="apply" titleId="apply-title" title={m.applyTitle}>
+        <p className="text-lg">{m.applyText}</p>
+        <p className="mt-2 font-semibold">{m.applyUnder18}</p>
 
-            {applyUrl ? (
-              <>
-                <ButtonAnchor
-                  href={applyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6"
-                >
-                  {m.applyButton}
-                  <span aria-hidden="true">↗</span>
-                  <span className="sr-only">{m.applyNewTab}</span>
-                </ButtonAnchor>
-                <p className="mx-auto mt-5 max-w-xl text-navy/85">
-                  <WithEmailLink text={t(m.applyQuestions)} />
-                </p>
-              </>
-            ) : (
-              <>
-                {/* The form link is not in config/site.ts yet, so the button is turned off. */}
-                <p
-                  aria-disabled="true"
-                  className="mt-6 inline-flex min-h-12 cursor-not-allowed flex-wrap items-center justify-center gap-2 rounded-full border-2 border-dashed border-navy/50 bg-white/70 px-6 py-3 font-heading font-semibold text-navy/80"
-                >
-                  {m.applyButton}
-                  <span className="rounded-full bg-navy/10 px-2.5 py-0.5 text-sm text-navy">
-                    {m.applyNotOpen}
-                  </span>
-                </p>
-                <p className="mx-auto mt-5 max-w-xl text-navy/85">
-                  <WithEmailLink text={t(m.applyNotReady)} />
-                </p>
-              </>
-            )}
-          </section>
-        </Container>
-      </PageBody>
+        {applyUrl ? (
+          <>
+            <ButtonAnchor
+              href={applyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              arrow="↗"
+              className="mt-8"
+            >
+              {m.applyButton}
+              <span className="sr-only">{m.applyNewTab}</span>
+            </ButtonAnchor>
+            <p className="mt-6">
+              <WithEmailLink text={t(m.applyQuestions)} />
+            </p>
+          </>
+        ) : (
+          <>
+            {/* The form link is not in config/site.ts yet, so the button is turned off. */}
+            <p
+              aria-disabled="true"
+              className="mt-8 inline-flex min-h-13 cursor-not-allowed flex-wrap items-center gap-x-4 gap-y-1 border border-dashed border-navy/60 px-7 py-3 font-semibold text-navy/80"
+            >
+              {m.applyButton}
+              <span className="font-normal">{m.applyNotOpen}</span>
+            </p>
+            <p className="mt-6">
+              <WithEmailLink text={t(m.applyNotReady)} />
+            </p>
+          </>
+        )}
+      </ClosingCall>
     </>
   );
 }

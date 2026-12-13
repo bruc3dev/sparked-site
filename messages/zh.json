@@ -41,8 +41,8 @@
   "home": {
     "eyebrow": "{min}至{max}岁儿童免费科学课",
     "intro": "每个星期日，我们在新泽西州爱迪生市的{school}为孩子们免费上一节科学课。孩子们通过简短讲解、在线模拟、课堂演示和团队搭建挑战，学习生物、化学和物理。",
-    "ctaPrimary": "查看本周课程",
-    "ctaSecondary": "如何报名",
+    "ctaPrimary": "报名上课",
+    "ctaSecondary": "查看课程",
     "factsLabel": "课程概况",
     "agesTitle": "{min}至{max}岁",
     "agesText": "欢迎所有好奇的孩子，不需要任何科学基础。",
@@ -51,36 +51,37 @@
     "freeTitle": "完全免费",
     "freeText": "参加不收任何费用，所有材料都由我们准备。",
     "impactTitle": "到目前为止的成果",
-    "sampleNumbers": "示例数字",
-    "sampleNumbersNote": "这些是暂用的示例数字。",
-    "latestTitle": "最新课程回顾",
+    "missionLink": "阅读我们的故事",
+    "latestTitle": "最新*课程回顾*",
     "allRecaps": "查看所有回顾",
     "noRecaps": "第一篇课程回顾即将发布。",
-    "teaserEyebrow": "即将推出",
-    "teaserTitle": "全班一起玩的科学游戏",
+    "teaserEyebrow": "我们的下一个项目",
+    "teaserTitle": "全班一起玩的*科学游戏*",
     "teaserText": "我们正在开发一个免费的游戏网站，让全班同学通过实时问答游戏一起复习科学知识。这是我们的下一个项目，准备好以后会再和大家分享。",
-    "teaserBadge": "开发中",
-    "inviteTitle": "希望我们去您的学校或团体上课吗？",
+    "inviteLabel": "学校和团体",
+    "inviteTitle": "希望我们去*您的学校或团体*上课吗？",
     "inviteText": "我们可以把科学课带到您的学校、图书馆或社区中心。",
     "inviteButton": "邀请我们上课",
-    "chapterTitle": "在你的社区创办{name}分部",
+    "chapterLabel": "高中生",
+    "chapterTitle": "在*你的社区*创办{name}分部",
     "chapterText": "我们刚开始开放分部申请。高中生可以申请使用我们的教案，在自己住的地方为孩子们免费上科学课。",
     "chapterButton": "了解分部"
   },
   "about": {
-    "title": "关于我们",
+    "label": "关于{name}",
+    "title": "由*高中生*来教课",
     "intro": "我们是一个学生主导的项目，为{min}至{max}岁的孩子免费教授科学课。",
     "missionTitle": "我们的使命",
     "mission": "我们帮助孩子发现科学的乐趣。我们的做法是：由热爱科学的高中生，每周免费为孩子们上课。",
-    "storyTitle": "我们的故事",
+    "storyTitle": "我们的*故事*",
     "story": [
       "{name}的创办人是{hometown} {foundersSchool}的两位好朋友：Bruce He 和 Pranav Kumar。他们最喜欢的科学时刻，是亲手做出一个东西，亲眼看到一个想法真的行得通。",
       "他们希望更小的孩子也能早点有这种感受，而不是过早觉得自己不适合学科学。于是，他们开始在{school}开设免费的周日科学课。",
       "每个星期，他们会准备一段简短的讲解，挑选一个在线模拟或课堂演示，再设计一个团队挑战，让孩子把学到的知识用起来。课后，他们会发布一篇简短的回顾，方便家长和孩子在家里继续聊一聊。"
     ],
-    "foundersTitle": "认识创办人",
+    "foundersTitle": "认识*创办人*",
     "photoOf": "{person}的照片",
-    "whyTitle": "为什么由学生来教",
+    "whyTitle": "为什么由*学生*来教",
     "whyIntro": "我们所有的老师都是高中生。我们认为这样做有几个好处。",
     "why": [
       {
@@ -102,7 +103,8 @@
     ]
   },
   "classes": {
-    "title": "课程",
+    "label": "课程",
+    "title": "一整年的*科学课*",
     "intro": "家长需要了解的今年课程信息，都在这里。",
     "detailsTitle": "上课信息",
     "whenLabel": "时间",
@@ -114,10 +116,10 @@
     "costValue": "免费",
     "bringValue": "什么都不用带，所有材料由我们准备。",
     "mapLink": "在 Google 地图中打开",
-    "whoTitle": "谁可以参加",
+    "whoTitle": "谁可以*参加*",
     "whoText": "{school}周日课程中{min}至{max}岁的孩子都可以参加，不需要任何科学基础。无论孩子已经喜欢科学，还是第一次接触，我们都欢迎。",
     "signupLink": "如何报名",
-    "formatTitle": "每节课怎么上",
+    "formatTitle": "每节课*怎么上*",
     "format": [
       {
         "title": "简短讲解",
@@ -137,16 +139,17 @@
       }
     ],
     "chemistryNote": "在化学单元，孩子们通过在线模拟来认识原子、分子和化学反应。",
-    "outlineTitle": "课程大纲",
+    "outlineTitle": "课程*大纲*",
     "outlineIntro": "今年的课程分为三个单元。具体内容在学年中可能会稍作调整。",
     "challengeLabel": "团队挑战",
     "topicCount": "{count}个主题",
-    "ctaTitle": "准备好加入了吗？",
+    "ctaTitle": "准备好*加入*了吗？",
     "ctaText": "看看如何为孩子报名我们的周日科学课。",
     "ctaButton": "如何报名"
   },
   "recaps": {
-    "title": "每周课程回顾",
+    "label": "每次课后",
+    "title": "每周*课程回顾*",
     "intro": "每次上课后，我们都会发布一篇简短的回顾，介绍当天学了什么、做了什么。家长可以借此和孩子聊聊这节课。",
     "readRecap": "阅读回顾",
     "allRecaps": "所有回顾",
@@ -156,11 +159,12 @@
     "newer": "较新的回顾",
     "older": "较早的回顾",
     "empty": "还没有课程回顾，下次课后再来看看吧。",
-    "latestTitle": "最新回顾",
-    "earlierTitle": "往期回顾"
+    "latestTitle": "最新*回顾*",
+    "earlierTitle": "往期*回顾*"
   },
   "getInvolved": {
-    "title": "参与我们",
+    "label": "家长、学校和学生",
+    "title": "*参与*我们",
     "intro": "参与{name}有几种方式，选一个适合您的吧。",
     "jumpLabel": "跳到相关部分",
     "parentsTab": "家长",
@@ -169,7 +173,7 @@
     "chapterTab": "创办分部",
     "donateTab": "捐款",
     "parentsEyebrow": "家长",
-    "parentsTitle": "为孩子报名",
+    "parentsTitle": "为*孩子*报名",
     "parentsText": "我们的课是{school}周日课程的一部分。报名方法如下：",
     "parentsSteps": [
       "确认孩子的年龄在{min}至{max}岁之间。",
@@ -179,7 +183,7 @@
     "parentsNote": "不确定是否还有名额，或者想先问问题？欢迎给我们留言。",
     "parentsButton": "给我们留言",
     "schoolsEyebrow": "学校和社区团体",
-    "schoolsTitle": "邀请我们去上课",
+    "schoolsTitle": "邀请我们去*上课*",
     "schoolsText": "我们希望让更多孩子上到科学课。如果您负责学校、图书馆、社区中心或课后项目，我们可以一起安排一次课，或者一个短期的系列课程。",
     "schoolsListTitle": "我们会带来",
     "schoolsList": [
@@ -190,7 +194,7 @@
     ],
     "schoolsButton": "联系我们安排上课",
     "volunteersEyebrow": "青少年志愿者",
-    "volunteersTitle": "成为助教",
+    "volunteersTitle": "成为*助教*",
     "volunteersText": "你是喜欢科学、也喜欢和小朋友相处的高中生吗？助教会帮忙组织活动，在搭建挑战中指导各小组，并回答孩子们的问题。你也会越来越擅长讲解知识，这对你自己的学习也很有帮助。",
     "volunteersListTitle": "你会做什么",
     "volunteersList": [
@@ -202,7 +206,7 @@
     "volunteersButton": "发邮件申请",
     "volunteersEmailSubject": "助教申请",
     "chapterEyebrow": "其他地方的高中生",
-    "chapterTitle": "在你的社区创办分部",
+    "chapterTitle": "在*你的社区*创办分部",
     "chapterText": "我们刚开始开放分部申请。如果你是高中生，想在自己住的地方为孩子们免费上科学课，可以申请创办{name}分部。我们会分享我们的教案，并帮助你们开始。",
     "chapterListTitle": "你需要",
     "chapterList": [
@@ -211,25 +215,25 @@
       "那个地方有一位成人同意负责监督"
     ],
     "chapterButton": "了解分部",
-    "donateEyebrow": "捐款",
-    "donateTitle": "捐款功能稍后开放",
+    "donateTitle": "捐款功能*稍后*开放",
     "donateText": "我们暂时还不接受捐款。将来开放后，捐款会用来购买纸板、胶带、玩具车、冰棒棍等上课材料。现在，帮助我们最好的方式，是把我们介绍给其他家庭或学校。",
     "donateBadge": "暂未开放"
   },
   "chapters": {
-    "title": "创办{name}分部",
+    "label": "高中生",
+    "title": "创办{name}*分部*",
     "intro": "我们刚开始开放分部申请。如果你是高中生，可以申请把{name}的免费科学课带给你所在社区的孩子。",
-    "whatTitle": "什么是分部",
+    "whatTitle": "什么是*分部*",
     "whatText": "{name}分部是一群高中生，在自己的社区为{min}至{max}岁的孩子免费上动手的科学课。分部使用{name}的教案，所以你们不需要自己设计整套课程。",
     "whatNew": "我们刚开始开放分部申请，所以你们会是最早的分部之一。",
-    "whoTitle": "谁可以申请",
+    "whoTitle": "谁可以*申请*",
     "whoIntro": "以下条件都符合，就可以申请：",
     "whoList": [
       "你是高中生。最好是2人或以上的团队。",
       "你们有上课的地方，例如中文学校、图书馆、社区中心或课后项目。",
       "那个地方有一位成人同意负责监督你们的课。"
     ],
-    "provideTitle": "{name}提供什么",
+    "provideTitle": "{name}*提供什么*",
     "provideIntro": "你们不需要从零开始。每个分部都会得到：",
     "provideList": [
       "我们的教案和课件",
@@ -239,13 +243,13 @@
       "和我们进行一次介绍通话，帮助你们开始",
       "允许你们的分部使用{name}的名字和标志"
     ],
-    "askTitle": "我们对分部的要求",
+    "askTitle": "我们对分部的*要求*",
     "askList": [
       "至少教一个学期。",
       "遵守我们的照片和隐私规定：没有家长同意，不能发布孩子的全名或能认出孩子的照片。",
       "每次上完课后，给我们发一篇简短的课程回顾。"
     ],
-    "stepsTitle": "申请流程",
+    "stepsTitle": "申请*流程*",
     "steps": [
       "填写我们简短的网上申请表。",
       "和我们进行一次介绍通话。",
@@ -271,7 +275,7 @@
         "answer": "[待填写：多久回复申请，例如“每一份申请，我们都会在两周内回复。”]"
       }
     ],
-    "applyTitle": "准备好申请了吗？",
+    "applyTitle": "准备好*申请*了吗？",
     "applyText": "填写我们的申请表，我们会通过电子邮件回复你。",
     "applyUnder18": "如果你未满18岁，申请前请先告诉家长或监护人。",
     "applyButton": "申请创办分部",
@@ -281,12 +285,13 @@
     "applyQuestions": "想先问问题？请发邮件到 {email}。"
   },
   "contact": {
-    "title": "联系我们",
+    "label": "家长和成人",
+    "title": "*联系*我们",
     "intro": "对课程有疑问，或者想邀请我们去您的学校上课？请给我们留言，我们会通过电子邮件回复您。",
-    "adultsOnlyTitle": "仅限家长和成人使用",
+    "adultsOnlyTitle": "仅限*家长和成人*使用",
     "adultsOnlyText": "请不要让孩子填写此表。小朋友有问题的话，可以请家长帮忙联系我们。",
     "privacyText": "您提交的信息只用于回复您，我们绝不会分享给他人。",
-    "formTitle": "给我们留言",
+    "formTitle": "给我们*留言*",
     "nameLabel": "您的姓名",
     "emailLabel": "您的电子邮箱",
     "roleLabel": "您的身份",
@@ -305,6 +310,9 @@
     "emailCardLabel": "电子邮件",
     "instagramCardLabel": "Instagram",
     "locationCardLabel": "上课地点"
+  },
+  "photos": {
+    "comingSoon": "照片即将添加"
   },
   "footer": {
     "program": "{hometown}的一个学生主导的项目。",

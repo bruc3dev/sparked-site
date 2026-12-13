@@ -10,15 +10,16 @@ type NavItem = { href: string; label: string };
 type Props = {
   items: NavItem[];
   labels: {
-    home: string;
     mainLabel: string;
     openMenu: string;
     closeMenu: string;
     menu: string;
+    getInvolved: string;
     switchLanguage: string;
     switchLanguageLabel: string;
   };
   locale: "en" | "zh";
+  getInvolvedHref: string;
   otherLocale: "en" | "zh";
   otherLang: string;
 };
@@ -35,7 +36,23 @@ function switchLocalePath(pathname: string, from: string, to: string) {
   return parts.join("/");
 }
 
-export function HeaderNav({ items, labels, locale, otherLocale, otherLang }: Props) {
+/** The small italic 01, 02, 03 before each page name. */
+function NavNumber({ index, className }: { index: number; className: string }) {
+  return (
+    <span className={`type-numeral ${className}`} aria-hidden="true">
+      {String(index + 1).padStart(2, "0")}
+    </span>
+  );
+}
+
+export function HeaderNav({
+  items,
+  labels,
+  locale,
+  getInvolvedHref,
+  otherLocale,
+  otherLang,
+}: Props) {
   const pathname = usePathname() ?? `/${locale}/`;
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -68,75 +85,77 @@ export function HeaderNav({ items, labels, locale, otherLocale, otherLang }: Pro
       lang={otherLang}
       onClick={rememberLanguage}
       aria-label={labels.switchLanguageLabel}
-      className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-navy bg-white px-3 font-heading text-base font-semibold hover:bg-navy hover:text-cream sm:px-4"
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center whitespace-nowrap px-2 text-base font-semibold underline-offset-[6px] hover:text-accent hover:underline"
     >
-      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-        <path
-          d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-      </svg>
       {labels.switchLanguage}
     </Link>
   );
 
   return (
     <>
-      <nav aria-label={labels.mainLabel} className="hidden lg:block">
-        <ul className="flex items-center gap-1">
-          {items.map((item) => (
-            <li key={item.href}>
+      <nav aria-label={labels.mainLabel} className="hidden lg:flex">
+        <ul className="flex divide-x divide-navy/20 border-x border-navy/20">
+          {items.map((item, i) => (
+            <li key={item.href} className="flex">
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="rounded-full px-3.5 py-2 font-semibold hover:bg-navy/5 aria-[current=page]:bg-orange/25"
+                className="group type-label flex items-center gap-2 whitespace-nowrap px-3 tracking-[0.1em] hover:text-accent xl:px-4"
               >
-                {item.label}
+                <NavNumber index={i} className="text-[1.0625rem] leading-none" />
+                <span className="border-b border-transparent pb-0.5 group-aria-[current=page]:border-accent">
+                  {item.label}
+                </span>
               </Link>
             </li>
           ))}
         </ul>
       </nav>
 
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-3 lg:pl-2">
         {languageToggle}
+        <Link
+          href={getInvolvedHref}
+          className="hidden min-h-11 items-center whitespace-nowrap border-l border-navy/20 pl-5 font-serif text-[1.3rem] font-semibold hover:text-accent xl:flex"
+        >
+          {labels.getInvolved}
+          <span aria-hidden="true">&nbsp;→</span>
+        </Link>
         <button
           type="button"
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-navy px-3 font-heading font-semibold text-cream sm:px-4 lg:hidden"
+          className="type-label -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap px-2 hover:text-accent lg:hidden"
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={open ? labels.closeMenu : labels.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none">
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            )}
-          </svg>
           <span className="hidden sm:inline">{labels.menu}</span>
+          <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="none">
+            <path
+              d={open ? "M5 5l14 14M19 5L5 19" : "M2 8h20M2 16h20"}
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+          </svg>
         </button>
       </div>
 
       <div
         id={menuId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-navy/10 bg-cream shadow-lg lg:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-navy/30 bg-paper lg:hidden"
       >
-        <nav aria-label={labels.mainLabel}>
-          <ul className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
-            {[{ href: `/${locale}/`, label: labels.home }, ...items].map((item) => (
+        <nav aria-label={labels.mainLabel} className="px-5 pb-8 sm:px-8">
+          <ul className="divide-y divide-rule">
+            {items.map((item, i) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold hover:bg-navy/5 aria-[current=page]:bg-orange/25"
+                  className="type-heading flex min-h-16 items-center gap-4 aria-[current=page]:text-accent"
                 >
+                  <NavNumber index={i} className="w-7 text-xl" />
                   {item.label}
                 </Link>
               </li>

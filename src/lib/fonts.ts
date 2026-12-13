@@ -1,20 +1,51 @@
-import { Fredoka, Nunito_Sans } from "next/font/google";
+import {
+  Caveat,
+  Cormorant_Garamond,
+  Noto_Sans_SC,
+  Noto_Serif_SC,
+  Source_Sans_3,
+} from "next/font/google";
 
 // Fonts are downloaded once when the site builds and served from our own
 // site, so visitors never connect to Google.
-// These fonts have no Chinese characters, so Chinese text falls back to the
-// phone's built-in Chinese font (see the font lists in globals.css).
 
-export const fredoka = Fredoka({
+/** Headlines in English. */
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-fredoka",
-  display: "swap",
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
 });
 
-export const nunitoSans = Nunito_Sans({
+/** Body text and navigation in English. */
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-nunito",
-  display: "swap",
+  variable: "--font-source-sans",
 });
 
-export const fontVariables = `${fredoka.variable} ${nunitoSans.variable}`;
+/** Small photo captions in English. */
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  preload: false,
+});
+
+// The Chinese fonts are split into many small files. A phone only downloads
+// the pieces with characters that are on the page, so they are not preloaded.
+
+/** Headlines in Chinese. */
+const notoSerifSC = Noto_Serif_SC({
+  weight: "600",
+  variable: "--font-noto-serif-sc",
+  preload: false,
+});
+
+/** Body text in Chinese. */
+const notoSansSC = Noto_Sans_SC({
+  weight: ["400", "600"],
+  variable: "--font-noto-sans-sc",
+  preload: false,
+});
+
+export const fontVariables = [cormorant, sourceSans, caveat, notoSerifSC, notoSansSC]
+  .map((font) => font.variable)
+  .join(" ");

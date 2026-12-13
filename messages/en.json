@@ -41,8 +41,8 @@
   "home": {
     "eyebrow": "Free science classes for ages {min} to {max}",
     "intro": "Every Sunday, we teach a free science class for kids at {school} in Edison, NJ. Kids explore biology, chemistry, and physics through short lessons, online simulations, demonstrations, and team build challenges.",
-    "ctaPrimary": "See this week's class",
-    "ctaSecondary": "How to join",
+    "ctaPrimary": "Join a class",
+    "ctaSecondary": "See our classes",
     "factsLabel": "Quick facts",
     "agesTitle": "Ages {min} to {max}",
     "agesText": "For curious kids. No science background needed.",
@@ -51,36 +51,37 @@
     "freeTitle": "Always free",
     "freeText": "There is no cost to join. We bring all the materials.",
     "impactTitle": "Our impact so far",
-    "sampleNumbers": "Sample numbers",
-    "sampleNumbersNote": "These are sample numbers for now.",
-    "latestTitle": "Latest class recap",
+    "missionLink": "Read our story",
+    "latestTitle": "Latest class *recap*",
     "allRecaps": "See all recaps",
     "noRecaps": "Our first recap is coming soon.",
-    "teaserEyebrow": "Coming soon",
-    "teaserTitle": "A science game for the whole class",
+    "teaserEyebrow": "Our next project",
+    "teaserTitle": "A *science game* for the whole class",
     "teaserText": "We are building a free game website where a whole class can review science together with live quiz games. It is our next project, and we will share more when it is ready.",
-    "teaserBadge": "In the works",
-    "inviteTitle": "Want us to teach at your school or group?",
+    "inviteLabel": "For schools and groups",
+    "inviteTitle": "Want us to teach at *your school or group?*",
     "inviteText": "We can bring a class to your school, library, or community center.",
     "inviteButton": "Invite us to teach",
-    "chapterTitle": "Start {name} in your community",
+    "chapterLabel": "For high school students",
+    "chapterTitle": "Start {name} in *your community*",
     "chapterText": "We are just starting to offer chapters. High school students can apply to teach free science classes for kids where they live, using our lesson plans.",
     "chapterButton": "Learn about chapters"
   },
   "about": {
-    "title": "About us",
+    "label": "About {name}",
+    "title": "Taught by high school *students*",
     "intro": "We are a student-led program that teaches free science classes to kids ages {min} to {max}.",
     "missionTitle": "Our mission",
     "mission": "We help kids discover that science is fun. We do this through free weekly classes taught by high school students who love science.",
-    "storyTitle": "Our story",
+    "storyTitle": "Our *story*",
     "story": [
       "{name} started with two friends at {foundersSchool} in {hometown}. Bruce He and Pranav Kumar liked science most when they could build something and see an idea work in real life.",
       "They wanted younger kids to have that feeling early, before anyone decides that science is not for them. So they started teaching a free Sunday science class at {school}.",
       "Each week, they plan a short lesson, choose an online simulation or a demonstration, and design a team challenge that puts the idea to work. After class, they post a short recap so families can keep talking about it at home."
     ],
-    "foundersTitle": "Meet the founders",
+    "foundersTitle": "Meet the *founders*",
     "photoOf": "Photo of {person}",
-    "whyTitle": "Why student teachers",
+    "whyTitle": "Why *student teachers*",
     "whyIntro": "All of our teachers are high school students. Here is why we think that works well.",
     "why": [
       {
@@ -102,7 +103,8 @@
     ]
   },
   "classes": {
-    "title": "Classes",
+    "label": "Classes",
+    "title": "A year of *science*",
     "intro": "Everything families need to know about this year's course.",
     "detailsTitle": "Class details",
     "whenLabel": "When",
@@ -114,10 +116,10 @@
     "costValue": "Free",
     "bringValue": "Nothing. We bring all the materials.",
     "mapLink": "Open in Google Maps",
-    "whoTitle": "Who can join",
+    "whoTitle": "Who can *join*",
     "whoText": "Kids ages {min} to {max} in the {school} Sunday program can join. No science background is needed. We welcome every curious kid, whether they already love science or are trying it for the first time.",
     "signupLink": "How to sign up",
-    "formatTitle": "How each class works",
+    "formatTitle": "How each *class works*",
     "format": [
       {
         "title": "Short lesson",
@@ -137,16 +139,17 @@
       }
     ],
     "chemistryNote": "In our chemistry unit, kids explore atoms, molecules, and reactions through online simulations.",
-    "outlineTitle": "Course outline",
+    "outlineTitle": "Course *outline*",
     "outlineIntro": "This year has three units. Topics may shift a little as the year goes on.",
     "challengeLabel": "Team challenge",
     "topicCount": "{count} topics",
-    "ctaTitle": "Ready to join?",
+    "ctaTitle": "Ready to *join?*",
     "ctaText": "Here is how to sign up your child for our Sunday class.",
     "ctaButton": "How to sign up"
   },
   "recaps": {
-    "title": "Weekly recaps",
+    "label": "After each class",
+    "title": "Weekly *recaps*",
     "intro": "After each class, we post a short recap of what we learned and built. Parents can use it to talk with kids about their Sunday class.",
     "readRecap": "Read the recap",
     "allRecaps": "All recaps",
@@ -156,11 +159,12 @@
     "newer": "Newer recap",
     "older": "Older recap",
     "empty": "No recaps yet. Check back after our next class.",
-    "latestTitle": "Latest recap",
-    "earlierTitle": "Earlier recaps"
+    "latestTitle": "Latest *recap*",
+    "earlierTitle": "Earlier *recaps*"
   },
   "getInvolved": {
-    "title": "Get involved",
+    "label": "For families, schools, and students",
+    "title": "Get *involved*",
     "intro": "There are a few ways to be part of {name}. Pick the one that fits you.",
     "jumpLabel": "Jump to a section",
     "parentsTab": "Parents",
@@ -169,7 +173,7 @@
     "chapterTab": "Start a chapter",
     "donateTab": "Donate",
     "parentsEyebrow": "For parents",
-    "parentsTitle": "Sign up your child",
+    "parentsTitle": "Sign up *your child*",
     "parentsText": "Our class is part of the Sunday program at {school}. Here is how to join.",
     "parentsSteps": [
       "Check that your child is between {min} and {max} years old.",
@@ -179,7 +183,7 @@
     "parentsNote": "Not sure if there is space, or have a question first? Send us a message.",
     "parentsButton": "Ask a question",
     "schoolsEyebrow": "For schools and community groups",
-    "schoolsTitle": "Invite us to teach",
+    "schoolsTitle": "Invite us to *teach*",
     "schoolsText": "We would love to bring our classes to more kids. If you run a school, library, community center, or after-school program, we can plan a single visit or a short series of classes together.",
     "schoolsListTitle": "What we bring",
     "schoolsList": [
@@ -190,7 +194,7 @@
     ],
     "schoolsButton": "Contact us about a visit",
     "volunteersEyebrow": "For teen volunteers",
-    "volunteersTitle": "Join as a teaching assistant",
+    "volunteersTitle": "Join as a *teaching assistant*",
     "volunteersText": "Are you a high school student who likes science and working with kids? Teaching assistants help run activities, guide teams during build challenges, and answer questions. You will also get better at explaining ideas, which helps in your own classes.",
     "volunteersListTitle": "What you will do",
     "volunteersList": [
@@ -202,7 +206,7 @@
     "volunteersButton": "Email us to apply",
     "volunteersEmailSubject": "Teaching assistant application",
     "chapterEyebrow": "For high school students in other places",
-    "chapterTitle": "Start a chapter in your community",
+    "chapterTitle": "Start a chapter in *your community*",
     "chapterText": "We are just starting to offer chapters. If you are a high school student and want to teach free science classes for kids where you live, you can apply to start a {name} chapter. We share our lesson plans and help you get started.",
     "chapterListTitle": "What you need",
     "chapterList": [
@@ -211,25 +215,25 @@
       "An adult at that place who agrees to supervise"
     ],
     "chapterButton": "Learn about chapters",
-    "donateEyebrow": "Donate",
-    "donateTitle": "Donations are coming later",
+    "donateTitle": "Donations are coming *later*",
     "donateText": "We are not accepting donations yet. When we are ready, donations will pay for class materials like cardboard, tape, toy cars, and craft sticks. For now, the best way to help is to tell a family or a school about us.",
     "donateBadge": "Not open yet"
   },
   "chapters": {
-    "title": "Start a {name} chapter",
+    "label": "For high school students",
+    "title": "Start a {name} *chapter*",
     "intro": "We are just starting to offer chapters. If you are a high school student, you can apply to bring free {name} science classes to kids in your own community.",
-    "whatTitle": "What a chapter is",
+    "whatTitle": "What a *chapter* is",
     "whatText": "A {name} chapter is a group of high school students who teach free, hands-on science classes for kids ages {min} to {max} in their own community. Chapters use {name}'s lesson plans, so you do not have to plan a whole course on your own.",
     "whatNew": "We are just starting to offer chapters, so you would be one of the first.",
-    "whoTitle": "Who can start one",
+    "whoTitle": "Who can *start one*",
     "whoIntro": "You can apply if all of these are true:",
     "whoList": [
       "You are a high school student. A team of 2 or more is best.",
       "You have a place to teach, like a Chinese school, library, community center, or after-school program.",
       "An adult at that place agrees to supervise your classes."
     ],
-    "provideTitle": "What {name} provides",
+    "provideTitle": "What {name} *provides*",
     "provideIntro": "You do not have to start from nothing. Every chapter gets:",
     "provideList": [
       "Our lesson plans and slides",
@@ -239,13 +243,13 @@
       "An intro call with us to help you get started",
       "Permission to use the {name} name and logo for your chapter"
     ],
-    "askTitle": "What we ask of chapters",
+    "askTitle": "What we *ask* of chapters",
     "askList": [
       "Teach for at least one semester.",
       "Follow our photo and privacy rules: no full names or identifiable photos of kids without parent permission.",
       "Send us a short recap after each class."
     ],
-    "stepsTitle": "How it works",
+    "stepsTitle": "How it *works*",
     "steps": [
       "Apply using our short online form.",
       "Have an intro call with us.",
@@ -271,7 +275,7 @@
         "answer": "[FILL IN: how soon you reply to applications, for example \"We reply to every application within two weeks.\"]"
       }
     ],
-    "applyTitle": "Ready to apply?",
+    "applyTitle": "Ready to *apply?*",
     "applyText": "Fill out our application form, and we will reply by email.",
     "applyUnder18": "If you are under 18, tell a parent or guardian before you apply.",
     "applyButton": "Apply to start a chapter",
@@ -281,12 +285,13 @@
     "applyQuestions": "Have a question first? Email us at {email}."
   },
   "contact": {
-    "title": "Contact us",
+    "label": "For parents and adults",
+    "title": "Get in *touch*",
     "intro": "Have a question about classes, or want us to teach at your school? Send us a message and we will reply by email.",
-    "adultsOnlyTitle": "For parents and adults only",
+    "adultsOnlyTitle": "For parents and *adults only*",
     "adultsOnlyText": "Please do not let children fill out this form. Kids, ask a parent to contact us for you.",
     "privacyText": "We only use what you send to reply to you. We never share it.",
-    "formTitle": "Send a message",
+    "formTitle": "Send a *message*",
     "nameLabel": "Your name",
     "emailLabel": "Your email",
     "roleLabel": "I am a",
@@ -305,6 +310,9 @@
     "emailCardLabel": "Email",
     "instagramCardLabel": "Instagram",
     "locationCardLabel": "Where we teach"
+  },
+  "photos": {
+    "comingSoon": "Photo coming soon"
   },
   "footer": {
     "program": "A student-led program in {hometown}.",

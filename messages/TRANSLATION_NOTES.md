@@ -106,3 +106,28 @@ Chinese-speaking parent can check them all in one place.
 
 If you want a Chinese name for the organization someday, 星火 ("spark")
 fits well, for example 星火科学. Set it in `config/site.ts` under `name.zh`.
+
+## Redesign lines (December 2026)
+
+Every Chinese line that is new or reworded in the redesign. Other headlines
+kept their words and only gained *asterisks* around a key word.
+
+| Where | English | Chinese | Note |
+| --- | --- | --- | --- |
+| `home.ctaPrimary` | Join a class | 报名上课 | Button. Goes to the sign-up steps for parents. |
+| `home.ctaSecondary` | See our classes | 查看课程 | |
+| `home.missionLink` | Read our story | 阅读我们的故事 | |
+| `home.teaserEyebrow` | Our next project | 我们的下一个项目 | |
+| `home.inviteLabel` | For schools and groups | 学校和团体 | |
+| `home.chapterLabel` | For high school students | 高中生 | Small label above a headline, so it is only a noun. |
+| `about.label` | About {name} | 关于{name} | |
+| `about.title` | Taught by high school students | 由高中生来教课 | Page headline. Means "classes taught by high school students". |
+| `classes.label` | Classes | 课程 | |
+| `classes.title` | A year of science | 一整年的科学课 | |
+| `recaps.label` | After each class | 每次课后 | |
+| `getInvolved.label` | For families, schools, and students | 家长、学校和学生 | |
+| `chapters.label` | For high school students | 高中生 | Same small label as on the home page. |
+| `contact.label` | For parents and adults | 家长和成人 | |
+| `contact.title` | Get in touch | 联系我们 | The Chinese words did not change. Only the English did. |
+| `photos.comingSoon` | Photo coming soon | 照片即将添加 | Shown in an empty photo frame until you add a real photo. |
+| `data/photos.ts` caption | Sunday science in Edison, NJ | 爱迪生市的周日科学课 | Caption under the big home page photo. |

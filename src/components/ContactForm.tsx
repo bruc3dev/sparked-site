@@ -22,7 +22,7 @@ type Labels = {
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldClass =
-  "mt-2 block w-full rounded-2xl border-2 border-navy/25 bg-white px-4 py-3 text-base text-navy placeholder:text-navy/50 focus:border-navy focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "mt-2 block w-full border border-navy/60 bg-white px-4 py-3 text-base text-navy disabled:cursor-not-allowed disabled:bg-shade";
 
 /**
  * Contact form that sends messages through Formspree (formspree.io).
@@ -80,13 +80,13 @@ export function ContactForm({
       className="space-y-5"
     >
       {!connected && (
-        <p className="rounded-2xl border-2 border-dashed border-navy/30 bg-cream px-4 py-3 font-semibold">
+        <p className="border-y border-navy py-4 font-semibold [overflow-wrap:anywhere]">
           {labels.notConnected}
         </p>
       )}
 
-      <fieldset disabled={!connected || status === "sending"} className="space-y-5 disabled:opacity-70">
-        <p className="text-sm text-navy/75">{labels.requiredNote}</p>
+      <fieldset disabled={!connected || status === "sending"} className="space-y-6">
+        <p className="text-navy/75">{labels.requiredNote}</p>
 
         <div>
           <label htmlFor="contact-name" className="font-semibold">
@@ -160,7 +160,7 @@ export function ContactForm({
 
         <button
           type="submit"
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-orange px-6 py-3 font-heading text-base font-semibold text-navy shadow-[0_3px_0_0_var(--brand-navy)] hover:bg-[color-mix(in_srgb,var(--brand-orange)_85%,white)] active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed sm:w-auto"
+          className="inline-flex min-h-13 w-full items-center justify-center border border-navy bg-navy px-8 py-3 font-semibold text-paper transition-colors duration-200 enabled:hover:border-accent enabled:hover:bg-accent disabled:cursor-not-allowed disabled:border-dashed disabled:border-navy/60 disabled:bg-transparent disabled:text-navy/80 sm:w-auto"
         >
           {status === "sending" ? labels.sending : labels.send}
         </button>
@@ -168,10 +168,10 @@ export function ContactForm({
 
       <div aria-live="polite" role="status">
         {status === "sent" && (
-          <p className="rounded-2xl bg-leaf/35 px-4 py-3 font-semibold">{labels.success}</p>
+          <p className="border-y border-navy py-4 font-semibold">{labels.success}</p>
         )}
         {status === "error" && (
-          <p className="rounded-2xl bg-orange/25 px-4 py-3 font-semibold">{labels.error}</p>
+          <p className="border-y border-accent py-4 font-semibold text-accent [overflow-wrap:anywhere]">{labels.error}</p>
         )}
       </div>
     </form>

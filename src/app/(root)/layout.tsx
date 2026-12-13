@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@config/site";
+import { theme } from "@config/theme";
 import { fontVariables } from "@/lib/fonts";
 import { LANGUAGE_KEY } from "@/lib/language-key";
-import { brandStyle } from "@/lib/site";
+import { themeStyle } from "@/lib/site";
 import "../globals.css";
 
 /**
@@ -25,12 +26,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: site.colors.cream,
+  themeColor: theme.paper,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVariables} style={brandStyle()}>
+    <html lang="en" className={fontVariables} style={themeStyle()}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
       </head>

@@ -1,17 +1,18 @@
 import type { CSSProperties } from "react";
 import { site } from "@config/site";
+import { theme } from "@config/theme";
 import { course } from "@data/course";
 import { fill, pick, type Locale } from "./i18n";
 
-/** CSS variables for the brand colors, set on <html> so Tailwind can use them. */
-export function brandStyle(): CSSProperties {
+/** CSS variables for the colors in config/theme.ts, set on <html> so the styles can use them. */
+export function themeStyle(): CSSProperties {
   return {
-    "--brand-navy": site.colors.navy,
-    "--brand-orange": site.colors.orange,
-    "--brand-cream": site.colors.cream,
-    "--brand-sand": site.colors.sand,
-    "--brand-sky": site.colors.sky,
-    "--brand-leaf": site.colors.leaf,
+    "--theme-paper": theme.paper,
+    "--theme-shade": theme.shade,
+    "--theme-navy": theme.navy,
+    "--theme-accent": theme.accent,
+    "--theme-accent-on-navy": theme.accentOnNavy,
+    "--theme-rule": theme.rule,
   } as CSSProperties;
 }
 

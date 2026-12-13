@@ -64,15 +64,19 @@ for (const file of folders.flatMap(listFiles)) {
 // Reminders about placeholders that still need real info.
 const config = fs.readFileSync(path.join(root, "config/site.ts"), "utf8");
 const impact = fs.readFileSync(path.join(root, "data/impact.ts"), "utf8");
+const photos = fs.readFileSync(path.join(root, "data/photos.ts"), "utf8");
+const team = fs.readFileSync(path.join(root, "data/team.ts"), "utf8");
 const reminders = [
   [config.includes("hello@example.org"), "config/site.ts: email is still the placeholder hello@example.org"],
   [config.includes('"your.handle"'), "config/site.ts: Instagram handle is still the placeholder"],
   [config.includes("[Chinese School Name]"), "config/site.ts: the Chinese school name is still a placeholder"],
   [/formspreeId:\s*""/.test(config), "config/site.ts: formspreeId is empty, so the contact form is turned off"],
   [/chapterApplicationUrl:\s*""/.test(config), "config/site.ts: chapterApplicationUrl is empty, so the chapter Apply button is turned off"],
-  [config.includes("logo: { src: null }"), "config/site.ts: no logo file yet (the placeholder logo is shown)"],
+  [config.includes("logo: { src: null }"), "config/site.ts: no logo file yet (the name is shown as plain text)"],
   [config.includes("sparked-site.vercel.app"), "config/site.ts: url is still the default. Update it after you connect your domain."],
-  [/placeholder:\s*true/.test(impact), "data/impact.ts: impact numbers are still marked as sample numbers"],
+  [/placeholder:\s*true/.test(impact), "data/impact.ts: impact numbers are still samples, so the impact band on the home page is hidden"],
+  [/^\s*src:\s*null/m.test(photos), "data/photos.ts: no home page photo yet (a \"Photo coming soon\" frame is shown)"],
+  [/^\s*photo:\s*null/m.test(team), "data/team.ts: at least one founder has no photo yet (a \"Photo coming soon\" frame is shown)"],
 ];
 
 // Text you still need to write is marked [FILL IN ...] in English and [待填写 ...] in Chinese.

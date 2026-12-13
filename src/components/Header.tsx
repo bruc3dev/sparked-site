@@ -4,6 +4,7 @@ import { getMessages, htmlLang, otherLocale, pick, type Locale } from "@/lib/i18
 import { href, makeT } from "@/lib/site";
 import { HeaderNav } from "./HeaderNav";
 import { Logo } from "./Logo";
+import { Container } from "./ui";
 
 export function Header({ locale }: { locale: Locale }) {
   const m = getMessages(locale).nav;
@@ -22,27 +23,31 @@ export function Header({ locale }: { locale: Locale }) {
     <>
       <a
         href="#main"
-        className="sr-only z-50 rounded-full bg-navy px-5 py-3 font-semibold text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-50 bg-navy px-5 py-3 font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         {m.skipToContent}
       </a>
-      <header className="sticky top-0 z-40 border-b border-navy/10 bg-cream/95 backdrop-blur supports-[backdrop-filter]:bg-cream/85">
-        <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
-          <Link
-            href={href(locale)}
-            className="flex min-w-0 rounded-2xl"
-            aria-label={t(m.homeLink)}
-          >
-            <Logo name={name} />
-          </Link>
-          <HeaderNav
-            items={items}
-            labels={m}
-            locale={locale}
-            otherLocale={otherLocale(locale)}
-            otherLang={htmlLang[otherLocale(locale)]}
-          />
-        </div>
+      {/* The space above the top line scrolls away, so only the ruled bar stays in view. */}
+      <header className="sticky -top-3 z-40 bg-paper pt-3 sm:-top-5 sm:pt-5">
+        <Container>
+          <div className="flex h-16 items-stretch justify-between border-y border-navy/30 sm:h-18">
+            <Link
+              href={href(locale)}
+              className="flex min-w-0 items-center pr-4"
+              aria-label={t(m.homeLink)}
+            >
+              <Logo name={name} />
+            </Link>
+            <HeaderNav
+              items={items}
+              labels={m}
+              locale={locale}
+              getInvolvedHref={href(locale, "get-involved")}
+              otherLocale={otherLocale(locale)}
+              otherLang={htmlLang[otherLocale(locale)]}
+            />
+          </div>
+        </Container>
       </header>
     </>
   );

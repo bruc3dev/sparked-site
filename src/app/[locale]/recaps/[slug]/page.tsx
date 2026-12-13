@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Spark } from "@/components/Doodles";
-import { Band, Card, Container, UnitTag } from "@/components/ui";
+import { Container, Label, textLinkClass } from "@/components/ui";
 import { formatDate, getMessages, htmlLang, isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { getAllRecapSlugs, getRecap } from "@/lib/recaps";
@@ -47,118 +46,104 @@ export default async function RecapPage({ params }: PageProps<"/[locale]/recaps/
 
   return (
     <article>
-      {/* Title area, on the light blue band */}
-      <Band tone="sky" as="div" className="border-b-2 border-line">
-        <Container className="py-10 sm:py-14">
-          <div className="mx-auto max-w-3xl">
-            <Link
-              href={href(locale, "recaps")}
-              className="inline-flex items-center gap-2 font-semibold underline decoration-orange decoration-2 underline-offset-4 hover:decoration-navy"
-            >
-              <span aria-hidden="true">←</span> {m.allRecaps}
-            </Link>
+      <Container className="pb-20 pt-10 sm:pb-28 sm:pt-14">
+        <Link href={href(locale, "recaps")} className={`inline-block py-1 ${textLinkClass}`}>
+          <span aria-hidden="true">← </span>
+          {m.allRecaps}
+        </Link>
 
-            <header className="mt-8">
-              <div className="flex flex-wrap items-center gap-3">
-                <UnitTag unit={recap.unit} label={messages.units[recap.unit]} />
-                <time dateTime={recap.date} className="font-semibold text-navy/80">
-                  {formatDate(recap.date, locale)}
-                </time>
-              </div>
-              <h1 className="mt-4 text-4xl sm:text-5xl" lang={contentLang}>
-                {recap.title}
-              </h1>
-              <p className="mt-3 text-xl font-semibold text-orange-ink" lang={contentLang}>
-                {recap.topic}
-              </p>
-            </header>
+        <header className="mt-10 sm:mt-14">
+          <Label className="text-accent">{messages.units[recap.unit]}</Label>
+          <h1 className="type-display mt-5 max-w-4xl" lang={contentLang}>
+            {recap.title}
+          </h1>
+        </header>
+
+        <div className="mt-12 grid gap-x-12 gap-y-10 border-t border-navy pt-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <time dateTime={recap.date} className="block font-semibold">
+              {formatDate(recap.date, locale)}
+            </time>
+            <p className="mt-1 text-navy/80" lang={contentLang}>
+              {recap.topic}
+            </p>
           </div>
-        </Container>
-      </Band>
 
-      <Container className="pb-14 pt-10 sm:pb-16 sm:pt-12">
-        <div className="mx-auto max-w-3xl">
-          <Card>
+          <div className="max-w-2xl lg:col-span-8">
             {recap.isFallback && (
-              <p className="mb-6 rounded-2xl border-2 border-dashed border-navy/30 bg-cream px-4 py-3 font-semibold">
-                {m.notTranslated}
-              </p>
+              <p className="mb-8 border-y border-rule py-4 font-semibold">{m.notTranslated}</p>
             )}
             <div
-              className="recap-body text-lg leading-relaxed text-navy/90"
+              className="recap-body text-lg"
               lang={contentLang}
               dangerouslySetInnerHTML={{ __html: recap.html }}
             />
-          </Card>
 
-          {recap.photos.length > 0 && (
-            <section aria-labelledby="photos-title" className="mt-10">
-              <h2 id="photos-title" className="text-2xl">
-                {m.photosTitle}
-              </h2>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-                {recap.photos.map((photo) => (
-                  <li key={photo.src}>
-                    <figure className="overflow-hidden rounded-3xl border-2 border-line bg-white shadow-card">
-                      <div className="relative aspect-[4/3]">
-                        <Image
-                          src={photo.src}
-                          alt={photo.alt}
-                          fill
-                          sizes="(min-width: 640px) 380px, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+            {recap.photos.length > 0 && (
+              <section aria-labelledby="photos-title" className="mt-14">
+                <h2 id="photos-title" className="type-heading">
+                  {m.photosTitle}
+                </h2>
+                <ul className="mt-6 grid gap-6">
+                  {recap.photos.map((photo) => (
+                    <li key={photo.src} className="relative aspect-[4/3] bg-shade">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(min-width: 768px) 672px, 100vw"
+                        className="object-cover"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          {recap.askAtHome && (
-            <aside
-              aria-labelledby="ask-title"
-              className="relative mt-10 rounded-3xl border-2 border-navy bg-tint-sky p-6 shadow-card sm:p-8"
-            >
-              <Spark className="absolute -top-4 right-6 h-8 w-8" />
-              <h2 id="ask-title" className="text-2xl">
-                {m.askAtHome}
-              </h2>
-              <p className="mt-2 text-lg" lang={contentLang}>
-                {recap.askAtHome}
-              </p>
-            </aside>
-          )}
-
-          {(newer || older) && (
-            <nav
-              aria-label={m.allRecaps}
-              className="mt-12 grid gap-4 border-t-2 border-navy/10 pt-8 sm:grid-cols-2"
-            >
-              {newer ? (
-                <Link
-                  href={href(locale, `recaps/${newer.slug}`)}
-                  className="rounded-2xl border-2 border-line bg-white p-5 shadow-card hover:border-navy/40"
-                >
-                  <span className="block text-sm font-bold text-orange-ink">← {m.newer}</span>
-                  <span className="mt-1 block font-heading text-lg font-semibold">{newer.title}</span>
-                </Link>
-              ) : (
-                <span className="hidden sm:block" />
-              )}
-              {older && (
-                <Link
-                  href={href(locale, `recaps/${older.slug}`)}
-                  className="rounded-2xl border-2 border-line bg-white p-5 text-right shadow-card hover:border-navy/40"
-                >
-                  <span className="block text-sm font-bold text-orange-ink">{m.older} →</span>
-                  <span className="mt-1 block font-heading text-lg font-semibold">{older.title}</span>
-                </Link>
-              )}
-            </nav>
-          )}
+            {recap.askAtHome && (
+              <aside aria-labelledby="ask-title" className="mt-14 border-y border-navy py-8">
+                <h2 id="ask-title" className="type-label">
+                  {m.askAtHome}
+                </h2>
+                <p className="type-heading mt-4" lang={contentLang}>
+                  {recap.askAtHome}
+                </p>
+              </aside>
+            )}
+          </div>
         </div>
+
+        {(newer || older) && (
+          <nav
+            aria-label={m.allRecaps}
+            className="mt-20 grid gap-x-12 gap-y-8 border-t border-rule pt-8 sm:grid-cols-2"
+          >
+            {newer ? (
+              <Link href={href(locale, `recaps/${newer.slug}`)} className="group">
+                <span className="type-label block text-navy/75">
+                  <span aria-hidden="true">← </span>
+                  {m.newer}
+                </span>
+                <span className="type-heading mt-2 block transition-colors group-hover:text-accent">
+                  {newer.title}
+                </span>
+              </Link>
+            ) : (
+              <span className="hidden sm:block" />
+            )}
+            {older && (
+              <Link href={href(locale, `recaps/${older.slug}`)} className="group sm:text-right">
+                <span className="type-label block text-navy/75">
+                  {m.older}
+                  <span aria-hidden="true"> →</span>
+                </span>
+                <span className="type-heading mt-2 block transition-colors group-hover:text-accent">
+                  {older.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        )}
       </Container>
     </article>
   );
