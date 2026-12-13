@@ -92,7 +92,7 @@ Chinese-speaking parent can check them all in one place.
 | `chapters.faq[2].question` | Can middle school students apply? | 初中生可以申请吗？ | 初中 in China is grades 7 to 9. US middle school is usually grades 6 to 8. Close enough for this question. |
 | `chapters.faq[2].answer` | Middle school students cannot lead a chapter. They can help as assistants, with a high school student leading the chapter. | 初中生不能负责带领分部，但可以在高中生的带领下担任助教。 | |
 | `chapters.faq[3].question` | How long does it take to hear back? | 申请后多久会收到回复？ | |
-| `chapters.faq[3].answer` | [FILL IN: how soon you reply to applications, for example "We reply to every application within two weeks."] | [待填写：多久回复申请，例如“每一份申请，我们都会在两周内回复。”] | Placeholder. Write the real answer in both files, in place of the brackets. |
+| `chapters.faq[3].answer` | We reply to every application within one week. | 每一份申请，我们都会在一周内回复。 | Means "we reply to every application within one week". |
 | `chapters.applyTitle` | Ready to apply? | 准备好申请了吗？ | |
 | `chapters.applyText` | Fill out our application form, and we will reply by email. | 填写我们的申请表，我们会通过电子邮件回复你。 | |
 | `chapters.applyUnder18` | If you are under 18, tell a parent or guardian before you apply. | 如果你未满18岁，申请前请先告诉家长或监护人。 | |

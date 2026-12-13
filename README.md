@@ -20,7 +20,6 @@ text files, and Vercel rebuilds the site for free every time you push a change.
 - [ ] `config/site.ts`: Instagram handle (hidden on the site until you add one) and (later) logo
 - [ ] `config/site.ts`: set up the contact form (see [Contact form](#7-set-up-the-contact-form))
 - [ ] `config/site.ts`: make the chapter application form and paste its link (see [The chapter application form](#the-chapter-application-form))
-- [ ] `messages/en.json` and `messages/zh.json`: write how soon you reply to chapter applications, in place of `[FILL IN ...]` and `[待填写 ...]`
 - [ ] `data/impact.ts`: real numbers, then set `placeholder: false` (the number band on the home page stays hidden until you do)
 - [ ] `data/photos.ts` and `data/team.ts`: add the home page photo and the founder photos (see [Photos](#photos))
 - [ ] `data/team.ts` and the "Our story" text in `messages/*.json`: rewrite the starter bios and story in your own words
@@ -329,13 +328,13 @@ on our own site.
    chapterApplicationUrl: "https://forms.gle/abc123",
    ```
 
-3. In `messages/en.json` and `messages/zh.json`, find the question "How long
-   does it take to hear back?" and write the real answer in place of
-   `[FILL IN ...]` and `[待填写 ...]`.
+3. The page promises a reply within one week. If that changes, edit the answer
+   under "How long does it take to hear back?" in `messages/en.json` and
+   `messages/zh.json`.
 
 Until you paste the link, the **Apply to start a chapter** button shows
 "Not open yet" and asks students to email you. `npm run check` reminds you
-about both steps.
+until the link is there.
 
 ---
 
