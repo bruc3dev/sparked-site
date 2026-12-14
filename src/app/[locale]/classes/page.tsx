@@ -1,19 +1,42 @@
-import type { Metadata } from "next";
-import { course } from "@data/course";
 import {
+  ArrowUpRight,
+  Backpack,
+  BookOpen,
+  CalendarDays,
+  Gift,
+  Hammer,
+  Lightbulb,
+  MapPin,
+  MessageCircle,
+  MonitorPlay,
+  Puzzle,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { course } from "@data/course";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import {
+  Accent,
+  Band,
   ButtonLink,
-  ClosingCall,
-  Label,
-  Numeral,
+  IconTile,
   PageHeader,
-  Section,
+  SectionHead,
   Steps,
-  TextLink,
+  cardClass,
+  cx,
   textLinkClass,
 } from "@/components/ui";
 import { getMessages, isLocale, pick, type Locale } from "@/lib/i18n";
+import { subjects } from "@/lib/icons";
 import { pageMetadata } from "@/lib/metadata";
+import { getPhoto } from "@/lib/photos";
 import { href, makeT } from "@/lib/site";
+
+// One icon for each step in classes.format, in the same order.
+const formatIcons = [Lightbulb, MonitorPlay, Hammer, MessageCircle];
 
 export async function generateMetadata({
   params,
@@ -37,126 +60,164 @@ export default async function ClassesPage({ params }: PageProps<"/[locale]/class
   const t = makeT(locale);
   const signUp = `${href(locale, "get-involved")}#parents`;
 
-  const details = [
-    { label: m.whenLabel, value: pick(course.schedule, locale) },
+  const details: { icon: LucideIcon; label: string; value: ReactNode }[] = [
+    { icon: CalendarDays, label: m.whenLabel, value: pick(course.schedule, locale) },
     {
+      icon: MapPin,
       label: m.whereLabel,
       value: (
         <>
           {pick(course.location.name, locale)}
           <br />
-          <span className="text-navy/75">{course.location.address}</span>
+          <span className="text-navy/80">{course.location.address}</span>
           <br />
           <a
             href={course.location.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-block py-1 ${textLinkClass}`}
+            className={`inline-flex items-center gap-1 py-1 ${textLinkClass}`}
           >
             {m.mapLink}
-            <span aria-hidden="true"> ↗</span>
+            <ArrowUpRight className="size-4.5 shrink-0" aria-hidden="true" />
           </a>
         </>
       ),
     },
-    { label: m.whoLabel, value: t(m.whoValue) },
-    { label: m.costLabel, value: m.costValue },
-    { label: m.bringLabel, value: m.bringValue },
+    { icon: Users, label: m.whoLabel, value: t(m.whoValue) },
+    { icon: Gift, label: m.costLabel, value: m.costValue },
+    { icon: Backpack, label: m.bringLabel, value: m.bringValue },
   ];
 
   return (
     <>
-      <PageHeader label={m.label} title={m.title} intro={m.intro} />
+      <PageHeader label={m.label} title={m.title} intro={m.intro} icon={BookOpen} />
 
       {/* Course summary and details */}
-      <Section
-        titleId="course-title"
-        label={pick(course.year, locale)}
-        title={pick(course.title, locale)}
-      >
-        <div className="max-w-2xl space-y-4 text-lg">
-          <p>{pick(course.summary, locale)}</p>
-          <p>{m.chemistryNote}</p>
-        </div>
-        <h3 className="type-label mt-12">{m.detailsTitle}</h3>
-        <dl className="mt-4 border-b border-rule">
-          {details.map((item) => (
-            <div
-              key={item.label}
-              className="grid gap-x-6 gap-y-1 border-t border-rule py-4 sm:grid-cols-[11rem_1fr]"
-            >
-              <dt className="font-semibold">{item.label}</dt>
-              <dd>{item.value}</dd>
+      <Band tone="paper" curve="bowl" labelledBy="course-title">
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHead
+              titleId="course-title"
+              label={pick(course.year, locale)}
+              title={pick(course.title, locale)}
+            />
+            <p className="mt-5 text-lg">{pick(course.summary, locale)}</p>
+            <div className="mt-7 flex gap-4 rounded-2xl bg-orange-tint p-5 sm:p-6">
+              <IconTile icon={subjects.chemistry.icon} tone="orange" />
+              <p>{m.chemistryNote}</p>
             </div>
-          ))}
-        </dl>
-      </Section>
+          </div>
+          <div className={cx(cardClass, "p-6 sm:p-8")}>
+            <h3 className="type-heading">{m.detailsTitle}</h3>
+            <dl className="mt-6 space-y-5">
+              {details.map((item) => (
+                <div key={item.label} className="flex gap-4">
+                  <IconTile icon={item.icon} tone="skyTint" />
+                  <div>
+                    <dt className="font-semibold">{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </Band>
 
-      <Section titleId="who-title" title={m.whoTitle}>
-        <p className="max-w-2xl text-lg">{t(m.whoText)}</p>
-        <TextLink href={signUp} className="mt-6">
-          {m.signupLink}
-        </TextLink>
-      </Section>
+      {/* Who can join */}
+      <Band tone="navy" curve="wave" words="sky" labelledBy="who-title">
+        <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
+          <PhotoSlot
+            photo={getPhoto("classes", locale)}
+            locale={locale}
+            sizes="(min-width: 1024px) 560px, 100vw"
+          />
+          <div>
+            <SectionHead titleId="who-title" title={m.whoTitle} intro={t(m.whoText)} />
+            <ButtonLink href={signUp} className="mt-8">
+              {m.signupLink}
+            </ButtonLink>
+          </div>
+        </div>
+      </Band>
 
-      <Section titleId="format-title" title={m.formatTitle} stacked>
-        <Steps items={m.format} />
-      </Section>
+      {/* What happens in class */}
+      <Band tone="paper" curve="hill" labelledBy="format-title">
+        <SectionHead titleId="format-title" title={m.formatTitle} />
+        <Steps
+          items={m.format.map((step, i) => ({
+            ...step,
+            icon: formatIcons[i % formatIcons.length],
+          }))}
+          className="mt-10"
+        />
+      </Band>
 
       {/* Course outline */}
-      <Section titleId="outline-title" title={m.outlineTitle} intro={m.outlineIntro} stacked>
-        <div className="space-y-14 sm:space-y-20">
-          {course.units.map((unit) => (
-            <section
-              key={unit.id}
-              aria-labelledby={`unit-${unit.id}`}
-              className="grid gap-x-12 gap-y-6 border-t border-navy pt-6 lg:grid-cols-12"
-            >
-              <div className="lg:col-span-4">
-                <Label className="text-navy/75">
-                  {pick(unit.season, locale)}
-                  <span aria-hidden="true"> · </span>
-                  {t(m.topicCount, { count: unit.lessons.length })}
-                </Label>
-                <h3 id={`unit-${unit.id}`} className="type-title mt-3">
-                  {messages.units[unit.id]}
-                </h3>
-                <p className="mt-3 max-w-md text-navy/80">{pick(unit.intro, locale)}</p>
-              </div>
-              <ol className="lg:col-span-8">
-                {unit.lessons.map((lesson, i) => (
-                  <li
-                    key={lesson.title.en}
-                    className="grid grid-cols-[2.75rem_1fr] border-rule py-6 not-first:border-t first:pt-1 last:pb-0 sm:grid-cols-[4rem_1fr]"
-                  >
-                    <Numeral n={i + 1} className="text-2xl leading-[1.3]" />
-                    <div className="max-w-2xl">
+      <Band tone="sky" words="sky" labelledBy="outline-title">
+        <SectionHead titleId="outline-title" title={m.outlineTitle} intro={m.outlineIntro} />
+        <div className="mt-12 space-y-16">
+          {course.units.map((unit) => {
+            const { icon, tile } = subjects[unit.id];
+            return (
+              <section key={unit.id} id={unit.id} aria-labelledby={`unit-${unit.id}`}>
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                  <IconTile
+                    icon={icon}
+                    tone={tile}
+                    className="size-16 rounded-2xl [&>svg]:size-8"
+                  />
+                  <div>
+                    <p className="font-semibold">
+                      {pick(unit.season, locale)}
+                      <span aria-hidden="true"> · </span>
+                      {t(m.topicCount, { count: unit.lessons.length })}
+                    </p>
+                    <h3 id={`unit-${unit.id}`} className="type-title">
+                      {messages.units[unit.id]}
+                    </h3>
+                  </div>
+                </div>
+                <p className="mt-4 max-w-2xl text-lg">{pick(unit.intro, locale)}</p>
+                <ol className="mt-7 grid gap-5 md:grid-cols-2">
+                  {unit.lessons.map((lesson) => (
+                    <li
+                      key={lesson.title.en}
+                      className={cx(cardClass, "flex flex-col p-6 sm:p-7")}
+                    >
                       <h4 className="type-subheading">{pick(lesson.title, locale)}</h4>
-                      <p className="mt-1 text-navy/80">{pick(lesson.description, locale)}</p>
+                      <p className="mb-5 mt-1.5 text-navy/80">{pick(lesson.description, locale)}</p>
                       {lesson.challenge && (
-                        <p className="mt-3">
-                          <span className="font-semibold">{m.challengeLabel}</span>
-                          <span className="mx-2 text-navy/75" aria-hidden="true">
-                            |
-                          </span>
-                          {pick(lesson.challenge, locale)}
-                        </p>
+                        <div className="mt-auto flex gap-3 rounded-xl bg-orange-tint p-4">
+                          <Puzzle className="mt-0.5 size-5.5 shrink-0" aria-hidden="true" />
+                          <p className="text-base">
+                            <span className="block font-semibold">{m.challengeLabel}</span>
+                            {pick(lesson.challenge, locale)}
+                          </p>
+                        </div>
                       )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          ))}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            );
+          })}
         </div>
-      </Section>
+      </Band>
 
-      <ClosingCall titleId="cta-title" title={m.ctaTitle}>
-        <p className="text-lg text-navy/80">{m.ctaText}</p>
-        <ButtonLink href={signUp} arrow="→" className="mt-8">
-          {m.ctaButton}
-        </ButtonLink>
-      </ClosingCall>
+      <Band tone="orange" curve="wave" labelledBy="cta-title">
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div>
+            <h2 id="cta-title" className="type-title">
+              <Accent>{m.ctaTitle}</Accent>
+            </h2>
+            <p className="mt-3 text-lg">{m.ctaText}</p>
+          </div>
+          <ButtonLink href={signUp} variant="white">
+            {m.ctaButton}
+          </ButtonLink>
+        </div>
+      </Band>
     </>
   );
 }

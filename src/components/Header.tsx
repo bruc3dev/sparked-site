@@ -7,7 +7,8 @@ import { Logo } from "./Logo";
 import { Container } from "./ui";
 
 export function Header({ locale }: { locale: Locale }) {
-  const m = getMessages(locale).nav;
+  const messages = getMessages(locale);
+  const m = messages.nav;
   const t = makeT(locale);
   const name = pick(site.name, locale);
 
@@ -23,30 +24,28 @@ export function Header({ locale }: { locale: Locale }) {
     <>
       <a
         href="#main"
-        className="sr-only z-50 bg-navy px-5 py-3 font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-50 rounded-full bg-navy px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         {m.skipToContent}
       </a>
-      {/* The space above the top line scrolls away, so only the ruled bar stays in view. */}
-      <header className="sticky -top-3 z-40 bg-paper pt-3 sm:-top-5 sm:pt-5">
-        <Container>
-          <div className="flex h-16 items-stretch justify-between border-y border-navy/30 sm:h-18">
-            <Link
-              href={href(locale)}
-              className="flex min-w-0 items-center pr-4"
-              aria-label={t(m.homeLink)}
-            >
-              <Logo name={name} />
-            </Link>
-            <HeaderNav
-              items={items}
-              labels={m}
-              locale={locale}
-              getInvolvedHref={href(locale, "get-involved")}
-              otherLocale={otherLocale(locale)}
-              otherLang={htmlLang[otherLocale(locale)]}
-            />
-          </div>
+      <header className="on-light sticky top-0 z-40 bg-white text-navy shadow-card">
+        <Container className="flex h-17 items-center justify-between gap-4 lg:h-20">
+          <Link
+            href={href(locale)}
+            className="flex min-w-0 items-center rounded-xl"
+            aria-label={t(m.homeLink)}
+          >
+            <Logo name={name} />
+          </Link>
+          <HeaderNav
+            items={items}
+            labels={m}
+            joinLabel={messages.home.ctaPrimary}
+            joinHref={`${href(locale, "get-involved")}#parents`}
+            locale={locale}
+            otherLocale={otherLocale(locale)}
+            otherLang={htmlLang[otherLocale(locale)]}
+          />
         </Container>
       </header>
     </>

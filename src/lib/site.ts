@@ -6,14 +6,13 @@ import { fill, pick, type Locale } from "./i18n";
 
 /** CSS variables for the colors in config/theme.ts, set on <html> so the styles can use them. */
 export function themeStyle(): CSSProperties {
-  return {
-    "--theme-paper": theme.paper,
-    "--theme-shade": theme.shade,
-    "--theme-navy": theme.navy,
-    "--theme-accent": theme.accent,
-    "--theme-accent-on-navy": theme.accentOnNavy,
-    "--theme-rule": theme.rule,
-  } as CSSProperties;
+  // For example, skyDeep becomes --theme-sky-deep.
+  return Object.fromEntries(
+    Object.entries(theme).map(([name, color]) => [
+      `--theme-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`,
+      color,
+    ]),
+  ) as CSSProperties;
 }
 
 /** Values that can be used as {placeholders} in any translation string. */

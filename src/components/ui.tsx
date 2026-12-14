@@ -1,3 +1,4 @@
+import { ArrowRight, CircleCheck, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { splitClauses } from "@/lib/accent";
@@ -15,7 +16,7 @@ export function Container({ children, className }: { children: ReactNode; classN
 }
 
 /**
- * Shows a headline, with the words between *asterisks* in the accent color.
+ * Shows a headline, with the words between *asterisks* in orange or sky blue.
  * Chinese has no spaces, so each part between commas is kept together when it
  * fits, and <wbr> marks the edges of the accent words as the next best places
  * to start a new line.
@@ -26,7 +27,7 @@ export function Accent({ children }: { children: string }) {
     const parts = clause.map((part, j) => (
       <Fragment key={j}>
         {j > 0 && <wbr />}
-        {part.accent ? <em className="accent">{part.text}</em> : part.text}
+        {part.accent ? <span className="accent">{part.text}</span> : part.text}
       </Fragment>
     ));
     return clauses.length > 1 ? (
@@ -39,214 +40,343 @@ export function Accent({ children }: { children: string }) {
   });
 }
 
-/** Small letterspaced capitals above a headline. */
+/* ---------- Full-width sections ---------- */
+
+const bandTones = {
+  navy: { surface: "on-navy bg-navy text-white", curve: "text-navy" },
+  paper: { surface: "on-light bg-paper text-navy", curve: "text-paper" },
+  sky: { surface: "on-light bg-sky-tint text-navy", curve: "text-sky-tint" },
+  orange: { surface: "on-orange bg-orange text-navy", curve: "text-orange" },
+};
+
+const curveShapes = {
+  // Rises in the middle, like a hill.
+  hill: "M0 80C360 -24 1080 -24 1440 80V81H0Z",
+  // Dips in the middle, like a bowl.
+  bowl: "M0 0C360 104 1080 104 1440 0V81H0Z",
+  wave: "M0 46C220 92 440 84 720 44C1000 4 1220 -6 1440 34V81H0Z",
+};
+
+export type BandTone = keyof typeof bandTones;
+export type CurveShape = keyof typeof curveShapes;
+
+/** The curved top edge of a section. It covers the bottom of the section above. */
+export function Curve({ shape, tone }: { shape: CurveShape; tone: BandTone }) {
+  return (
+    <svg
+      className={cx("curve", bandTones[tone].curve)}
+      viewBox="0 0 1440 80"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d={curveShapes[shape]} fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * One full-width section with a background color. `curve` gives it a curved
+ * top edge. `words` picks the color of the key words in its headlines.
+ */
+export function Band({
+  as,
+  id,
+  tone,
+  curve,
+  words = "orange",
+  labelledBy,
+  decor,
+  className,
+  children,
+}: {
+  as?: "section" | "div" | "footer";
+  id?: string;
+  tone: BandTone;
+  curve?: CurveShape;
+  words?: "orange" | "sky";
+  labelledBy?: string;
+  /** Background shapes, drawn behind the content. */
+  decor?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  const Tag = as ?? (labelledBy ? "section" : "div");
+  return (
+    <Tag
+      id={id}
+      aria-labelledby={labelledBy}
+      className={cx(
+        "band",
+        bandTones[tone].surface,
+        words === "sky" && "accent-sky",
+        // The footer fills any space left on short pages.
+        Tag === "footer" && "flex-1",
+      )}
+    >
+      {curve && <Curve shape={curve} tone={tone} />}
+      {decor && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {decor}
+        </div>
+      )}
+      <Container className={cx("band-inner relative", className)}>{children}</Container>
+    </Tag>
+  );
+}
+
+/**
+ * Thin rings behind the navy areas at the top of each page. On phones they
+ * stay in the corner and have no dots, so nothing sits behind the text.
+ */
+export function Orbits({ className, dots = true }: { className?: string; dots?: boolean }) {
+  return (
+    <svg viewBox="0 0 600 600" fill="none" className={cx("absolute", className)}>
+      <g className="stroke-sky" strokeWidth="1.5">
+        <circle cx="300" cy="300" r="130" strokeOpacity="0.28" />
+        <circle cx="300" cy="300" r="210" strokeOpacity="0.2" strokeDasharray="4 10" />
+        <circle cx="300" cy="300" r="290" strokeOpacity="0.14" />
+      </g>
+      {dots && (
+        <g className="hidden lg:block">
+          <circle cx="413" cy="235" r="9" className="fill-orange" />
+          <circle cx="112" cy="391" r="7" className="fill-sky" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/* ---------- Headings ---------- */
+
+/** Small label above a headline, with a short blue line in front. */
 export function Label({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cx("type-label", className)}>{children}</p>;
 }
 
-/** Two-digit number, like 01. Decorative, because the list order already says it. */
-export function Numeral({ n, className }: { n: number; className?: string }) {
+/** The headline of a section, with an optional label above and intro below. */
+export function SectionHead({
+  titleId,
+  label,
+  title,
+  intro,
+  className,
+}: {
+  titleId: string;
+  label?: string;
+  title: string;
+  intro?: string;
+  className?: string;
+}) {
   return (
-    <span className={cx("type-numeral", className)} aria-hidden="true">
-      {String(n).padStart(2, "0")}
-    </span>
+    <div className={cx("max-w-3xl", className)}>
+      {label && <Label className="mb-4">{label}</Label>}
+      <h2 id={titleId} className="type-title">
+        <Accent>{title}</Accent>
+      </h2>
+      {intro && <p className="mt-4 text-lg">{intro}</p>}
+    </div>
   );
 }
 
+/** Navy title area at the top of each inner page. */
+export function PageHeader({
+  label,
+  title,
+  intro,
+  icon: Icon,
+  children,
+}: {
+  label: string;
+  title: string;
+  intro?: string;
+  icon: LucideIcon;
+  /** Optional extra content under the intro, like a button or jump links. */
+  children?: ReactNode;
+}) {
+  return (
+    <Band
+      tone="navy"
+      decor={
+        // On wide screens, the rings are centered on the icon.
+        <div className="relative mx-auto h-full max-w-[78rem]">
+          <Orbits className="-right-60 -top-60 w-[26rem] sm:-right-40 sm:-top-52 sm:w-[30rem] lg:-right-24 lg:top-[calc(50%-var(--curve-height)*0.4)] lg:w-[34rem] lg:-translate-y-1/2" />
+        </div>
+      }
+    >
+      <div className="grid items-center gap-x-12 lg:grid-cols-[1fr_auto]">
+        <div className="max-w-3xl">
+          <Label>{label}</Label>
+          <h1 className="type-display mt-5">
+            <Accent>{title}</Accent>
+          </h1>
+          {intro && <p className="mt-6 max-w-2xl text-lg text-white/90 [&:lang(en)]:text-balance">{intro}</p>}
+          {children}
+        </div>
+        <div className="hidden w-[16rem] justify-center lg:flex" aria-hidden="true">
+          <span className="grid size-36 place-items-center rounded-[2.25rem] bg-sky text-navy shadow-lift">
+            <Icon className="size-18" strokeWidth={1.6} />
+          </span>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+/* ---------- Buttons and links ---------- */
+
 const buttonBase =
-  "inline-flex min-h-13 items-center justify-center gap-3 border px-7 py-3 text-center font-semibold leading-tight transition-colors duration-200";
+  "inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 py-3 text-center font-semibold leading-tight transition duration-200 motion-safe:hover:-translate-y-0.5";
 
 const buttonVariants = {
-  solid: "border-navy bg-navy text-paper hover:border-accent hover:bg-accent",
-  outline: "border-navy text-navy hover:bg-navy hover:text-paper",
+  orange: "bg-orange text-navy shadow-card hover:shadow-lift hover:brightness-105",
+  white: "bg-white text-navy shadow-card hover:shadow-lift",
+  // For navy backgrounds.
+  outlineWhite: "border-2 border-white/55 text-white hover:border-white hover:bg-white/10",
+  // For light backgrounds.
+  outlineNavy: "border-2 border-navy/35 text-navy hover:border-navy hover:bg-navy/5",
 };
 
-type ButtonLook = { variant?: keyof typeof buttonVariants; arrow?: "→" | "↗" | "↓" };
+type ButtonLook = { variant?: keyof typeof buttonVariants; icon?: LucideIcon | null };
 
-function ButtonContent({ arrow, children }: { arrow?: string; children: ReactNode }) {
+function ButtonContent({ icon: Icon, children }: { icon: LucideIcon | null; children: ReactNode }) {
   return (
     <>
       {children}
-      {arrow && <span aria-hidden="true">{arrow}</span>}
+      {Icon && <Icon className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />}
     </>
   );
 }
 
 export function ButtonLink({
-  variant = "solid",
-  arrow,
+  variant = "orange",
+  icon = ArrowRight,
   className,
   children,
   ...props
 }: ComponentProps<typeof Link> & ButtonLook) {
   return (
     <Link className={cx(buttonBase, buttonVariants[variant], className)} {...props}>
-      <ButtonContent arrow={arrow}>{children}</ButtonContent>
+      <ButtonContent icon={icon}>{children}</ButtonContent>
     </Link>
   );
 }
 
 /** Same look as ButtonLink, for email links and other non-page links. */
 export function ButtonAnchor({
-  variant = "solid",
-  arrow,
+  variant = "orange",
+  icon = ArrowRight,
   className,
   children,
   ...props
 }: ComponentProps<"a"> & ButtonLook) {
   return (
     <a className={cx(buttonBase, buttonVariants[variant], className)} {...props}>
-      <ButtonContent arrow={arrow}>{children}</ButtonContent>
+      <ButtonContent icon={icon}>{children}</ButtonContent>
     </a>
   );
 }
 
-/** Underline style shared by every text link. */
+/** Underline style shared by every text link on light sections. */
 export const textLinkClass =
-  "font-semibold underline decoration-accent decoration-1 underline-offset-[6px] transition-colors hover:text-accent";
+  "font-semibold text-sky-deep underline decoration-sky decoration-2 underline-offset-[6px] transition-colors hover:text-navy hover:decoration-orange";
 
-export function TextLink({
-  arrow = true,
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof Link> & { arrow?: boolean }) {
+export function TextLink({ className, children, ...props }: ComponentProps<typeof Link>) {
   return (
-    <Link className={cx("inline-block py-1", textLinkClass, className)} {...props}>
+    <Link className={cx("group/link inline-flex items-center gap-2 py-1", textLinkClass, className)} {...props}>
       {children}
-      {arrow && <span aria-hidden="true"> →</span>}
+      <ArrowRight
+        className="size-4.5 shrink-0 transition-transform motion-safe:group-hover/link:translate-x-1"
+        strokeWidth={2.5}
+        aria-hidden="true"
+      />
     </Link>
   );
 }
 
-/** Title area at the top of each inner page. */
-export function PageHeader({
-  label,
-  title,
-  intro,
-  children,
+/* ---------- Cards, icons, and lists ---------- */
+
+/** White card. It always uses the colors for light backgrounds. */
+export const cardClass = "on-light rounded-2xl bg-white text-navy shadow-card";
+
+const tileTones = {
+  sky: "bg-sky text-navy",
+  orange: "bg-orange text-navy",
+  navy: "bg-navy text-sky",
+  skyTint: "bg-sky-tint text-navy",
+};
+
+/** An icon in a rounded color square. Decorative, so screen readers skip it. */
+export function IconTile({
+  icon: Icon,
+  tone = "sky",
+  className,
 }: {
-  label: string;
-  title: string;
-  intro?: string;
-  /** Optional extra content under the title, like jump links. */
-  children?: ReactNode;
+  icon: LucideIcon;
+  tone?: keyof typeof tileTones;
+  className?: string;
 }) {
   return (
-    <Container className="pb-14 pt-14 sm:pb-20 sm:pt-20">
-      <Label className="text-accent">{label}</Label>
-      <div className="mt-6 grid gap-x-12 gap-y-7 lg:grid-cols-12 lg:items-end">
-        <h1 className="type-display lg:col-span-8">
-          <Accent>{title}</Accent>
-        </h1>
-        {intro && <p className="max-w-xl text-lg text-navy/80 lg:col-span-4 lg:pb-2">{intro}</p>}
-      </div>
-      {children}
-    </Container>
+    <span
+      className={cx(
+        "grid size-12 shrink-0 place-items-center rounded-xl",
+        tileTones[tone],
+        className,
+      )}
+      aria-hidden="true"
+    >
+      <Icon className="size-6" />
+    </span>
   );
 }
 
-/**
- * One section of a page, with a thin rule above it. The headline sits in a
- * narrow left column and the content on the right. Use `stacked` to put the
- * content under the headline, at full width.
- */
-export function Section({
-  id,
-  titleId,
-  label,
-  title,
-  intro,
-  stacked = false,
-  children,
-}: {
-  id?: string;
-  titleId: string;
-  label?: string;
-  title: string;
-  intro?: string;
-  stacked?: boolean;
-  children: ReactNode;
-}) {
+/** A list with a check mark in front of each item. */
+export function CheckList({ items, className }: { items: string[]; className?: string }) {
   return (
-    <section id={id} aria-labelledby={titleId}>
-      <Container>
-        <div
-          className={cx(
-            "border-t border-rule py-14 sm:py-20",
-            !stacked && "grid gap-x-12 gap-y-9 lg:grid-cols-12",
-          )}
-        >
-          <div className={cx(!stacked && "lg:col-span-4")}>
-            {label && <Label className="mb-4 text-navy/75">{label}</Label>}
-            <h2 id={titleId} className="type-title">
-              <Accent>{title}</Accent>
-            </h2>
-            {intro && <p className="mt-5 max-w-2xl text-lg text-navy/80">{intro}</p>}
-          </div>
-          <div className={stacked ? "mt-10 sm:mt-12" : "lg:col-span-8"}>{children}</div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/** A list with a thin line between items. */
-export function RuledList({ items, className }: { items: string[]; className?: string }) {
-  return (
-    <ul className={cx("border-y border-rule", className)}>
+    <ul className={cx("space-y-3.5", className)}>
       {items.map((item) => (
-        <li key={item} className="border-rule py-3.5 not-first:border-t">
-          {item}
+        <li key={item} className="flex gap-3">
+          <CircleCheck
+            className="mt-[0.2em] size-5.5 shrink-0 text-[var(--word-sky)]"
+            aria-hidden="true"
+          />
+          <span>{item}</span>
         </li>
       ))}
     </ul>
   );
 }
 
-/** Numbered steps side by side, with thin lines between them. */
-export function Steps({ items }: { items: { title?: string; text: string }[] }) {
-  // The first step in each row starts flush with the left edge of the page.
-  const three = items.length === 3;
-  const columns = three ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4";
-  const padding = three
-    ? "md:not-first:pl-6 md:pr-6"
-    : "sm:pr-6 sm:even:pl-6 lg:not-first:pl-6";
+/** Numbered steps, each in a white card. */
+export function Steps({
+  items,
+  className,
+}: {
+  items: { title?: string; text: string; icon?: LucideIcon }[];
+  className?: string;
+}) {
   return (
-    <ol className={cx("grid gap-px border-y border-rule bg-rule", columns)}>
+    <ol
+      className={cx(
+        "grid gap-5",
+        items.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4",
+        className,
+      )}
+    >
       {items.map((item, i) => (
-        <li key={item.title ?? item.text} className={cx("bg-paper py-7 sm:py-8", padding)}>
-          <Numeral n={i + 1} className="block text-3xl leading-none" />
+        <li key={item.title ?? item.text} className={cx(cardClass, "p-6")}>
+          <div className="flex items-center justify-between">
+            <span
+              className="grid size-10 place-items-center rounded-full bg-orange font-heading text-lg font-extrabold"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            {item.icon && <item.icon className="size-7 text-sky-deep" aria-hidden="true" />}
+          </div>
           {item.title && <h3 className="type-subheading mt-5">{item.title}</h3>}
-          <p className={cx(item.title ? "mt-2 text-navy/80" : "mt-4")}>{item.text}</p>
+          <p className={item.title ? "mt-2 text-navy/80" : "mt-5"}>{item.text}</p>
         </li>
       ))}
     </ol>
-  );
-}
-
-/** Section at the end of a page that points to the next step. */
-export function ClosingCall({
-  id,
-  titleId,
-  title,
-  children,
-}: {
-  id?: string;
-  titleId: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} aria-labelledby={titleId}>
-      <Container>
-        <div className="border-t border-navy py-16 sm:py-24">
-          <h2 id={titleId} className="type-title max-w-3xl">
-            <Accent>{title}</Accent>
-          </h2>
-          <div className="mt-5 max-w-2xl">{children}</div>
-        </div>
-      </Container>
-    </section>
   );
 }

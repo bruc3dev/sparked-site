@@ -20,8 +20,8 @@ text files, and Vercel rebuilds the site for free every time you push a change.
 - [ ] `config/site.ts`: Instagram handle (hidden on the site until you add one) and (later) logo
 - [ ] `config/site.ts`: set up the contact form (see [Contact form](#7-set-up-the-contact-form))
 - [ ] `config/site.ts`: make the chapter application form and paste its link (see [The chapter application form](#the-chapter-application-form))
-- [ ] `data/impact.ts`: real numbers, then set `placeholder: false` (the number band on the home page stays hidden until you do)
-- [ ] `data/photos.ts` and `data/team.ts`: add the home page photo and the founder photos (see [Photos](#photos))
+- [ ] `data/impact.ts`: real numbers, then set `placeholder: false` (the results on the home page stay hidden until you do)
+- [ ] `data/photos.ts`: add your class photos and the founder photos, 8 in all (see [Photos](#photos))
 - [ ] `data/team.ts` and the "Our story" text in `messages/*.json`: rewrite the starter bios and story in your own words
 - [ ] Get Involved page: check that the sign-up steps for parents match how the Chinese school really works
 - [ ] `data/course.ts`: check the address and room details for Edison High School
@@ -69,10 +69,10 @@ regularly is in these folders:
 | --- | --- |
 | Weekly recaps | `content/recaps/` (one Markdown file per week, per language) |
 | Recap photos | `public/recaps/<recap name>/` |
-| Impact numbers on the home page | `data/impact.ts` |
-| Big photo on the home page, and its caption | `data/photos.ts` and `public/photos/` |
+| The four fact cards, the photo badge, and your results on the home page | `data/impact.ts` |
+| Every other photo on the site, including the founders | `data/photos.ts` and `public/photos/` |
 | Course outline, schedule, location, ages | `data/course.ts` |
-| Founder bios and photos | `data/team.ts` and `public/team/` |
+| Founder bios | `data/team.ts` |
 | Org name, tagline, logo, email, Instagram, contact form | `config/site.ts` |
 | Every color on the site | `config/theme.ts` |
 | Chapter application link | `config/site.ts` (`chapterApplicationUrl`) |
@@ -208,23 +208,43 @@ the Recaps page and on the home page.
 
 ## 4. Update other content
 
-**Impact numbers.** The navy band with big numbers is hidden for now, because
-the numbers in `data/impact.ts` are only samples. Change them to your real
-numbers and labels (three or four fit best), then change `placeholder: true` to
-`placeholder: false`. The band then appears on the home page.
+**Numbers on the home page.** All of them are in `data/impact.ts`:
+
+- `heroBadge` is the small white badge on the big photo. It says "50 minutes"
+  for now, which comes from the class time. Swap in a real number when you have one.
+- `facts` is the four navy cards. To show a real number, change a card's
+  `value` and `label`. The file lists the icons you can pick from.
+- `impact` is your real results. It is hidden for now, because the numbers are
+  only samples. Put in your real numbers (three or four fit best), then change
+  `placeholder: true` to `placeholder: false`. They appear under the four cards.
 
 <a id="photos"></a>
-**Photos.** Until you add a photo, the site shows a plain frame that says
-"Photo coming soon". `npm run check` reminds you which ones are missing.
+**Photos.** Until you add a photo, the site shows a frame that says "Photo
+coming soon". There are 8 places for photos, and all of them are set in
+`data/photos.ts`:
 
-- **Home page photo:** put a tall photo (4 wide by 5 high, about 1400 pixels
-  wide) in `public/photos/`. Then open `data/photos.ts`, set `src` to its path
-  (for example `"/photos/class.jpg"`), and write `alt`, a short description of
-  the photo, in both languages. You can change the handwritten caption there too.
-- **Founder photos:** put a tall photo in `public/team/` (for example
-  `public/team/bruce.jpg`) and set `photo: "/team/bruce.jpg"` in `data/team.ts`.
+| Slot | Where it shows | Size in pixels |
+| --- | --- | --- |
+| `hero` | Home page, the big photo at the top | 1440 x 1200 |
+| `sunday` | Home page, the dark section about Sundays | 1200 x 960 |
+| `story` | About page, next to our story | 1200 x 960 |
+| `classes` | Classes page | 1200 x 960 |
+| `schools` | Get involved page, the part for schools | 1200 x 960 |
+| `chapter` | Start a chapter page | 1200 x 960 |
+| `bruce` and `pranav` | Founder photos on the About page | 1000 x 1000 |
 
-If a path is misspelled, the build stops and tells you which one.
+To add one:
+
+1. Put the photo in `public/photos/`, for example `public/photos/hero.jpg`.
+2. Open `data/photos.ts` and find its slot. Change `src: null` to `src: "/photos/hero.jpg"`.
+3. Write `alt`, a short description of the photo, in both languages. It is for
+   people who cannot see the photo. (Founder photos already have one.)
+
+A bigger photo is fine. A photo with a different shape is cropped to fit, so
+keep faces and hands near the middle. When you run the site with `npm run dev`,
+each empty frame shows the file name and size to use. Visitors never see that.
+`npm run check` lists the empty slots. If a path is misspelled, the build stops
+and tells you which one.
 
 > Only use a photo of students if every parent gave permission, and never write
 > a child's full name in the caption, the description, or the file name.
@@ -244,9 +264,9 @@ in each file and change both. Words in curly braces like `{name}`, `{school}`,
 `{min}`, or `{email}` are filled in automatically from the config, so keep
 them as they are.
 
-**Headlines.** Words between *asterisks* in a headline are shown in the orange
-accent color, and in italics in English, like `"Our *story*"`. Mark one or two
-key words, not the whole line. This works in page titles, section titles, and
+**Headlines.** Words between *asterisks* in a headline are shown in color, like
+`"Our *story*"`. Most sections use orange, and some use sky blue. Mark one key
+phrase, not the whole line. This works in page titles, section titles, and
 the tagline in `config/site.ts`.
 
 If you add a new line to `en.json` and forget it in `zh.json`, the build will
@@ -258,15 +278,15 @@ show a TypeScript error pointing to `zh.json`. Add the missing line to fix it.
 
 - **Name:** in `config/site.ts`, change `name.en` and `name.zh`. Use the same name twice if you do not have a Chinese name.
 - **Tagline:** in `config/site.ts`, change `tagline.en` and `tagline.zh`. This is the big headline on the home page. Put `*asterisks*` around the key words.
-- **Logo:** until you have a logo, the site shows the name in the headline font. To add one, put the file in `public/` (for example `public/logo.svg` or `public/logo.png`, square works best) and set `logo: { src: "/logo.svg" }` in `config/site.ts`. It appears next to the name.
+- **Logo:** until you have a logo, the site shows the name next to a simple orange spark. To add one, put the file in `public/` (for example `public/logo.svg` or `public/logo.png`, square works best) and set `logo: { src: "/logo.svg" }` in `config/site.ts`. It replaces the spark.
 - **Browser tab icon:** replace `src/app/icon.svg` with your own square SVG (keep the same file name).
 - **Colors:** every color is in `config/theme.ts`, with a note about where it is used. Change a code there and the whole site updates, including the share image. The browser tab icon has its own colors in `src/app/icon.svg`.
 
-> **Keep it readable.** Body text is navy on off-white, and text in the navy
-> areas is off-white. The orange accent is for a few key words and small
-> numbers. If you change colors, check each pair at the
+> **Keep it readable.** Text on orange and on sky blue is always navy, because
+> white is too hard to read there. On light sections, colored words use a deeper
+> orange and a deeper blue for the same reason. If you change colors, check each pair at the
 > [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/).
-> Text needs a ratio of at least 4.5 to 1.
+> Text needs a ratio of at least 4.5 to 1, or 3 to 1 for big headlines.
 
 The share image (what shows up when someone posts a link in iMessage or
 Slack) is created automatically from the name, tagline, and colors when the site builds.
@@ -415,7 +435,7 @@ error on your project's **Deployments** page.
 - **We do not collect any data from children.** There are no accounts, no analytics, and no cookies.
 - The contact form is for parents and adults only, and it says so on the page.
 - **Photos:** we only post photos of students with parent permission, and we never post kids' full names. Recap photos are always optional.
-- To take a photo down, delete the file and its lines in the recap, then push.
+- To take a recap photo down, delete the file and its lines in the recap, then push. For any other photo, delete the file, set its `src` back to `null` in `data/photos.ts`, then push.
 
 ---
 
@@ -435,7 +455,8 @@ error on your project's **Deployments** page.
 
 - [Next.js 16](https://nextjs.org) (App Router) with TypeScript, exported as a fully static site (`output: "export"`)
 - [Tailwind CSS 4](https://tailwindcss.com), with colors fed in from `config/theme.ts`
-- Fonts through `next/font`, served from our own site: Cormorant Garamond (headlines), Source Sans 3 (body), and Caveat (photo captions) in English, Noto Serif SC and Noto Sans SC in Chinese. Phones only download the pieces of the Chinese fonts that a page needs.
+- Fonts through `next/font`, served from our own site: Plus Jakarta Sans (headlines) and Inter (body) in English, Noto Sans SC in Chinese. Phones only download the pieces of the Chinese font that a page needs.
+- Icons from [Lucide](https://lucide.dev), picked in `src/lib/icons.ts` and in each page
 - Two languages through a `[locale]` route (`/en`, `/zh`) and two translation files
 - Recaps are Markdown files read with `gray-matter` and `remark`, with front matter checked by `zod`
 - Share images made at build time with `next/og`, plus `sitemap.xml`, `robots.txt`, and language tags for search engines
@@ -446,7 +467,8 @@ Code map:
 src/app/[locale]/          one folder per page (about, classes, recaps, ...)
 src/app/(root)/            the bare address, which picks a language
 src/app/global-not-found.tsx   the 404 page
-src/components/            header, footer, page sections, photo frames, contact form
-src/lib/                   recap loader, language helpers, page metadata
+src/components/            header, footer, page sections, photo frames, recap cards, contact form
+src/components/ui.tsx      shared pieces: colored sections, curves, buttons, cards
+src/lib/                   recap loader, language helpers, icons, page metadata
 scripts/check-copy.mjs     the writing-rules checker
 ```

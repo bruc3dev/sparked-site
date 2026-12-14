@@ -26,7 +26,6 @@
     "mainLabel": "Main",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "menu": "Menu",
     "skipToContent": "Skip to main content",
     "switchLanguage": "中文",
     "switchLanguageLabel": "切换到中文 (Switch to Chinese)",
@@ -50,6 +49,8 @@
     "timeText": "At {location}, as part of the {school} Sunday program.",
     "freeTitle": "Always free",
     "freeText": "There is no cost to join. We bring all the materials.",
+    "sundayTitle": "Spend Sundays with *science*",
+    "subjectsTitle": "What kids *explore*",
     "impactTitle": "Our impact so far",
     "missionLink": "Read our story",
     "latestTitle": "Latest class *recap*",
@@ -72,7 +73,8 @@
     "title": "Taught by high school *students*",
     "intro": "We are a student-led program that teaches free science classes to kids ages {min} to {max}.",
     "missionTitle": "Our mission",
-    "mission": "We help kids discover that science is fun. We do this through free weekly classes taught by high school students who love science.",
+    "missionLead": "We help kids discover that *science is fun.*",
+    "missionText": "We do this through free weekly classes taught by high school students who love science.",
     "storyTitle": "Our *story*",
     "story": [
       "{name} started with two friends at {foundersSchool} in {hometown}. Bruce He and Pranav Kumar liked science most when they could build something and see an idea work in real life.",
@@ -80,7 +82,6 @@
       "Each week, they plan a short lesson, choose an online simulation or a demonstration, and design a team challenge that puts the idea to work. After class, they post a short recap so families can keep talking about it at home."
     ],
     "foundersTitle": "Meet the *founders*",
-    "photoOf": "Photo of {person}",
     "whyTitle": "Why *student teachers*",
     "whyIntro": "All of our teachers are high school students. Here is why we think that works well.",
     "why": [

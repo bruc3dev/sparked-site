@@ -1,9 +1,37 @@
+import {
+  CalendarDays,
+  Cake,
+  ClipboardList,
+  GraduationCap,
+  HandHeart,
+  Heart,
+  Mail,
+  School,
+  Users,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { site } from "@config/site";
-import { ButtonAnchor, ButtonLink, PageHeader, RuledList, Section, Steps } from "@/components/ui";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import {
+  Accent,
+  Band,
+  ButtonAnchor,
+  ButtonLink,
+  CheckList,
+  IconTile,
+  PageHeader,
+  SectionHead,
+  Steps,
+  cardClass,
+  cx,
+} from "@/components/ui";
 import { getMessages, isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
+import { getPhoto } from "@/lib/photos";
 import { href, makeT } from "@/lib/site";
+
+// One icon for each step in getInvolved.parentsSteps, in the same order.
+const parentIcons = [Cake, ClipboardList, CalendarDays];
 
 export async function generateMetadata({
   params,
@@ -30,26 +58,26 @@ export default async function GetInvolvedPage({
   const volunteerMail = `mailto:${site.contact.email}?subject=${encodeURIComponent(m.volunteersEmailSubject)}`;
 
   const jumpLinks = [
-    { id: "parents", label: m.parentsTab },
-    { id: "schools", label: m.schoolsTab },
-    { id: "volunteers", label: m.volunteersTab },
-    { id: "chapter", label: m.chapterTab },
-    { id: "donate", label: m.donateTab },
+    { id: "parents", label: m.parentsTab, icon: Users },
+    { id: "schools", label: m.schoolsTab, icon: School },
+    { id: "volunteers", label: m.volunteersTab, icon: HandHeart },
+    { id: "chapter", label: m.chapterTab, icon: GraduationCap },
+    { id: "donate", label: m.donateTab, icon: Heart },
   ];
 
   return (
     <>
-      <PageHeader label={m.label} title={m.title} intro={t(m.intro)}>
-        <nav aria-label={m.jumpLabel} className="mt-12">
-          <ul className="flex flex-wrap gap-x-8 gap-y-1 border-t border-rule pt-4">
+      <PageHeader label={m.label} title={m.title} intro={t(m.intro)} icon={HandHeart}>
+        <nav aria-label={m.jumpLabel} className="mt-9">
+          <ul className="flex flex-wrap gap-2.5">
             {jumpLinks.map((link) => (
               <li key={link.id}>
                 <a
                   href={`#${link.id}`}
-                  className="inline-flex min-h-11 items-center font-semibold underline-offset-[6px] hover:text-accent hover:underline"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy-soft px-4.5 font-semibold text-white transition-colors hover:bg-sky hover:text-navy"
                 >
+                  <link.icon className="size-4.5 shrink-0" aria-hidden="true" />
                   {link.label}
-                  <span aria-hidden="true">&nbsp;↓</span>
                 </a>
               </li>
             ))}
@@ -57,53 +85,110 @@ export default async function GetInvolvedPage({
         </nav>
       </PageHeader>
 
-      <Section id="parents" titleId="parents-title" label={m.parentsEyebrow} title={m.parentsTitle}>
-        <p className="max-w-2xl text-lg">{t(m.parentsText)}</p>
-        <div className="mt-8">
-          <Steps items={m.parentsSteps.map((step) => ({ text: t(step) }))} />
+      {/* Parents */}
+      <Band id="parents" tone="paper" curve="bowl" labelledBy="parents-title">
+        <SectionHead
+          titleId="parents-title"
+          label={m.parentsEyebrow}
+          title={m.parentsTitle}
+          intro={t(m.parentsText)}
+        />
+        <Steps
+          items={m.parentsSteps.map((step, i) => ({
+            text: t(step),
+            icon: parentIcons[i % parentIcons.length],
+          }))}
+          className="mt-9"
+        />
+        <div className="mt-9 flex flex-col items-start gap-x-8 gap-y-5 md:flex-row md:items-center">
+          <ButtonLink href={`${contact}?topic=parent`} className="shrink-0">
+            {m.parentsButton}
+          </ButtonLink>
+          <p>{m.parentsNote}</p>
         </div>
-        <p className="mt-8 text-navy/80">{m.parentsNote}</p>
-        <ButtonLink href={`${contact}?topic=parent`} arrow="→" className="mt-6">
-          {m.parentsButton}
-        </ButtonLink>
-      </Section>
+      </Band>
 
-      <Section id="schools" titleId="schools-title" label={m.schoolsEyebrow} title={m.schoolsTitle}>
-        <p className="max-w-2xl text-lg">{m.schoolsText}</p>
-        <h3 className="type-subheading mt-9">{m.schoolsListTitle}</h3>
-        <RuledList items={m.schoolsList.map((item) => t(item))} className="mt-4" />
-        <ButtonLink href={`${contact}?topic=school`} arrow="→" className="mt-9">
-          {m.schoolsButton}
-        </ButtonLink>
-      </Section>
+      {/* Schools and groups */}
+      <Band id="schools" tone="navy" curve="wave" labelledBy="schools-title">
+        <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
+          <div>
+            <SectionHead
+              titleId="schools-title"
+              label={m.schoolsEyebrow}
+              title={m.schoolsTitle}
+              intro={m.schoolsText}
+            />
+            <h3 className="type-subheading mt-8">{m.schoolsListTitle}</h3>
+            <CheckList items={m.schoolsList.map((item) => t(item))} className="mt-4" />
+            <ButtonLink href={`${contact}?topic=school`} className="mt-9">
+              {m.schoolsButton}
+            </ButtonLink>
+          </div>
+          <PhotoSlot
+            photo={getPhoto("schools", locale)}
+            locale={locale}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            border="sky"
+          />
+        </div>
+      </Band>
 
-      <Section
-        id="volunteers"
-        titleId="volunteers-title"
-        label={m.volunteersEyebrow}
-        title={m.volunteersTitle}
-      >
-        <p className="max-w-2xl text-lg">{m.volunteersText}</p>
-        <h3 className="type-subheading mt-9">{m.volunteersListTitle}</h3>
-        <RuledList items={m.volunteersList} className="mt-4" />
-        <p className="mt-8 max-w-2xl [overflow-wrap:anywhere]">{t(m.volunteersHowTo)}</p>
-        <ButtonAnchor href={volunteerMail} arrow="→" className="mt-6">
-          {m.volunteersButton}
-        </ButtonAnchor>
-      </Section>
+      {/* Teen volunteers */}
+      <Band id="volunteers" tone="paper" curve="hill" words="sky" labelledBy="volunteers-title">
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <SectionHead
+              titleId="volunteers-title"
+              label={m.volunteersEyebrow}
+              title={m.volunteersTitle}
+              intro={m.volunteersText}
+            />
+            <p className="mt-6 max-w-3xl [overflow-wrap:anywhere]">{t(m.volunteersHowTo)}</p>
+            <ButtonAnchor href={volunteerMail} icon={Mail} className="mt-7">
+              {m.volunteersButton}
+            </ButtonAnchor>
+          </div>
+          <div className={cx(cardClass, "p-7 sm:p-9 lg:col-span-5")}>
+            <IconTile icon={HandHeart} tone="sky" />
+            <h3 className="type-subheading mt-5">{m.volunteersListTitle}</h3>
+            <CheckList items={m.volunteersList} className="mt-4" />
+          </div>
+        </div>
+      </Band>
 
-      <Section id="chapter" titleId="chapter-title" label={m.chapterEyebrow} title={m.chapterTitle}>
-        <p className="max-w-2xl text-lg">{t(m.chapterText)}</p>
-        <h3 className="type-subheading mt-9">{m.chapterListTitle}</h3>
-        <RuledList items={m.chapterList} className="mt-4" />
-        <ButtonLink href={href(locale, "chapters")} arrow="→" className="mt-9">
-          {m.chapterButton}
-        </ButtonLink>
-      </Section>
+      {/* Start a chapter */}
+      <Band id="chapter" tone="orange" curve="wave" labelledBy="chapter-title">
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="font-semibold">{m.chapterEyebrow}</p>
+            <h2 id="chapter-title" className="type-title mt-2">
+              <Accent>{m.chapterTitle}</Accent>
+            </h2>
+            <p className="mt-4 text-lg">{t(m.chapterText)}</p>
+            <ButtonLink href={href(locale, "chapters")} variant="white" className="mt-8">
+              {m.chapterButton}
+            </ButtonLink>
+          </div>
+          <div className={cx(cardClass, "p-7 sm:p-9 lg:col-span-5")}>
+            <IconTile icon={GraduationCap} tone="orange" />
+            <h3 className="type-subheading mt-5">{m.chapterListTitle}</h3>
+            <CheckList items={m.chapterList} className="mt-4" />
+          </div>
+        </div>
+      </Band>
 
-      <Section id="donate" titleId="donate-title" label={m.donateBadge} title={m.donateTitle}>
-        <p className="max-w-2xl text-lg">{m.donateText}</p>
-      </Section>
+      {/* Donate */}
+      <Band id="donate" tone="paper" labelledBy="donate-title">
+        <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
+          <IconTile icon={Heart} tone="sky" className="size-16 rounded-2xl [&>svg]:size-8" />
+          <SectionHead
+            titleId="donate-title"
+            label={m.donateBadge}
+            title={m.donateTitle}
+            intro={m.donateText}
+          />
+        </div>
+      </Band>
     </>
   );
 }

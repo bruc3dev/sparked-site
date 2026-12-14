@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: theme.paper,
+  themeColor: theme.navy,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
       </head>
-      <body>{children}</body>
+      <body className="on-navy bg-navy text-white">{children}</body>
     </html>
   );
 }

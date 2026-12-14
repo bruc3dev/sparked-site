@@ -1,8 +1,10 @@
+import { ArrowLeft, ArrowRight, CalendarDays, MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container, Label, textLinkClass } from "@/components/ui";
+import { SubjectTag } from "@/components/RecapCard";
+import { Band, IconTile, Orbits, cardClass, cx } from "@/components/ui";
 import { formatDate, getMessages, htmlLang, isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { getAllRecapSlugs, getRecap } from "@/lib/recaps";
@@ -46,33 +48,41 @@ export default async function RecapPage({ params }: PageProps<"/[locale]/recaps/
 
   return (
     <article>
-      <Container className="pb-20 pt-10 sm:pb-28 sm:pt-14">
-        <Link href={href(locale, "recaps")} className={`inline-block py-1 ${textLinkClass}`}>
-          <span aria-hidden="true">← </span>
+      <Band
+        tone="navy"
+        className="pt-8 sm:pt-12"
+        decor={<Orbits className="-right-60 -top-60 w-[26rem] sm:-right-40 sm:-top-52 sm:w-[30rem] lg:-right-10 lg:-top-24" />}
+      >
+        <Link
+          href={href(locale, "recaps")}
+          className="inline-flex items-center gap-2 py-1 font-semibold text-sky underline-offset-[6px] hover:underline"
+        >
+          <ArrowLeft className="size-4.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
           {m.allRecaps}
         </Link>
-
-        <header className="mt-10 sm:mt-14">
-          <Label className="text-accent">{messages.units[recap.unit]}</Label>
-          <h1 className="type-display mt-5 max-w-4xl" lang={contentLang}>
-            {recap.title}
-          </h1>
-        </header>
-
-        <div className="mt-12 grid gap-x-12 gap-y-10 border-t border-navy pt-8 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <time dateTime={recap.date} className="block font-semibold">
+        <header className="mt-8 max-w-4xl sm:mt-12">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <SubjectTag unit={recap.unit} locale={locale} />
+            <time dateTime={recap.date} className="flex items-center gap-2 text-white/90">
+              <CalendarDays className="size-5 shrink-0 text-sky" aria-hidden="true" />
               {formatDate(recap.date, locale)}
             </time>
-            <p className="mt-1 text-navy/80" lang={contentLang}>
-              {recap.topic}
-            </p>
           </div>
+          <h1 className="type-display mt-5" lang={contentLang}>
+            {recap.title}
+          </h1>
+          <p className="mt-4 text-lg font-semibold text-white/90" lang={contentLang}>
+            {recap.topic}
+          </p>
+        </header>
+      </Band>
 
-          <div className="max-w-2xl lg:col-span-8">
-            {recap.isFallback && (
-              <p className="mb-8 border-y border-rule py-4 font-semibold">{m.notTranslated}</p>
-            )}
+      <Band tone="paper" curve="bowl">
+        <div className="mx-auto max-w-3xl">
+          {recap.isFallback && (
+            <p className="mb-6 rounded-2xl bg-sky-tint p-5 font-semibold">{m.notTranslated}</p>
+          )}
+          <div className={cx(cardClass, "p-6 sm:p-10")}>
             <div
               className="recap-body text-lg"
               lang={contentLang}
@@ -80,18 +90,21 @@ export default async function RecapPage({ params }: PageProps<"/[locale]/recaps/
             />
 
             {recap.photos.length > 0 && (
-              <section aria-labelledby="photos-title" className="mt-14">
+              <section aria-labelledby="photos-title" className="mt-10">
                 <h2 id="photos-title" className="type-heading">
                   {m.photosTitle}
                 </h2>
-                <ul className="mt-6 grid gap-6">
+                <ul className="mt-5 grid gap-5">
                   {recap.photos.map((photo) => (
-                    <li key={photo.src} className="relative aspect-[4/3] bg-shade">
+                    <li
+                      key={photo.src}
+                      className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sky-tint"
+                    >
                       <Image
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes="(min-width: 768px) 672px, 100vw"
+                        sizes="(min-width: 768px) 688px, 100vw"
                         className="object-cover"
                       />
                     </li>
@@ -99,52 +112,60 @@ export default async function RecapPage({ params }: PageProps<"/[locale]/recaps/
                 </ul>
               </section>
             )}
+          </div>
 
-            {recap.askAtHome && (
-              <aside aria-labelledby="ask-title" className="mt-14 border-y border-navy py-8">
-                <h2 id="ask-title" className="type-label">
+          {recap.askAtHome && (
+            <aside
+              aria-labelledby="ask-title"
+              className="mt-6 flex flex-col gap-5 rounded-2xl bg-orange-tint p-6 sm:flex-row sm:p-8"
+            >
+              <IconTile icon={MessageCircle} tone="orange" />
+              <div>
+                <h2 id="ask-title" className="type-heading">
                   {m.askAtHome}
                 </h2>
-                <p className="type-heading mt-4" lang={contentLang}>
+                <p className="mt-2 text-lg" lang={contentLang}>
                   {recap.askAtHome}
                 </p>
-              </aside>
-            )}
-          </div>
-        </div>
+              </div>
+            </aside>
+          )}
 
-        {(newer || older) && (
-          <nav
-            aria-label={m.allRecaps}
-            className="mt-20 grid gap-x-12 gap-y-8 border-t border-rule pt-8 sm:grid-cols-2"
-          >
-            {newer ? (
-              <Link href={href(locale, `recaps/${newer.slug}`)} className="group">
-                <span className="type-label block text-navy/75">
-                  <span aria-hidden="true">← </span>
-                  {m.newer}
-                </span>
-                <span className="type-heading mt-2 block transition-colors group-hover:text-accent">
-                  {newer.title}
-                </span>
-              </Link>
-            ) : (
-              <span className="hidden sm:block" />
-            )}
-            {older && (
-              <Link href={href(locale, `recaps/${older.slug}`)} className="group sm:text-right">
-                <span className="type-label block text-navy/75">
-                  {m.older}
-                  <span aria-hidden="true"> →</span>
-                </span>
-                <span className="type-heading mt-2 block transition-colors group-hover:text-accent">
-                  {older.title}
-                </span>
-              </Link>
-            )}
-          </nav>
-        )}
-      </Container>
+          {(newer || older) && (
+            <nav aria-label={m.allRecaps} className="mt-12 grid gap-5 sm:grid-cols-2">
+              {newer ? (
+                <Link
+                  href={href(locale, `recaps/${newer.slug}`)}
+                  className={cx(cardClass, "p-6 transition duration-200 hover:shadow-lift")}
+                >
+                  <span className="flex items-center gap-2 font-semibold text-sky-deep">
+                    <ArrowLeft className="size-4.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                    {m.newer}
+                  </span>
+                  <span className="type-subheading mt-2 block">{newer.title}</span>
+                </Link>
+              ) : (
+                <span className="hidden sm:block" />
+              )}
+              {older && (
+                <Link
+                  href={href(locale, `recaps/${older.slug}`)}
+                  className={cx(
+                    cardClass,
+                    "p-6 transition duration-200 hover:shadow-lift sm:text-right",
+                  )}
+                >
+                  <span className="flex items-center gap-2 font-semibold text-sky-deep sm:justify-end">
+                    {m.older}
+                    <ArrowRight className="size-4.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  <span className="type-subheading mt-2 block">{older.title}</span>
+                </Link>
+              )}
+            </nav>
+          )}
+        </div>
+      </Band>
     </article>
   );
 }

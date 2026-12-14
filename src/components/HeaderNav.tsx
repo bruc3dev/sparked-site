@@ -1,5 +1,6 @@
 "use client";
 
+import { Languages, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
@@ -13,13 +14,12 @@ type Props = {
     mainLabel: string;
     openMenu: string;
     closeMenu: string;
-    menu: string;
-    getInvolved: string;
     switchLanguage: string;
     switchLanguageLabel: string;
   };
+  joinLabel: string;
+  joinHref: string;
   locale: "en" | "zh";
-  getInvolvedHref: string;
   otherLocale: "en" | "zh";
   otherLang: string;
 };
@@ -36,20 +36,15 @@ function switchLocalePath(pathname: string, from: string, to: string) {
   return parts.join("/");
 }
 
-/** The small italic 01, 02, 03 before each page name. */
-function NavNumber({ index, className }: { index: number; className: string }) {
-  return (
-    <span className={`type-numeral ${className}`} aria-hidden="true">
-      {String(index + 1).padStart(2, "0")}
-    </span>
-  );
-}
+const joinClass =
+  "min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-orange px-5 font-semibold text-navy transition duration-200 hover:brightness-105 hover:shadow-card";
 
 export function HeaderNav({
   items,
   labels,
+  joinLabel,
+  joinHref,
   locale,
-  getInvolvedHref,
   otherLocale,
   otherLang,
 }: Props) {
@@ -57,8 +52,7 @@ export function HeaderNav({
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const current = normalize(pathname);
-  const isActive = (href: string) =>
-    href === `/${locale}/` ? current === href : current.startsWith(href);
+  const isActive = (href: string) => current.startsWith(href);
 
   // Close the mobile menu with the Escape key.
   useEffect(() => {
@@ -78,89 +72,80 @@ export function HeaderNav({
     }
   };
 
-  const languageToggle = (
-    <Link
-      href={switchLocalePath(pathname, locale, otherLocale)}
-      hrefLang={otherLang}
-      lang={otherLang}
-      onClick={rememberLanguage}
-      aria-label={labels.switchLanguageLabel}
-      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center whitespace-nowrap px-2 text-base font-semibold underline-offset-[6px] hover:text-accent hover:underline"
-    >
-      {labels.switchLanguage}
-    </Link>
-  );
+  const MenuIcon = open ? X : Menu;
 
   return (
     <>
-      <nav aria-label={labels.mainLabel} className="hidden lg:flex">
-        <ul className="flex divide-x divide-navy/20 border-x border-navy/20">
-          {items.map((item, i) => (
-            <li key={item.href} className="flex">
+      <nav aria-label={labels.mainLabel} className="hidden lg:block">
+        <ul className="flex gap-1">
+          {items.map((item) => (
+            <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="group type-label flex items-center gap-2 whitespace-nowrap px-3 tracking-[0.1em] hover:text-accent xl:px-4"
+                className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 text-base font-medium transition-colors hover:bg-sky-tint aria-[current=page]:bg-sky-tint aria-[current=page]:font-semibold xl:px-4"
               >
-                <NavNumber index={i} className="text-[1.0625rem] leading-none" />
-                <span className="border-b border-transparent pb-0.5 group-aria-[current=page]:border-accent">
-                  {item.label}
-                </span>
+                {item.label}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
 
-      <div className="flex shrink-0 items-center gap-1 sm:gap-3 lg:pl-2">
-        {languageToggle}
+      <div className="flex shrink-0 items-center gap-1 sm:gap-3">
         <Link
-          href={getInvolvedHref}
-          className="hidden min-h-11 items-center whitespace-nowrap border-l border-navy/20 pl-5 font-serif text-[1.3rem] font-semibold hover:text-accent xl:flex"
+          href={switchLocalePath(pathname, locale, otherLocale)}
+          hrefLang={otherLang}
+          lang={otherLang}
+          onClick={rememberLanguage}
+          aria-label={labels.switchLanguageLabel}
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-base font-semibold transition-colors hover:bg-sky-tint"
         >
-          {labels.getInvolved}
-          <span aria-hidden="true">&nbsp;→</span>
+          <Languages className="size-5 text-sky-deep" aria-hidden="true" />
+          {labels.switchLanguage}
+        </Link>
+        <Link href={joinHref} className={`hidden sm:inline-flex ${joinClass}`}>
+          {joinLabel}
         </Link>
         <button
           type="button"
-          className="type-label -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap px-2 hover:text-accent lg:hidden"
+          className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-sky-tint lg:hidden"
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={open ? labels.closeMenu : labels.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="hidden sm:inline">{labels.menu}</span>
-          <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="none">
-            <path
-              d={open ? "M5 5l14 14M19 5L5 19" : "M2 8h20M2 16h20"}
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          </svg>
+          <MenuIcon className="size-7" aria-hidden="true" />
         </button>
       </div>
 
       <div
         id={menuId}
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-navy/30 bg-paper lg:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-rule bg-white shadow-lift lg:hidden"
       >
-        <nav aria-label={labels.mainLabel} className="px-5 pb-8 sm:px-8">
-          <ul className="divide-y divide-rule">
-            {items.map((item, i) => (
+        <nav aria-label={labels.mainLabel} className="px-5 pb-6 pt-3 sm:px-8">
+          <ul>
+            {items.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="type-heading flex min-h-16 items-center gap-4 aria-[current=page]:text-accent"
+                  className="flex min-h-13 items-center rounded-xl px-3 text-lg font-semibold hover:bg-sky-tint aria-[current=page]:bg-sky-tint"
                 >
-                  <NavNumber index={i} className="w-7 text-xl" />
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
+          <Link
+            href={joinHref}
+            onClick={() => setOpen(false)}
+            className={`mt-3 flex w-full text-lg sm:hidden ${joinClass}`}
+          >
+            {joinLabel}
+          </Link>
         </nav>
       </div>
     </>

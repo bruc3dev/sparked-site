@@ -37,8 +37,7 @@ export const site: SiteConfig = {
   name: { en: "SparkED", zh: "SparkED" },
 
   // The big headline on the home page, also used in the footer and in link
-  // previews. Words between *asterisks* are shown in the accent color, and in
-  // italics in English.
+  // previews. Words between *asterisks* are shown in orange.
   tagline: {
     en: "Science, taught by students who *love it.*",
     zh: "热爱科学的学生，带孩子*发现科学的乐趣。*",
@@ -56,7 +55,7 @@ export const site: SiteConfig = {
 
   // Logo: put your logo file in the /public folder, then write its path here,
   // for example "/logo.svg" or "/logo.png". A square image works best.
-  // Leave it as null to show only the name, set in the headline font.
+  // Leave it as null to show the name with a simple orange spark.
   logo: { src: null },
 
   contact: {

@@ -130,4 +130,14 @@ kept their words and only gained *asterisks* around a key word.
 | `contact.label` | For parents and adults | 家长和成人 | |
 | `contact.title` | Get in touch | 联系我们 | The Chinese words did not change. Only the English did. |
 | `photos.comingSoon` | Photo coming soon | 照片即将添加 | Shown in an empty photo frame until you add a real photo. |
-| `data/photos.ts` caption | Sunday science in Edison, NJ | 爱迪生市的周日科学课 | Caption under the big home page photo. |
+| `data/photos.ts` caption | Sunday science in Edison, NJ | 爱迪生市的周日科学课 | Small label on top of the big home page photo. |
+| `home.sundayTitle` | Spend Sundays with science | 周日一起学科学 | Means "learn science together on Sundays". |
+| `home.subjectsTitle` | What kids explore | 孩子们会学什么 | Means "what kids will learn". |
+| `about.missionLead` | We help kids discover that science is fun. | 我们帮助孩子发现科学的乐趣。 | Same words as before. The mission is now two lines: a headline and a sentence. |
+| `about.missionText` | We do this through free weekly classes taught by high school students who love science. | 我们的做法是：由热爱科学的高中生，每周免费为孩子们上课。 | Same words as before. |
+| `data/impact.ts` badge | 50 minutes of science every Sunday | 50分钟 每个周日的科学课 | White badge on the big photo, in two lines. |
+| `data/impact.ts` card 1 | {min} to {max}, Ages | {min}至{max}岁，孩子的年龄 | Each card has a big word and a small line under it. |
+| `data/impact.ts` card 2 | Sundays, Every week | 每周日，每个星期都有课 | |
+| `data/impact.ts` card 3 | 100% free, No cost to families | 100%免费，家长不需要付任何费用 | Means "parents do not need to pay anything". |
+| `data/impact.ts` card 4 | Student led, Taught by high schoolers | 学生主导，由高中生授课 | |
+| `data/photos.ts` founders | Photo of Bruce He, Photo of Pranav Kumar | Bruce He的照片, Pranav Kumar的照片 | Read aloud by screen readers once you add the photos. |

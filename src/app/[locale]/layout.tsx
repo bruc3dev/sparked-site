@@ -31,7 +31,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: theme.paper,
+  themeColor: theme.navy,
   width: "device-width",
   initialScale: 1,
 };

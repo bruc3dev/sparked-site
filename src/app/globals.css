@@ -3,38 +3,46 @@
 /*
  * COLORS come from config/theme.ts. The layout sets them as --theme-* variables
  * on <html>, and the lines below turn them into classes like bg-navy,
- * text-accent, and border-rule. Do not write color codes in this file.
+ * text-sky, and border-rule. Do not write color codes in this file.
  */
 @theme inline {
-  --color-paper: var(--theme-paper);
-  --color-shade: var(--theme-shade);
   --color-navy: var(--theme-navy);
-  --color-accent: var(--theme-accent);
-  --color-accent-on-navy: var(--theme-accent-on-navy);
+  --color-navy-soft: var(--theme-navy-soft);
+  --color-navy-tint: var(--theme-navy-tint);
+  --color-orange: var(--theme-orange);
+  --color-orange-deep: var(--theme-orange-deep);
+  --color-orange-tint: var(--theme-orange-tint);
+  --color-sky: var(--theme-sky);
+  --color-sky-deep: var(--theme-sky-deep);
+  --color-sky-tint: var(--theme-sky-tint);
+  --color-paper: var(--theme-paper);
   --color-rule: var(--theme-rule);
+
+  --shadow-card: 0 1px 2px rgb(20 33 61 / 0.06), 0 10px 30px -12px rgb(20 33 61 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(20 33 61 / 0.08), 0 18px 40px -14px rgb(20 33 61 / 0.3);
 
   /* Large paragraphs keep the line spacing set on the page below. */
   --text-lg--line-height: initial;
 
-  --font-serif: var(--serif);
-  --font-sans: var(--sans);
+  --font-heading: var(--heading);
+  --font-sans: var(--body);
 }
 
 @layer base {
-  /* English headlines use Cormorant Garamond. Chinese headlines use Noto Serif SC. */
+  /* English: Plus Jakarta Sans and Inter. Chinese: Noto Sans SC for everything. */
   :root,
   :lang(en) {
-    --serif:
-      var(--font-cormorant), var(--font-noto-serif-sc), "Songti SC", "SimSun", Georgia, serif;
+    --chinese: var(--font-noto-sans-sc), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
+    --heading: var(--font-jakarta), var(--chinese), system-ui, sans-serif;
+    --body: var(--font-inter), var(--chinese), system-ui, sans-serif;
   }
   :lang(zh-Hans) {
-    --serif: var(--font-noto-serif-sc), "Songti SC", "SimSun", Georgia, serif;
+    --chinese: var(--font-noto-sans-sc), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
+    --heading: var(--chinese), system-ui, sans-serif;
+    --body: var(--chinese), system-ui, sans-serif;
   }
 
   html {
-    --sans:
-      var(--font-source-sans), var(--font-noto-sans-sc), "PingFang SC", "Hiragino Sans GB",
-      "Microsoft YaHei", system-ui, sans-serif;
     background-color: var(--theme-paper);
     color: var(--theme-navy);
     -webkit-text-size-adjust: 100%;
@@ -42,36 +50,37 @@
   }
 
   body {
-    font-family: var(--sans);
+    font-family: var(--body);
     font-size: 1.0625rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
+  :lang(zh-Hans) {
+    font-family: var(--body);
+  }
   body:lang(zh-Hans) {
-    line-height: 1.85;
+    line-height: 1.8;
   }
 
-  p {
+  p,
+  li {
     text-wrap: pretty;
   }
 
   /* Clear focus ring for keyboard users. */
   :focus-visible {
-    outline: 2px solid var(--theme-navy);
-    outline-offset: 4px;
-  }
-  .on-navy :focus-visible {
-    outline-color: var(--theme-paper);
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--theme-navy);
-    color: var(--theme-paper);
+    background: var(--theme-sky);
+    color: var(--theme-navy);
   }
 
   /* Leave room for the sticky header when jumping to a section. */
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 6.5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -81,115 +90,163 @@
   }
 }
 
-/*
- * TYPE STYLES
- * Four headline sizes, plus small capitals, numerals, and captions. Chinese
- * characters fill more space than Latin letters, so each style has its own
- * smaller Chinese size.
- */
 @layer components {
+  /*
+   * SURFACES
+   * Each background sets which orange, blue, and focus ring are easy to read on
+   * it. Anything inside picks up the right one by itself.
+   */
+  :root,
+  .on-light {
+    --word-orange: var(--theme-orange-deep);
+    --word-sky: var(--theme-sky-deep);
+    --label: var(--theme-navy);
+    --dash: var(--theme-sky);
+    --focus: var(--theme-navy);
+  }
+  .on-navy {
+    --word-orange: var(--theme-orange);
+    --word-sky: var(--theme-sky);
+    --label: var(--theme-sky);
+    --dash: var(--theme-sky);
+    --focus: var(--theme-sky);
+  }
+  .on-orange {
+    --word-orange: var(--theme-navy);
+    --word-sky: var(--theme-navy);
+    --label: var(--theme-navy);
+    --dash: var(--theme-navy);
+    --focus: var(--theme-navy);
+  }
+
+  /* Key words in a headline, marked with *asterisks* in the text. */
+  .accent {
+    color: var(--word-orange);
+  }
+  .accent-sky .accent {
+    color: var(--word-sky);
+  }
+
+  /*
+   * BANDS
+   * Full-width sections. A curve is drawn by the lower section and covers the
+   * bottom edge of the one above it, so that one gets extra room at the bottom.
+   */
+  .band,
+  main {
+    --band-space: clamp(4rem, 2.8rem + 4.6vw, 6.5rem);
+    --curve-height: clamp(1.75rem, 5.5vw, 5rem);
+  }
+  .band {
+    position: relative;
+  }
+  .band-inner {
+    padding-block: var(--band-space);
+  }
+  .curve {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% - 1px);
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: var(--curve-height);
+    pointer-events: none;
+  }
+  .band:has(+ .band > .curve) > .band-inner,
+  main:has(+ .band > .curve) .band:last-child > .band-inner {
+    padding-bottom: calc(var(--band-space) + var(--curve-height) * 0.8);
+  }
+
+  /*
+   * TYPE STYLES
+   * Four heading sizes, plus small labels. Chinese characters fill more space
+   * than Latin letters, so each style has its own smaller Chinese size.
+   */
   .type-display,
   .type-title,
   .type-heading,
   .type-subheading {
-    font-family: var(--serif);
-    font-variant-numeric: lining-nums;
-    font-weight: 500;
+    font-family: var(--heading);
     text-wrap: balance;
+    word-spacing: 0.05em;
   }
   .type-display {
-    font-size: clamp(2.9rem, 1.75rem + 4.9vw, 5.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.022em;
+    font-size: clamp(2.5rem, 1.75rem + 3.1vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.024em;
   }
   .type-title {
-    font-size: clamp(2.2rem, 1.75rem + 1.9vw, 3.35rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.9rem, 1.5rem + 1.65vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
   .type-heading {
-    font-size: clamp(1.65rem, 1.5rem + 0.6vw, 2rem);
-    line-height: 1.15;
-    letter-spacing: -0.008em;
+    font-size: clamp(1.35rem, 1.22rem + 0.5vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
   }
   .type-subheading {
-    font-size: 1.45rem;
-    font-weight: 600;
-    line-height: 1.25;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
   }
 
   .type-display:lang(zh-Hans),
   .type-title:lang(zh-Hans),
   .type-heading:lang(zh-Hans),
   .type-subheading:lang(zh-Hans) {
-    font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     /* Break lines at punctuation when possible, not in the middle of a word. */
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
   .type-display:lang(zh-Hans) {
-    font-size: clamp(1.8rem, 1.05rem + 3.1vw, 3.4rem);
-    line-height: 1.35;
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+    line-height: 1.32;
   }
   .type-title:lang(zh-Hans) {
-    font-size: clamp(1.6rem, 1.3rem + 1.25vw, 2.4rem);
-    line-height: 1.4;
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.35rem);
+    line-height: 1.38;
   }
   .type-heading:lang(zh-Hans) {
-    font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem);
+    font-size: clamp(1.25rem, 1.18rem + 0.35vw, 1.45rem);
     line-height: 1.5;
   }
   .type-subheading:lang(zh-Hans) {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
     line-height: 1.55;
   }
 
-  /* Key words in a headline. Chinese has no italics, so it only changes color. */
-  .accent {
-    color: var(--theme-accent);
-    font-style: italic;
-  }
-  .accent:lang(zh-Hans) {
-    font-style: normal;
-  }
-  .on-navy .accent {
-    color: var(--theme-accent-on-navy);
-  }
-
-  /* Small letterspaced capitals for section labels and the navigation. */
+  /* Small label above a headline, with a short blue line in front of it. */
   .type-label {
-    font-family: var(--sans);
+    display: flex;
+    gap: 0.75rem;
+    text-wrap: balance;
+    color: var(--label);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.4;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+  .type-label::before {
+    content: "";
+    flex: none;
+    width: 1.75rem;
+    height: 3px;
+    /* Lines up with the middle of the first line of text. */
+    margin-top: calc(0.7em - 1.5px);
+    border-radius: 3px;
+    background: var(--dash);
+  }
   .type-label:lang(zh-Hans) {
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
     text-transform: none;
-  }
-
-  /* Small italic numbers, like the 01 in the navigation. Always in Cormorant. */
-  .type-numeral {
-    font-family: var(--font-cormorant), Georgia, serif;
-    font-style: italic;
-    font-weight: 500;
-    font-variant-numeric: lining-nums;
-    letter-spacing: 0;
-    color: var(--theme-accent);
-  }
-
-  /* Handwritten style for photo captions. Chinese captions use the serif. */
-  .type-caption {
-    font-family: var(--font-caveat), cursive;
-    font-size: 1.5rem;
-    line-height: 1.3;
-  }
-  .type-caption:lang(zh-Hans) {
-    font-family: var(--serif);
-    font-size: 1.05rem;
   }
 }
 
@@ -200,10 +257,10 @@
 .recap-body h2,
 .recap-body h3 {
   margin-top: 1.6em;
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-family: var(--heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 .recap-body ul,
 .recap-body ol {
@@ -219,10 +276,10 @@
   margin-top: 0.35em;
 }
 .recap-body a {
+  color: var(--theme-sky-deep);
   text-decoration: underline;
-  text-decoration-color: var(--theme-accent);
   text-underline-offset: 4px;
 }
 .recap-body strong {
-  font-weight: 600;
+  font-weight: 700;
 }

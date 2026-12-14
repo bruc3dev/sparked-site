@@ -26,7 +26,6 @@
     "mainLabel": "主导航",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
-    "menu": "菜单",
     "skipToContent": "跳到主要内容",
     "switchLanguage": "English",
     "switchLanguageLabel": "Switch to English (切换到英文)",
@@ -50,6 +49,8 @@
     "timeText": "在{location}上课，是{school}周日课程的一部分。",
     "freeTitle": "完全免费",
     "freeText": "参加不收任何费用，所有材料都由我们准备。",
+    "sundayTitle": "周日一起*学科学*",
+    "subjectsTitle": "孩子们会*学什么*",
     "impactTitle": "到目前为止的成果",
     "missionLink": "阅读我们的故事",
     "latestTitle": "最新*课程回顾*",
@@ -72,7 +73,8 @@
     "title": "由*高中生*来教课",
     "intro": "我们是一个学生主导的项目，为{min}至{max}岁的孩子免费教授科学课。",
     "missionTitle": "我们的使命",
-    "mission": "我们帮助孩子发现科学的乐趣。我们的做法是：由热爱科学的高中生，每周免费为孩子们上课。",
+    "missionLead": "我们帮助孩子*发现科学的乐趣。*",
+    "missionText": "我们的做法是：由热爱科学的高中生，每周免费为孩子们上课。",
     "storyTitle": "我们的*故事*",
     "story": [
       "{name}的创办人是{hometown} {foundersSchool}的两位好朋友：Bruce He 和 Pranav Kumar。他们最喜欢的科学时刻，是亲手做出一个东西，亲眼看到一个想法真的行得通。",
@@ -80,7 +82,6 @@
       "每个星期，他们会准备一段简短的讲解，挑选一个在线模拟或课堂演示，再设计一个团队挑战，让孩子把学到的知识用起来。课后，他们会发布一篇简短的回顾，方便家长和孩子在家里继续聊一聊。"
     ],
     "foundersTitle": "认识*创办人*",
-    "photoOf": "{person}的照片",
     "whyTitle": "为什么由*学生*来教",
     "whyIntro": "我们所有的老师都是高中生。我们认为这样做有几个好处。",
     "why": [
